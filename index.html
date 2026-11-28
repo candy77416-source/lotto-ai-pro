@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#101b2d">
-<title>LOTTO AI PRO V8.0</title>
+<title>LOTTO AI PRO V8.1</title>
 <style>
 *{box-sizing:border-box}
 body{background:#101b2d;color:white;font-family:Arial,sans-serif;margin:0;padding:16px}
@@ -41,7 +41,7 @@ summary{color:#e6c580;font-weight:bold;padding:10px 0}
 </head>
 <body>
 <h1>LOTTO AI PRO</h1>
-<small>私人數據研究室 V8.0</small>
+<small>私人數據研究室 V8.1</small>
 
 <div class="card">
 <h2>三彩資料庫</h2>
@@ -365,7 +365,7 @@ document.body.insertBefore(panel,document.querySelector('.card').nextSibling);
 const flagNames=['冷熱號','遺漏週期','兩碼歷史關聯','三碼歷史關聯','最近三期留號（偏好1–2碼）','威力彩連動（偏好1碼）','今彩539連動（偏好1碼）'];
 $('Flags').innerHTML=flagNames.map((n,i)=>`<label><input type="checkbox" id="v8F${i}"> ${n}</label>`).join('');$('Date').value=today();
 const tell=s=>$('Status').textContent=s, sorted=a=>[...a].sort((a,b)=>a-b), fmt=a=>a.map(n=>String(n).padStart(2,'0')).join(' ');
-function parse(s,min,max){if(!s.trim())return [];const v=s.trim().split(/[\s,，、]+/).map(Number);if(v.some(n=>!Number.isInteger(n)||n<min||n>max))throw Error('號碼或條件超出範圍');return [...new Set(v)];}
+function parse(s,min,max){s=s.normalize('NFKC').trim();if(!s)return [];const v=s.split(/[\s,，、]+/).filter(Boolean).map(x=>/^\d+$/.test(x)?Number(x):NaN);if(v.some(n=>!Number.isInteger(n)||n<min||n>max))throw Error('號碼或條件超出範圍');return [...new Set(v)];}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function combos(a){const p=[],t=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){p.push(a[i]*50+a[j]);for(let k=j+1;k<a.length;k++)t.push(a[i]*2500+a[j]*50+a[k]);}return [p,t];}
 function opts(){let s={date:$('Date').value,count:+$('Count').value,mode:$('Mode').value,window:+$('Window').value,must:parse($('Must').value,1,49),exclude:parse($('Exclude').value,1,49),core:parse($('Core').value,1,49),odd:parse($('Odd').value,0,6),zones:parse($('Zones').value,0,4),zc:$('ZoneCount').value?+$('ZoneCount').value:null,min:$('Min').value?+$('Min').value:21,max:$('Max').value?+$('Max').value:279,tail:$('Tail').checked,consecutive:$('Consecutive').checked,flags:flagNames.map((_,i)=>$('F'+i).checked)};if(!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||s.date<today())throw Error('請選今日或未來日期');if(s.min>s.max||s.must.length>6||s.core.length>6||s.zc!==null&&(!Number.isInteger(s.zc)||s.zc<1||s.zc>5)||s.zones.length&&s.zc!==null&&s.zones.length!==s.zc)throw Error('條件互相衝突');if(s.must.some(n=>s.exclude.includes(n))||s.core.some(n=>s.exclude.includes(n)))throw Error('必選／核心與排除號碼衝突');if(s.mode==='H'&&(s.must.length||s.count*6>49-s.exclude.length))throw Error('H 模型要求各組號碼不重複；請減少組數、移除每組必選或減少排除');return s;}
@@ -392,5 +392,6 @@ const loadOriginal=loadData;loadData=async function(){await loadOriginal();rende
 })();
 
 </script>
+<script src="auto_dashboard.js"></script>
 </body>
 </html>
