@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-11-29T23:05:09.473023+08:00",
-  "count": 944,
+  "updated_at": "2026-11-30T23:29:00.168427+08:00",
+  "count": 945,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -34968,6 +34968,43 @@
       },
       "d539FourthAssign": {
         "winnerCount": 76165,
+        "perPrize": 50
+      }
+    },
+    {
+      "period": 115000289,
+      "lotteryDate": "2026-11-30T00:00:00",
+      "redeemableDate": "2027-03-02T00:00:00",
+      "drawNumberSize": [
+        15,
+        29,
+        31,
+        32,
+        36
+      ],
+      "drawNumberAppear": [
+        29,
+        31,
+        32,
+        15,
+        36
+      ],
+      "sellAmount": 39003500,
+      "totalAmount": 16665050,
+      "d539JackpotAssign": {
+        "winnerCount": 1,
+        "perPrize": 8000000
+      },
+      "d539SecondAssign": {
+        "winnerCount": 153,
+        "perPrize": 20000
+      },
+      "d539ThirdAssign": {
+        "winnerCount": 6444,
+        "perPrize": 300
+      },
+      "d539FourthAssign": {
+        "winnerCount": 73437,
         "perPrize": 50
       }
     }
