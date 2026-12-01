@@ -1,8 +1,8 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-11-30T23:29:00.168427+08:00",
-  "count": 354,
+  "updated_at": "2026-12-02T00:23:18.208988+08:00",
+  "count": 355,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -39,7 +39,8 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "failed_months": [],
   "records": [
@@ -25882,6 +25883,79 @@
         "prize": 12512400,
         "lastPrize": 0,
         "winnerCount": 31281,
+        "perPrize": 400
+      }
+    },
+    {
+      "period": 115000110,
+      "lotteryDate": "2026-12-01T00:00:00",
+      "redeemableDate": "2027-03-02T00:00:00",
+      "drawNumberSize": [
+        8,
+        27,
+        32,
+        35,
+        40,
+        42,
+        26
+      ],
+      "drawNumberAppear": [
+        8,
+        35,
+        32,
+        40,
+        42,
+        27,
+        26
+      ],
+      "totalAmount": 93279224,
+      "sellAmount": 95588900,
+      "jackpotAssign": {
+        "prize": 22495866,
+        "lastPrize": 39749440,
+        "winnerCount": 0,
+        "perPrize": 0
+      },
+      "secondAssign": {
+        "prize": 1783208,
+        "lastPrize": 0,
+        "winnerCount": 1,
+        "perPrize": 1783208
+      },
+      "thirdAssign": {
+        "prize": 1920378,
+        "lastPrize": 0,
+        "winnerCount": 27,
+        "perPrize": 71125
+      },
+      "fourthAssign": {
+        "prize": 1234529,
+        "lastPrize": 0,
+        "winnerCount": 72,
+        "perPrize": 17146
+      },
+      "fifthAssign": {
+        "prize": 3074000,
+        "lastPrize": 0,
+        "winnerCount": 1537,
+        "perPrize": 2000
+      },
+      "sixthAssign": {
+        "prize": 2239000,
+        "lastPrize": 0,
+        "winnerCount": 2239,
+        "perPrize": 1000
+      },
+      "seventhAssign": {
+        "prize": 9274000,
+        "lastPrize": 0,
+        "winnerCount": 23185,
+        "perPrize": 400
+      },
+      "normalAssign": {
+        "prize": 11508800,
+        "lastPrize": 0,
+        "winnerCount": 28772,
         "perPrize": 400
       }
     }
