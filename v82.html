@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V8.2 歷史條件獨立驗證</title><style>body{background:#111b2b;color:#d5dfef;font:16px system-ui;margin:16px}main{max-width:850px;margin:auto;background:#1c293e;padding:20px;border-radius:18px}h1,h2{color:#e5c47c}button,select{font:inherit;padding:12px;border-radius:9px;margin:7px 0}button{background:#e5c47c;color:#111b2b;border:0;font-weight:bold}select{background:#111b2b;color:white;border:1px solid #68788d}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px 5px;border-bottom:1px solid #43536a;text-align:right}td:first-child,th:first-child{text-align:left}progress{width:100%}a{color:#e5c47c}</style><main><a href="index.html">返回主頁</a><h1>V8.2 歷史條件獨立驗證</h1><p>零元研究。每期只使用目標日前60期大樂透與目標日前跨彩種資料；每模型8組、相同奇偶及區間限制。歷史回測不是前瞻驗證。</p><label>測試期數 <select id="limit"><option>5</option><option>30</option><option>100</option><option value="99999">全部可用</option></select></label><br><label>重複次數 <select id="reps"><option>1</option><option>3</option><option>10</option></select></label><br><button id="go">開始研究</button> <button id="stop" disabled>停止</button><p id="status">尚未執行</p><progress id="progress" value="0" max="1"></progress><div style="overflow:auto"><table><thead><tr><th>模型</th><th>平均命中</th><th>單組3+</th><th>單組4+</th><th>每輪3+</th></tr></thead><tbody id="results"></tbody></table></div><button id="export" disabled>匯出完整研究 JSON</button><p>公平理論平均 0.7347；單組3碼以上 1.8638%。重複實驗不增加獨立開獎期數。未做顯著性或多重比較檢定，不可據此宣稱預測優勢。請保持頁面開啟；停止不會修改 V8.1 資料。</p></main><script id="worker" type="text/plain">const U=Array.from({length:49},(_,i)=>i+1), sorted=a=>[...a].sort((a,b)=>a-b);
+const games={
+ lotto649:{name:'大樂透',max:49,size:6},
+ super638:{name:'威力彩',max:38,size:6},
+ daily539:{name:'今彩539',max:39,size:5}
+};
+
+const db={};
+
+const pad=n=>String(n).padStart(2,'0');
+
+function normalize(row,game){
+ const cfg=games[game];
+ const raw=row.drawNumberSize||row.drawNumberAppear;
+ if(!Array.isArray(raw))return null;
+ const all=raw.map(Number);
+ const nums=all.slice(0,cfg.size);
+ if(nums.length!==cfg.size||
+ new Set(nums).size!==cfg.size||
+ nums.some(n=>!Number.isInteger(n)||n<1||n>cfg.max))return null;
+ const date=String(row.lotteryDate||'').slice(0,10);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+ let special=null;
+ if(game!=='daily539'){
+ const s=all[cfg.size];
+ const max=game==='super638'?8:49;
+ if(Number.isInteger(s)&&s>=1&&s<=max&&
+ (game==='super638'||!nums.includes(s)))special=s;
+ }
+ return {date,period:String(row.period||''),nums:nums.sort((a,b)=>a-b),special};
+}
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function combos(a){const p=[],t=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){p.push(a[i]*50+a[j]);for(let k=j+1;k<a.length;k++)t.push(a[i]*2500+a[j]*50+a[k]);}return [p,t];}
+function generate(s, data){const base=U.filter(n=>!s.exclude.includes(n));if(base.length<6)throw Error('候選號碼不足');const hist=data.lotto649.rows.filter(r=>r.date<s.date).slice(-s.window);if(!hist.length)throw Error('沒有目標日前資料');const freq=Array(50).fill(0),gap=Array(50).fill(hist.length),p=new Map(),t=new Map();hist.forEach((r,i)=>{r.nums.forEach(n=>{freq[n]++;gap[n]=hist.length-1-i;});let [a,b]=combos(r.nums);a.forEach(n=>p.set(n,(p.get(n)||0)+1));b.forEach(n=>t.set(n,(t.get(n)||0)+1));});const recent=new Set(hist.slice(-3).flatMap(r=>r.nums));function cross(g){return new Set((data[g]?.rows||[]).filter(r=>r.date<s.date).slice(-1).flatMap(r=>r.nums));}const power=cross('super638'),daily=cross('daily539');if(s.flags[5]&&!power.size||s.flags[6]&&!daily.size)throw Error('跨彩種資料尚未載入');const overlap=(a,b)=>a.filter(n=>b.has(n)).length;
+function valid(a){const z=new Set(a.map(n=>Math.floor(n/10))),o=a.filter(n=>n%2).length,sum=a.reduce((x,y)=>x+y,0);return (!s.odd.length||s.odd.includes(o))&&(!s.zones.length||z.size===s.zones.length&&s.zones.every(n=>z.has(n)))&&(s.zc===null||z.size===s.zc)&&sum>=s.min&&sum<=s.max&&(!s.tail||new Set(a.map(n=>n%10)).size<6)&&(!s.consecutive||a.some((n,i)=>i&&n-a[i-1]===1));}
+let bestResult=null,bestTotal=-Infinity;const restarts=s.mode==='H'?18:3;for(let attempt=0;attempt<restarts;attempt++){let groups=[],used=new Set(),ps=new Set(),ts=new Set(),seen=new Set(),total=0;const core=s.core.length?s.core:shuffle(base.filter(n=>!s.must.includes(n))).slice(0,2);for(let g=0;g<s.count;g++){const fixed=sorted(new Set([...s.must,...((s.mode==='J'||s.mode==='K'&&g<Math.ceil(s.count/2))?core:[])]));if(fixed.length>6)throw Error('必選與核心合計超過6碼');const pool=base.filter(n=>!fixed.includes(n)&&(s.mode!=='H'||!used.has(n))&&(!s.zones.length||s.zones.includes(Math.floor(n/10))));if(pool.length<6-fixed.length)break;let best=null,bscore=-Infinity;for(let j=0;j<1000;j++){const a=sorted([...fixed,...shuffle(pool).slice(0,6-fixed.length)]);if(seen.has(a.join(','))||!valid(a))continue;let [ap,at]=combos(a),f=s.flags,score=0;if(f[0])score+=a.reduce((v,n)=>v+freq[n],0)/hist.length*5;if(f[1])score+=a.reduce((v,n)=>v+Math.min(gap[n],30),0)/30;if(f[2])score+=ap.reduce((v,n)=>v+(p.get(n)||0),0)/hist.length*10;if(f[3])score+=at.reduce((v,n)=>v+(t.get(n)||0),0)/hist.length*30;if(f[4])score-=Math.abs(overlap(a,recent)-1.5);if(f[5])score-=Math.abs(overlap(a,power)-1);if(f[6])score-=Math.abs(overlap(a,daily)-1);if(s.mode==='I'||s.mode==='K')score+=3*at.filter(n=>!ts.has(n)).length+ap.filter(n=>!ps.has(n)).length+0.25*a.filter(n=>!used.has(n)).length;score+=Math.random()*0.01;if(score>bscore){best=a;bscore=score;}if(s.mode==='A'&&!f.some(Boolean))break;}if(!best)break;groups.push(best);seen.add(best.join(','));best.forEach(n=>used.add(n));let [a,b]=combos(best);a.forEach(n=>ps.add(n));b.forEach(n=>ts.add(n));total+=bscore;}
+if(groups.length===s.count&&total>bestTotal){bestTotal=total;bestResult={groups,used:sorted(used),pairs:ps.size,triples:ts.size,settings:s,sourceDates:Object.fromEntries(Object.entries(data).map(([g,d])=>[g,d.rows.filter(r=>r.date<s.date).at(-1)?.date||null]))};}if(bestResult&&s.mode==='H')break;}
+if(!bestResult)throw Error('有限搜尋內找不到完整組合；請放寬條件，沒有自動忽略限制。');return bestResult;}
+
+
+function seeded(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+const models=[['A','A',-1],['I','I',-1],...Array.from({length:7},(_,i)=>['S'+(i+1),'I',i]),['ALL7','I',7]];
+async function run(data,limit,repeats){
+ const rows=data.lotto649.rows;const eligible=rows.filter((r,i)=>i>=60&&['daily539','super638'].every(g=>data[g].rows.some(x=>x.date<r.date)));const targets=eligible.slice(-limit);if(!targets.length)throw Error('沒有足夠的歷史資料');
+ const stats=models.map(([id])=>({id,total:0,n:0,three:0,four:0,rounds:0,success:0,periods:[]}));
+ for(let k=0;k<targets.length;k++){const draw=targets[k];const cfg={date:draw.date,count:8,window:60,must:[],exclude:[],core:[],odd:[0,1,2,4,5],zones:[],zc:4,min:21,max:279,tail:false,consecutive:false};const sums=models.map(()=>({hit:0,three:0,four:0,success:0}));
+ for(let rep=0;rep<repeats;rep++){for(let m=0;m<models.length;m++){const [id,mode,f]=models[m];Math.random=seeded((20261202+Number(draw.date.replaceAll('-',''))*31+rep*7919)>>>0);const result=generate({...cfg,mode,flags:Array.from({length:7},(_,i)=>f===7||i===f)},data);const hits=result.groups.map(g=>g.filter(n=>draw.nums.includes(n)).length);const st=stats[m],p=sums[m];const h=hits.reduce((a,b)=>a+b,0),t=hits.filter(x=>x>=3).length,q=hits.filter(x=>x>=4).length,w=Number(t>0);st.total+=h;st.n+=8;st.three+=t;st.four+=q;st.rounds++;st.success+=w;p.hit+=h;p.three+=t;p.four+=q;p.success+=w;}}
+ stats.forEach((st,m)=>st.periods.push({date:draw.date,...sums[m],repeats}));postMessage({kind:'progress',done:k+1,total:targets.length,stats});}
+ postMessage({kind:'done',stats,periods:targets.length,repeats,start:targets[0].date,end:targets.at(-1).date,seed:20261202});}
+onmessage=e=>{try{const data=Object.fromEntries(Object.keys(games).map(g=>[g,{rows:e.data.raw[g].records.map(r=>normalize(r,g)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date))}]));run(data,e.data.limit,e.data.repeats).catch(err=>postMessage({kind:'error',message:err.message}));}catch(err){postMessage({kind:'error',message:err.message});}};
+</script><script>
+const $=id=>document.getElementById(id);let w=null,report=null;const names={A:'A 隨機',I:'I 純覆蓋',S1:'S1 冷熱號',S2:'S2 遺漏',S3:'S3 兩碼關聯',S4:'S4 三碼關聯',S5:'S5 近三期',S6:'S6 威力彩',S7:'S7 今彩539',ALL7:'ALL7 全條件'};function render(s){$('results').innerHTML=s.map(x=>`<tr><td>${names[x.id]}</td><td>${(x.total/x.n).toFixed(4)}</td><td>${(100*x.three/x.n).toFixed(2)}%</td><td>${(100*x.four/x.n).toFixed(2)}%</td><td>${(100*x.success/x.rounds).toFixed(2)}%</td></tr>`).join('');}function finish(){if(w)w.terminate();w=null;$('go').disabled=false;$('stop').disabled=true;}$('go').onclick=async()=>{ $('go').disabled=true;$('export').disabled=true;report=null;$('results').innerHTML='';$('progress').value=0;$('status').textContent='讀取資料中';try{const raw=Object.fromEntries(await Promise.all(['lotto649','super638','daily539'].map(async g=>{const r=await fetch('data/'+g+'.json',{cache:'no-store'});if(!r.ok)throw Error(g+' HTTP '+r.status);return [g,await r.json()];})));const url=URL.createObjectURL(new Blob([$ ('worker').textContent],{type:'text/javascript'}));w=new Worker(url);URL.revokeObjectURL(url);$('stop').disabled=false;w.onmessage=e=>{const d=e.data;if(d.kind==='error'){$('status').textContent=d.message;finish();return;}render(d.stats);if(d.kind==='progress'){$('progress').max=d.total;$('progress').value=d.done;$('status').textContent=`已完成 ${d.done}/${d.total} 期`;}else{report=d;$('status').textContent=`完成 ${d.periods} 期（${d.start}～${d.end}）`;$('export').disabled=false;finish();}};w.onerror=e=>{$('status').textContent=e.message;finish();};w.postMessage({raw,limit:Number($('limit').value),repeats:Number($('reps').value)});}catch(e){$('status').textContent=e.message;finish();}};$('stop').onclick=()=>{finish();$('status').textContent='已停止；部分結果不列入正式報告';};$('export').onclick=()=>{if(!report)return;const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download='lotto-v82-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};</script></html>
