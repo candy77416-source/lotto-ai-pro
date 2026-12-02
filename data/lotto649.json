@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-02T00:23:18.208988+08:00",
+  "updated_at": "2026-12-03T00:34:57.918822+08:00",
   "count": 355,
   "completed_months": [
     "2023-12",
@@ -42,7 +42,10 @@
     "2026-11",
     "2026-12"
   ],
-  "failed_months": [],
+  "failed_months": [
+    "2026-12",
+    "2026-11"
+  ],
   "records": [
     {
       "period": 112000108,
