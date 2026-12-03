@@ -1,0 +1,51 @@
+name: Check Lottery Data Sources
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public data endpoints (read only)
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error
+          sources = {
+              'novice public JSON': 'https://lotto.novice.tw/api/latest.php',
+              'go539 public JSON': 'https://today.go539.com/api/lottery?mode=latest',
+          }
+          success = 0
+          for name, url in sources.items():
+              print('\nSOURCE:', name, flush=True)
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'LottoDataResearch/1.0','Accept':'application/json'})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      raw = response.read(1024*1024+1)
+                      if len(raw)>1024*1024:
+                          raise ValueError('Oversized response')
+                      print('HTTP:', response.status)
+                  data = json.loads(raw)
+                  print('JSON type:', type(data).__name__)
+                  if name.startswith('novice'):
+                      expected = {'lotto649':(6,49),'daily539':(5,39),'super638':(6,38)}
+                      rows = {r['game']:r for r in data['data'] if r.get('game') in expected}
+                      if not data.get('ok') or set(rows)!=set(expected):
+                          raise ValueError('Missing expected games')
+                      for game,(k,m) in expected.items():
+                          r=rows[game]; n=r['numbers']
+                          if len(n)!=k or len(set(n))!=k or not all(type(x)==int and 1<=x<=m for x in n):
+                              raise ValueError('Invalid numbers: '+game)
+                          s=r.get('special')
+                          if game=='lotto649' and (type(s)!=int or not 1<=s<=49 or s in n): raise ValueError('Invalid special')
+                          if game=='super638' and (type(s)!=int or not 1<=s<=8): raise ValueError('Invalid second zone')
+                          print(game, 'period=',r['period'],'date=',r['date'],'numbers=',n,'special=',s)
+                  else:
+                      print('Response preview:', json.dumps(data, ensure_ascii=True)[:5000])
+                  print('RESULT: JSON accessible (freshness and agreement still require checking)')
+                  success += 1
+              except Exception as e:
+                  print('RESULT: FAILED:', str(e))
+          print('\nAccessible sources:',success,'/',len(sources))
+          raise SystemExit(0 if success else 1)
+          PY
