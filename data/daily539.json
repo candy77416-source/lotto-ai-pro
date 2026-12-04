@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-04T00:40:16.952690+08:00",
-  "count": 945,
+  "updated_at": "2026-12-04T10:06:16.423010+08:00",
+  "count": 948,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -35010,12 +35010,60 @@
         "winnerCount": 73437,
         "perPrize": 50
       }
+    },
+    {
+      "period": 115000290,
+      "lotteryDate": "2026-12-01T00:00:00",
+      "drawNumberSize": [
+        12,
+        13,
+        16,
+        28,
+        35
+      ],
+      "record_source": "cross-checked public historical results",
+      "source_urls": [
+        "https://lotto.novice.tw/game/daily539",
+        "https://playsport539.com/lottery/539/history/"
+      ]
+    },
+    {
+      "period": 115000291,
+      "lotteryDate": "2026-12-02T00:00:00",
+      "drawNumberSize": [
+        17,
+        19,
+        30,
+        38,
+        39
+      ],
+      "record_source": "cross-checked public historical results",
+      "source_urls": [
+        "https://lotto.novice.tw/game/daily539",
+        "https://playsport539.com/lottery/539/history/"
+      ]
+    },
+    {
+      "period": 115000292,
+      "lotteryDate": "2026-12-03T00:00:00",
+      "drawNumberSize": [
+        20,
+        22,
+        27,
+        33,
+        39
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 35281850
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-11-30",
-    "new_records": 0,
+    "latest_draw": "2026-12-03",
+    "new_records": 3,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -35025,6 +35073,11 @@
     "annual_through": "2026-10-31",
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
-    "offline": false
+    "offline": false,
+    "public_latest_status": "added",
+    "public_latest_error": null,
+    "public_latest_date": "2026-12-03",
+    "public_added": 1,
+    "verified_backfill_added": 2
   }
 }
