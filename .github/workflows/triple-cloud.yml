@@ -1,0 +1,65 @@
+name: Triple Cloud Research V9.3
+on:
+  workflow_dispatch:
+    inputs:
+      periods:
+        description: '測試期數'
+        type: choice
+        options: ['20', '50', '100']
+        default: '50'
+      repeats:
+        description: '每期模擬次數'
+        type: choice
+        options: ['1', '3', '5']
+        default: '3'
+      groups:
+        description: '每次組數'
+        type: choice
+        options: ['4', '8']
+        default: '8'
+  schedule:
+    - cron: '20 18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: triple-cloud-v93
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run three-game research
+        env:
+          PERIODS: ${{ inputs.periods || '50' }}
+          REPEATS: ${{ inputs.repeats || '3' }}
+          GROUPS_COUNT: ${{ inputs.groups || '8' }}
+        run: |
+          mkdir -p data/triple-cloud
+          rm -f data/triple-cloud/checkpoint.json data/triple-cloud/latest.json
+          node triple_cloud.cjs "$PERIODS" "$REPEATS" "$GROUPS_COUNT"
+      - name: Upload report and progress
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: triple-cloud-${{ github.run_id }}
+          path: data/triple-cloud/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Save complete report only
+        run: |
+          git config user.name 'lotto-research-bot'
+          git config user.email 'lotto-research-bot@users.noreply.github.com'
+          git add data/triple-cloud/latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Triple cloud research ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            git pull --rebase || exit 1
+            if git push; then exit 0; fi
+            sleep 3
+          done
+          exit 1
