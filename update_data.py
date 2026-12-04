@@ -1,4 +1,4 @@
-"""V9.1 data sync: official API, annual archive fallback, fail-visible diagnostics."""
+"""V9.2 data sync: official API, annual archive fallback, fail-visible diagnostics."""
 import argparse, csv, io, json, os, re, time, urllib.request, urllib.parse, urllib.error, zipfile
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
@@ -11,6 +11,14 @@ GAMES = {
     'daily539': ('Daily539Result', 'daily539Res', '今彩539', 5, 39, None),
 }
 TZ = timezone(timedelta(hours=8))
+NOVICE = 'https://lotto.novice.tw/api/latest.php'
+# Independently compared historical records, 2026-12-03. No guessed sales or prize data.
+VERIFIED_BACKFILL = {'daily539': [
+    {'period':115000290,'lotteryDate':'2026-12-01T00:00:00','drawNumberSize':[12,13,16,28,35],
+     'record_source':'cross-checked public historical results','source_urls':['https://lotto.novice.tw/game/daily539','https://playsport539.com/lottery/539/history/']},
+    {'period':115000291,'lotteryDate':'2026-12-02T00:00:00','drawNumberSize':[17,19,30,38,39],
+     'record_source':'cross-checked public historical results','source_urls':['https://lotto.novice.tw/game/daily539','https://playsport539.com/lottery/539/history/']},
+]}
 HISTORY_MONTHS = 36
 LIMIT = 20 * 1024 * 1024
 
@@ -113,6 +121,39 @@ def merge(game,records,incoming):
     records.update(pending)
     return len(pending)
 
+def novice_latest(now):
+    data=json.loads(download(NOVICE))
+    if not isinstance(data,dict) or data.get('ok') is not True or not isinstance(data.get('data'),list):
+        raise ValueError('Invalid public latest response')
+    result={}
+    for r in data['data']:
+        game=r.get('game')
+        if game not in GAMES: continue
+        if game in result: raise ValueError('Duplicate public game')
+        _,_,_,k,m,extra=GAMES[game]
+        a=r['numbers']; d=date.fromisoformat(r['date']); p=r['period']
+        if not isinstance(a,list) or len(a)!=k or any(type(n)!=int for n in a): raise ValueError('Invalid public main numbers')
+        if d>now.date(): raise ValueError('Future public draw')
+        a=sorted(a)+([r.get('special')] if extra else [])
+        row={'period':int(p),'lotteryDate':d.isoformat()+'T00:00:00','drawNumberSize':a,'record_source':'novice public JSON (not official verification)','source_urls':[NOVICE]}
+        if type(r.get('sales_amount')) is int and r['sales_amount']>=0: row['sellAmount']=r['sales_amount']
+        if type(r.get('total_prize')) is int and r['total_prize']>=0: row['totalAmount']=r['total_prize']
+        signature(game,row); result[game]=row
+    if set(result)!=set(GAMES): raise ValueError('Public source missing games')
+    return result
+
+def append_contiguous(game,records,row):
+    p=key(row); d=signature(game,row)[0]
+    if p in records:
+        merge(game,records,[row]); return 'matched',0
+    if not records: raise ValueError('No existing baseline')
+    last=max(records.values(),key=lambda r:(signature(game,r)[0],int(key(r))))
+    ld=signature(game,last)[0]; lp=int(key(last)); n=int(p)
+    if d<=ld or n<=lp: raise ValueError('Older or inconsistent public record; not appended')
+    if n!=lp+1 and not (d[:4]>ld[:4] and n//1000000==lp//1000000+1 and n%1000000==1 and date.fromisoformat(d)-date.fromisoformat(ld)<=timedelta(days=7)):
+        raise ValueError(f'Gap before public period {p}; latest stored {lp}; historical backfill required')
+    return 'added',merge(game,records,[row])
+
 def warning(msg):
     print('WARNING',msg)
     if os.environ.get('GITHUB_ACTIONS')=='true': print('::warning::'+str(msg).replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
@@ -160,6 +201,13 @@ def run(folder,archive_path=None,offline=False,now=None):
                     print('Using local official annual archive:',local.name)
                 except Exception as local_error:
                     warning('Local annual archive rejected: '+str(local_error))
+    public={}; public_error=None
+    if not offline:
+        try:
+            public=novice_latest(now)
+            print('Public latest JSON: accessible')
+        except Exception as e:
+            public_error=str(e); warning('Public latest JSON unavailable: '+public_error)
     for game,(path,old,records,completed,failed,errors,added,fetched) in states.items():
         verified=0; archive_through=None
         if backup:
@@ -173,7 +221,22 @@ def run(folder,archive_path=None,offline=False,now=None):
                         completed.add(month); failed.discard(month)
             except Exception as e:
                 archive_error=str(e); warning(game+' archive rejected: '+str(e)); any_failed=True
-        # Retain failed markers if a source still cannot cover them. Do not mark an old archive as current.
+        backfill_added=0; public_added=0; public_status='not_checked'; public_game_error=public_error
+        if not offline:
+            try:
+                for r in VERIFIED_BACKFILL.get(game,[]):
+                    if signature(game,r)[0]<=now.date().isoformat():
+                        if key(r) in records:
+                            merge(game,records,[r])
+                        else:
+                            _,n=append_contiguous(game,records,r); backfill_added+=n; added+=n
+                if game in public:
+                    public_status,public_added=append_contiguous(game,records,public[game]); added+=public_added
+                elif public_error: public_status='unavailable'
+            except Exception as e:
+                public_status='rejected'; public_game_error=str(e); warning(game+' public sync: '+str(e))
+            print(f'{game} PUBLIC: {public_status}; NEW: {public_added}; VERIFIED BACKFILL: {backfill_added}')
+        # Retain failed official markers; latest-only data cannot certify a full month.
         rows=sorted(records.values(),key=lambda r:(str(r['lotteryDate'])[:10],int(key(r))))
         gaps=[]
         for a,b in zip(rows,rows[1:]):
@@ -181,7 +244,7 @@ def run(folder,archive_path=None,offline=False,now=None):
             if x//1000000==y//1000000 and y>x+1: gaps.append(f'{x+1}-{y-1}')
         if gaps: warning(game+' missing periods: '+', '.join(gaps)); any_failed=True
         latest=rows[-1]['lotteryDate'][:10] if rows else None
-        out=dict(old,game=game,source=BASE+GAMES[game][0],updated_at=now.isoformat(),count=len(rows),completed_months=sorted(completed),failed_months=sorted(failed,reverse=True),records=rows,update_status={'status':'partial' if failed or gaps or not rows else 'ok','latest_draw':latest,'new_records':added,'api_months':fetched,'api_errors':errors,'annual_verified':verified,'annual_through':archive_through,'annual_error':archive_error,'period_gaps':gaps,'offline':offline})
+        out=dict(old,game=game,source=BASE+GAMES[game][0],updated_at=now.isoformat(),count=len(rows),completed_months=sorted(completed),failed_months=sorted(failed,reverse=True),records=rows,update_status={'status':'partial' if failed or gaps or not rows else 'ok','latest_draw':latest,'new_records':added,'api_months':fetched,'api_errors':errors,'annual_verified':verified,'annual_through':archive_through,'annual_error':archive_error,'period_gaps':gaps,'offline':offline,'public_latest_status':public_status,'public_latest_error':public_game_error,'public_latest_date':signature(game,public[game])[0] if game in public else None,'public_added':public_added,'verified_backfill_added':backfill_added})
         if fetched: out['last_api_success_at']=now.isoformat()
         tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8'); tmp.replace(path)
         print(f'{game} TOTAL: {len(rows)}; ADDED: {added}; ANNUAL CHECK: {verified}; LATEST: {latest}; FAILED: {sorted(failed)}')
