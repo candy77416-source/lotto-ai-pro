@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-04T23:27:04.141309+08:00",
-  "count": 949,
+  "updated_at": "2026-12-05T23:02:55.168655+08:00",
+  "count": 950,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -35074,11 +35074,27 @@
         "https://lotto.novice.tw/api/latest.php"
       ],
       "sellAmount": 37171400
+    },
+    {
+      "period": 115000294,
+      "lotteryDate": "2026-12-05T00:00:00",
+      "drawNumberSize": [
+        1,
+        17,
+        18,
+        22,
+        39
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 38752500
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-04",
+    "latest_draw": "2026-12-05",
     "new_records": 1,
     "api_months": [],
     "api_errors": {
@@ -35092,7 +35108,7 @@
     "offline": false,
     "public_latest_status": "added",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-04",
+    "public_latest_date": "2026-12-05",
     "public_added": 1,
     "verified_backfill_added": 0
   }
