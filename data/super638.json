@@ -1,8 +1,8 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-06T23:07:19.929113+08:00",
-  "count": 314,
+  "updated_at": "2026-12-07T23:30:26.134145+08:00",
+  "count": 315,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -26668,12 +26668,30 @@
         "https://lotto.novice.tw/api/latest.php"
       ],
       "sellAmount": 55707400
+    },
+    {
+      "period": 115000098,
+      "lotteryDate": "2026-12-07T00:00:00",
+      "drawNumberSize": [
+        3,
+        5,
+        15,
+        17,
+        25,
+        34,
+        2
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 59483200
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-03",
-    "new_records": 0,
+    "latest_draw": "2026-12-07",
+    "new_records": 1,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -26684,10 +26702,10 @@
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
-    "public_latest_status": "matched",
+    "public_latest_status": "added",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-03",
-    "public_added": 0,
+    "public_latest_date": "2026-12-07",
+    "public_added": 1,
     "verified_backfill_added": 0
   }
 }
