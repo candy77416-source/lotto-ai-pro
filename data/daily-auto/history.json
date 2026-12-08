@@ -451,7 +451,76 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-08",
+          "period": "115000112",
+          "n": [
+            7,
+            12,
+            13,
+            40,
+            44,
+            45
+          ],
+          "second": 33
+        },
+        "source": "novice public JSON (not official verification)",
+        "sourceStatus": "partial",
+        "groups": [
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              12
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              44
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              40
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              45
+            ],
+            "special": true,
+            "second": null
+          },
+          {
+            "main": [
+              13
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-08T16:16:31.906Z"
     },
     {
       "id": "daily539-2026-12-08",
@@ -552,14 +621,82 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-08",
+          "period": "115000296",
+          "n": [
+            5,
+            14,
+            21,
+            23,
+            30
+          ],
+          "second": null
+        },
+        "source": "novice public JSON (not official verification)",
+        "sourceStatus": "partial",
+        "groups": [
+          {
+            "main": [
+              23,
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              14,
+              21
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              5
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              5
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-08T16:16:31.906Z"
     }
   ],
-  "updated": "2026-12-08T00:21:46.960Z",
-  "runId": "47953010902",
+  "updated": "2026-12-08T16:16:31.906Z",
+  "runId": "48103856010",
   "status": {
-    "lotto649": "已保存當日模擬",
-    "daily539": "已保存當日模擬",
+    "lotto649": "非一般開獎日",
+    "daily539": "非模擬時段（07:00–18:59）",
     "super638": "非一般開獎日"
   }
 }
