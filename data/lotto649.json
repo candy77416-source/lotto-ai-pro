@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-07T23:30:26.134145+08:00",
+  "updated_at": "2026-12-08T12:18:20.756416+08:00",
   "count": 356,
   "completed_months": [
     "2023-12",
@@ -43,8 +43,7 @@
     "2026-12"
   ],
   "failed_months": [
-    "2026-12",
-    "2026-11"
+    "2026-12"
   ],
   "records": [
     {
@@ -25990,8 +25989,8 @@
       "2026-12": "HTTP Error 403: Forbidden",
       "2026-11": "API returned 403; not retrying this game"
     },
-    "annual_verified": 101,
-    "annual_through": "2026-10-30",
+    "annual_verified": 109,
+    "annual_through": "2026-11-27",
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,

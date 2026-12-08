@@ -1,7 +1,7 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-07T23:30:26.134145+08:00",
+  "updated_at": "2026-12-08T12:18:20.756416+08:00",
   "count": 315,
   "completed_months": [
     "2023-12",
@@ -42,8 +42,7 @@
     "2026-11"
   ],
   "failed_months": [
-    "2026-12",
-    "2026-11"
+    "2026-12"
   ],
   "records": [
     {
@@ -26691,21 +26690,21 @@
   "update_status": {
     "status": "partial",
     "latest_draw": "2026-12-07",
-    "new_records": 1,
+    "new_records": 0,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
       "2026-11": "API returned 403; not retrying this game"
     },
-    "annual_verified": 87,
-    "annual_through": "2026-10-29",
+    "annual_verified": 96,
+    "annual_through": "2026-11-30",
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
-    "public_latest_status": "added",
+    "public_latest_status": "matched",
     "public_latest_error": null,
     "public_latest_date": "2026-12-07",
-    "public_added": 1,
+    "public_added": 0,
     "verified_backfill_added": 0
   }
 }
