@@ -1,7 +1,8 @@
-"""V9.2 data sync: official API, annual archive fallback, fail-visible diagnostics."""
+"""V10.1 data sync: official API, annual archive fallback, fail-visible diagnostics."""
 import argparse, csv, io, json, os, re, time, urllib.request, urllib.parse, urllib.error, zipfile
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
+from html.parser import HTMLParser
 
 BASE = 'https://api.taiwanlottery.com/TLCAPIWeB/Lottery/'
 CATALOG = 'https://gaze.nta.gov.tw/dntmb/OpenData/csvDw?ntaCode=D423F'
@@ -21,6 +22,77 @@ VERIFIED_BACKFILL = {'daily539': [
 ]}
 HISTORY_MONTHS = 36
 LIMIT = 20 * 1024 * 1024
+
+CTBC = 'https://lotto.ctbcbank.com/result_all.htm'
+BANK_GAMES = {game: (v[2], v[3], v[4], None) for game,v in GAMES.items()}
+REGULAR = {'lotto649': {1,4}, 'super638': {0,3}, 'daily539': set(range(6))}
+
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]; self.skip=0
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script','style'): self.skip+=1
+    def handle_endtag(self, tag):
+        if tag in ('script','style') and self.skip: self.skip-=1
+    def handle_data(self, data):
+        if not self.skip: self.parts.append(data)
+
+def bank_row(game,period,day,numbers,special):
+    if not re.fullmatch(r'\d{9}',period): raise ValueError('Invalid bank period')
+    r={'period':int(period),'lotteryDate':day+'T00:00:00','drawNumberSize':sorted(numbers)+([special] if GAMES[game][5] else []),'record_source':'CTBC published results','source_urls':[CTBC]}
+    signature(game,r)
+    return r
+
+def bank_parse(html):
+    parser=PageText(); parser.feed(html); s=re.sub(r'\s+',' ',' '.join(parser.parts))
+    result={}
+    for game,(name,k,_,_) in BANK_GAMES.items():
+        try:
+            matches=list(re.finditer(r'遊\s*戲\s*'+re.escape(name)+r'\s*期\s*別\s*第\s*(\d{9})\s*期\s*開獎日期\s*民國\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日',s))
+            if len(matches)!=1: raise ValueError('Expected exactly one draw header')
+            h=matches[0]; period,y,m,d=h.groups()
+            section=s[h.end():]; section=re.split(r'遊\s*戲\s*|獎金分配表',section,maxsplit=1)[0]
+            nums=re.search(r'依大小順序排列\s*[:：]\s*((?:\d{1,2}\s+){'+str(k-1)+r'}\d{1,2})(?!\d)',section)
+            if not nums: raise ValueError('Missing sorted numbers')
+            n=list(map(int,nums.group(1).split())); special=None
+            if game!='daily539':
+                label='特別號' if game=='lotto649' else r'第\s*2\s*區'
+                sm=re.search(label+r'\s*[:：]\s*(\d{1,2})(?!\d)',section[nums.end():])
+                if not sm: raise ValueError('Missing extra number')
+                special=int(sm.group(1))
+            result[game]=bank_row(game,period,date(int(y)+1911,int(m),int(d)).isoformat(),n,special)
+        except Exception as e: print(game,'PARSE FAILED:',e)
+    return result
+
+
+def bank_latest():
+    req=urllib.request.Request(CTBC,headers={'User-Agent':'LottoDataResearch/1.1','Accept':'text/html'})
+    with urllib.request.urlopen(req,timeout=20) as resp:
+        if urllib.parse.urlparse(resp.geturl()).hostname!=urllib.parse.urlparse(CTBC).hostname:
+            raise ValueError('Unexpected redirect host')
+        raw=resp.read(2*1024*1024+1)
+        if len(raw)>2*1024*1024: raise ValueError('Oversized response')
+        for enc in (resp.headers.get_content_charset(),'utf-8-sig','cp950','big5'):
+            if enc:
+                try: html=raw.decode(enc); break
+                except (UnicodeError,LookupError): pass
+        else: raise ValueError('Unknown page encoding')
+    result=bank_parse(html)
+    if not result: raise ValueError('No valid bank records')
+    return result
+
+def expected_day(game,now):
+    d=now.date() if (now.hour,now.minute)>=(21,30) else now.date()-timedelta(days=1)
+    while d.weekday() not in REGULAR[game]: d-=timedelta(days=1)
+    return d.isoformat()
+
+def compare_latest(game,public,bank,now):
+    if public is None or bank is None: return 'unavailable'
+    if key(public)==key(bank) and signature(game,public)!=signature(game,bank): return 'conflict'
+    if signature(game,public)[0]!=expected_day(game,now) or signature(game,bank)[0]!=expected_day(game,now): return 'date_mismatch'
+    if key(public)!=key(bank) or signature(game,public)!=signature(game,bank): return 'conflict'
+    return 'matched'
 
 def months(now):
     return [f'{y:04d}-{m+1:02d}' for y,m in (divmod(now.year*12+now.month-1-i,12) for i in range(HISTORY_MONTHS))]
@@ -208,6 +280,13 @@ def run(folder,archive_path=None,offline=False,now=None):
             print('Public latest JSON: accessible')
         except Exception as e:
             public_error=str(e); warning('Public latest JSON unavailable: '+public_error)
+    bank={}; bank_error=None
+    if not offline:
+        try:
+            bank=bank_latest()
+            print('CTBC published results: accessible')
+        except Exception as e:
+            bank_error=str(e); warning('CTBC unavailable: '+bank_error)
     for game,(path,old,records,completed,failed,errors,added,fetched) in states.items():
         verified=0; archive_through=None
         if backup:
@@ -222,6 +301,7 @@ def run(folder,archive_path=None,offline=False,now=None):
             except Exception as e:
                 archive_error=str(e); warning(game+' archive rejected: '+str(e)); any_failed=True
         backfill_added=0; public_added=0; public_status='not_checked'; public_game_error=public_error
+        comparison='not_checked' if offline else compare_latest(game,public.get(game),bank.get(game),now)
         if not offline:
             try:
                 for r in VERIFIED_BACKFILL.get(game,[]):
@@ -231,10 +311,18 @@ def run(folder,archive_path=None,offline=False,now=None):
                         else:
                             _,n=append_contiguous(game,records,r); backfill_added+=n; added+=n
                 if game in public:
+                    if comparison=='conflict': raise ValueError('CTBC/novice conflict; public record not appended')
+                    if signature(game,public[game])[0]>expected_day(game,now): raise ValueError('Public draw newer than expected regular date; manual review')
                     public_status,public_added=append_contiguous(game,records,public[game]); added+=public_added
+                    if comparison=='matched':
+                        stored=records[key(public[game])]
+                        stored['cross_verification']={'status':'matched','sources':[NOVICE,CTBC],'checked_at':now.isoformat()}
                 elif public_error: public_status='unavailable'
             except Exception as e:
                 public_status='rejected'; public_game_error=str(e); warning(game+' public sync: '+str(e))
+            if public_status=='rejected' and comparison=='matched': comparison='storage_rejected'
+            if comparison!='matched': warning(f'{game} CTBC / novice: {comparison}')
+            print(f'{game} CTBC / novice: {comparison}')
             print(f'{game} PUBLIC: {public_status}; NEW: {public_added}; VERIFIED BACKFILL: {backfill_added}')
         # Retain failed official markers; latest-only data cannot certify a full month.
         rows=sorted(records.values(),key=lambda r:(str(r['lotteryDate'])[:10],int(key(r))))
@@ -244,7 +332,7 @@ def run(folder,archive_path=None,offline=False,now=None):
             if x//1000000==y//1000000 and y>x+1: gaps.append(f'{x+1}-{y-1}')
         if gaps: warning(game+' missing periods: '+', '.join(gaps)); any_failed=True
         latest=rows[-1]['lotteryDate'][:10] if rows else None
-        out=dict(old,game=game,source=BASE+GAMES[game][0],updated_at=now.isoformat(),count=len(rows),completed_months=sorted(completed),failed_months=sorted(failed,reverse=True),records=rows,update_status={'status':'partial' if failed or gaps or not rows else 'ok','latest_draw':latest,'new_records':added,'api_months':fetched,'api_errors':errors,'annual_verified':verified,'annual_through':archive_through,'annual_error':archive_error,'period_gaps':gaps,'offline':offline,'public_latest_status':public_status,'public_latest_error':public_game_error,'public_latest_date':signature(game,public[game])[0] if game in public else None,'public_added':public_added,'verified_backfill_added':backfill_added})
+        out=dict(old,game=game,source=BASE+GAMES[game][0],updated_at=now.isoformat(),count=len(rows),completed_months=sorted(completed),failed_months=sorted(failed,reverse=True),records=rows,update_status={'status':'partial' if failed or gaps or not rows else 'ok','latest_draw':latest,'new_records':added,'api_months':fetched,'api_errors':errors,'annual_verified':verified,'annual_through':archive_through,'annual_error':archive_error,'period_gaps':gaps,'offline':offline,'cross_verification_status':comparison,'cross_verification_error':bank_error,'cross_verification_expected':expected_day(game,now),'public_latest_status':public_status,'public_latest_error':public_game_error,'public_latest_date':signature(game,public[game])[0] if game in public else None,'public_added':public_added,'verified_backfill_added':backfill_added})
         if fetched: out['last_api_success_at']=now.isoformat()
         tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8'); tmp.replace(path)
         print(f'{game} TOTAL: {len(rows)}; ADDED: {added}; ANNUAL CHECK: {verified}; LATEST: {latest}; FAILED: {sorted(failed)}')
