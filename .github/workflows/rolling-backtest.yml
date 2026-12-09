@@ -1,0 +1,35 @@
+name: Historical Rolling Backtest V10.3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: historical-rolling-v103
+  cancel-in-progress: false
+jobs:
+  backtest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Run historical rolling backtest (offline)
+        run: node rolling_backtest.cjs
+      - name: Save separate historical report
+        run: |
+          git config user.name 'lotto-research-bot'
+          git config user.email 'lotto-research-bot@users.noreply.github.com'
+          git add data/rolling-backtest/latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Historical backtest ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            git pull --rebase || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
