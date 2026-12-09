@@ -690,13 +690,113 @@
         ]
       },
       "checkedAt": "2026-12-08T16:16:31.906Z"
+    },
+    {
+      "id": "daily539-2026-12-09",
+      "game": "daily539",
+      "targetDate": "2026-12-09",
+      "created": "2026-12-09T00:03:21.733Z",
+      "runId": "48192447608",
+      "asOf": "2026-12-08",
+      "asOfPeriod": "115000296",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2026-12"
+      ],
+      "sourceHash": "ceed211a7b0cdaff67f09f440960e6bcd5db5db7a5e92c57173ad7da26532b11",
+      "strategy": "combined",
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            2,
+            22,
+            28,
+            30,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            10,
+            14,
+            24,
+            32,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            3,
+            7,
+            20,
+            25,
+            33
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            13,
+            19,
+            35,
+            37
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            9,
+            11,
+            12,
+            16,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            17,
+            21,
+            23,
+            30,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            18,
+            26,
+            27,
+            29,
+            31
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            5,
+            6,
+            8,
+            28
+          ],
+          "second": null
+        }
+      ],
+      "result": null
     }
   ],
-  "updated": "2026-12-08T16:16:31.906Z",
-  "runId": "48103856010",
+  "updated": "2026-12-09T00:03:21.733Z",
+  "runId": "48192447608",
   "status": {
     "lotto649": "非一般開獎日",
-    "daily539": "非模擬時段（07:00–18:59）",
+    "daily539": "已新增 8 組零元模擬",
     "super638": "非一般開獎日"
   }
 }
