@@ -1,0 +1,2678 @@
+{
+  "version": 1,
+  "mode": "historical-only",
+  "generatedAt": "2026-12-09T14:51:31.871Z",
+  "archiveSha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+  "dataHashes": {
+    "lotto649": "bceeb149e57c7db40b1f204d1d8456b6c266aa79d5d384b4f7887ef1b9c65565",
+    "daily539": "62d00f6f8d65a812345ad9441ea47138cc9f9a58419f5d134cc088ad5a9cf456",
+    "super638": "cb359f980359df052546a94dfba254ed36fff5abeb11d613a760a9bf51ca3831"
+  },
+  "windows": [
+    30,
+    60,
+    100,
+    200
+  ],
+  "nPerSplit": 30,
+  "results": [
+    {
+      "game": "lotto649",
+      "historyCount": 357,
+      "archiveCount": 109,
+      "eligibleTargets": 109,
+      "windows": {
+        "30": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7125,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": -0.07916666666666666,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.7916666666666666,
+                "winRate": 0.0625,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.0375,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6708333333333333,
+                "winRate": 0.0375,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.0125,
+                "maxHit": 4,
+                "delta": -0.12083333333333333,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.7541666666666667,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": -0.0375,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.6791666666666667,
+                "winRate": 0.0125,
+                "anyWinRate": 0.1,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.1125,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.7083333333333334,
+                "winRate": 0.025,
+                "anyWinRate": 0.2,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.08333333333333333,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.7958333333333333,
+                "winRate": 0.05,
+                "anyWinRate": 0.3,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 4,
+                "delta": 0.004166666666666667,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.7666666666666667,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.025,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7083333333333334,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 4,
+                "delta": -0.05416666666666667,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.7625,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6166666666666667,
+                "winRate": 0.0375,
+                "anyWinRate": 0.2,
+                "threePlus": 0.025,
+                "maxHit": 4,
+                "delta": -0.14583333333333334,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.6916666666666667,
+                "winRate": 0.0375,
+                "anyWinRate": 0.2,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.07083333333333333,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.6541666666666667,
+                "winRate": 0.020833333333333332,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.10833333333333334,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.75,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.0125,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.7625,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.2,
+                "threePlus": 0.025,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.7166666666666667,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.04583333333333333,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "60": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7375,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.7375,
+                "winRate": 0.05416666666666667,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7375,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.2,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.8458333333333333,
+                "winRate": 0.058333333333333334,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 3,
+                "delta": 0.10833333333333334,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.2,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.09583333333333334,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.7333333333333333,
+                "winRate": 0.0375,
+                "anyWinRate": 0.3,
+                "threePlus": 0.025,
+                "maxHit": 4,
+                "delta": -0.004166666666666667,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.7,
+                "winRate": 0.0375,
+                "anyWinRate": 0.2,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.0375,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.7,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.0375,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7208333333333333,
+                "winRate": 0.020833333333333332,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.7458333333333333,
+                "winRate": 0.025,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.10416666666666667,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.6708333333333333,
+                "winRate": 0.020833333333333332,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.075,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.575,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.17083333333333334,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.7041666666666667,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.041666666666666664,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.7208333333333333,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.1,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.7125,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 4,
+                "delta": -0.03333333333333333,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7125,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.7125,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7208333333333333,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.7875,
+                "winRate": 0.058333333333333334,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": 0.075,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.8458333333333333,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.0375,
+                "maxHit": 4,
+                "delta": 0.13333333333333333,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.7208333333333333,
+                "winRate": 0.0375,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.025,
+                "maxHit": 4,
+                "delta": 0.008333333333333333,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.6916666666666667,
+                "winRate": 0.025,
+                "anyWinRate": 0.2,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.020833333333333332,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.7625,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 4,
+                "delta": 0.05,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7041666666666667,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.03333333333333333,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.7375,
+                "winRate": 0.025,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7166666666666667,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.020833333333333332,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.6916666666666667,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.04583333333333333,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.7625,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 5,
+                "delta": 0.025,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.675,
+                "winRate": 0.025,
+                "anyWinRate": 0.2,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.0625,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.7291666666666666,
+                "winRate": 0.05,
+                "anyWinRate": 0.3,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": -0.008333333333333333,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.75,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.0125,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "200": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7375,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.041666666666666664,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.6958333333333333,
+                "winRate": 0.0125,
+                "anyWinRate": 0.1,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.8125,
+                "winRate": 0.05,
+                "anyWinRate": 0.3,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0.11666666666666667,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.7541666666666667,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.26666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.058333333333333334,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.6666666666666666,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.029166666666666667,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.7541666666666667,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.058333333333333334,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.6583333333333333,
+                "winRate": 0.020833333333333332,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.0375,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.7458333333333333,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 4,
+                "delta": 0.05,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.7458333333333333,
+                "winRate": 0.029166666666666667,
+                "anyWinRate": 0.2,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.0375,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.7083333333333334,
+                "winRate": 0.0375,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7458333333333333,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 4,
+                "delta": 0.0375,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.7125,
+                "winRate": 0.041666666666666664,
+                "anyWinRate": 0.16666666666666666,
+                "threePlus": 0.025,
+                "maxHit": 4,
+                "delta": 0.004166666666666667,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.7291666666666666,
+                "winRate": 0.03333333333333333,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.020833333333333332,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.7333333333333333,
+                "winRate": 0.016666666666666666,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.025,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.7333333333333333,
+                "winRate": 0.020833333333333332,
+                "anyWinRate": 0.13333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.025,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.7166666666666667,
+                "winRate": 0.0125,
+                "anyWinRate": 0.1,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": 1
+              }
+            }
+          }
+        }
+      },
+      "splits": {
+        "development": [
+          "2026-05-05",
+          "2026-08-14"
+        ],
+        "evaluation": [
+          "2026-08-18",
+          "2026-11-27"
+        ]
+      },
+      "targets": [
+        {
+          "period": "115000050",
+          "date": "2026-05-05"
+        },
+        {
+          "period": "115000051",
+          "date": "2026-05-08"
+        },
+        {
+          "period": "115000052",
+          "date": "2026-05-12"
+        },
+        {
+          "period": "115000053",
+          "date": "2026-05-15"
+        },
+        {
+          "period": "115000054",
+          "date": "2026-05-19"
+        },
+        {
+          "period": "115000055",
+          "date": "2026-05-22"
+        },
+        {
+          "period": "115000056",
+          "date": "2026-05-26"
+        },
+        {
+          "period": "115000057",
+          "date": "2026-05-29"
+        },
+        {
+          "period": "115000058",
+          "date": "2026-06-02"
+        },
+        {
+          "period": "115000059",
+          "date": "2026-06-05"
+        },
+        {
+          "period": "115000060",
+          "date": "2026-06-09"
+        },
+        {
+          "period": "115000061",
+          "date": "2026-06-12"
+        },
+        {
+          "period": "115000062",
+          "date": "2026-06-16"
+        },
+        {
+          "period": "115000063",
+          "date": "2026-06-19"
+        },
+        {
+          "period": "115000064",
+          "date": "2026-06-23"
+        },
+        {
+          "period": "115000065",
+          "date": "2026-06-26"
+        },
+        {
+          "period": "115000066",
+          "date": "2026-06-30"
+        },
+        {
+          "period": "115000067",
+          "date": "2026-07-03"
+        },
+        {
+          "period": "115000068",
+          "date": "2026-07-07"
+        },
+        {
+          "period": "115000069",
+          "date": "2026-07-10"
+        },
+        {
+          "period": "115000070",
+          "date": "2026-07-14"
+        },
+        {
+          "period": "115000071",
+          "date": "2026-07-17"
+        },
+        {
+          "period": "115000072",
+          "date": "2026-07-21"
+        },
+        {
+          "period": "115000073",
+          "date": "2026-07-24"
+        },
+        {
+          "period": "115000074",
+          "date": "2026-07-28"
+        },
+        {
+          "period": "115000075",
+          "date": "2026-07-31"
+        },
+        {
+          "period": "115000076",
+          "date": "2026-08-04"
+        },
+        {
+          "period": "115000077",
+          "date": "2026-08-07"
+        },
+        {
+          "period": "115000078",
+          "date": "2026-08-11"
+        },
+        {
+          "period": "115000079",
+          "date": "2026-08-14"
+        },
+        {
+          "period": "115000080",
+          "date": "2026-08-18"
+        },
+        {
+          "period": "115000081",
+          "date": "2026-08-21"
+        },
+        {
+          "period": "115000082",
+          "date": "2026-08-25"
+        },
+        {
+          "period": "115000083",
+          "date": "2026-08-28"
+        },
+        {
+          "period": "115000084",
+          "date": "2026-09-01"
+        },
+        {
+          "period": "115000085",
+          "date": "2026-09-04"
+        },
+        {
+          "period": "115000086",
+          "date": "2026-09-08"
+        },
+        {
+          "period": "115000087",
+          "date": "2026-09-11"
+        },
+        {
+          "period": "115000088",
+          "date": "2026-09-15"
+        },
+        {
+          "period": "115000089",
+          "date": "2026-09-18"
+        },
+        {
+          "period": "115000090",
+          "date": "2026-09-22"
+        },
+        {
+          "period": "115000091",
+          "date": "2026-09-25"
+        },
+        {
+          "period": "115000092",
+          "date": "2026-09-29"
+        },
+        {
+          "period": "115000093",
+          "date": "2026-10-02"
+        },
+        {
+          "period": "115000094",
+          "date": "2026-10-06"
+        },
+        {
+          "period": "115000095",
+          "date": "2026-10-09"
+        },
+        {
+          "period": "115000096",
+          "date": "2026-10-13"
+        },
+        {
+          "period": "115000097",
+          "date": "2026-10-16"
+        },
+        {
+          "period": "115000098",
+          "date": "2026-10-20"
+        },
+        {
+          "period": "115000099",
+          "date": "2026-10-23"
+        },
+        {
+          "period": "115000100",
+          "date": "2026-10-27"
+        },
+        {
+          "period": "115000101",
+          "date": "2026-10-30"
+        },
+        {
+          "period": "115000102",
+          "date": "2026-11-03"
+        },
+        {
+          "period": "115000103",
+          "date": "2026-11-06"
+        },
+        {
+          "period": "115000104",
+          "date": "2026-11-10"
+        },
+        {
+          "period": "115000105",
+          "date": "2026-11-13"
+        },
+        {
+          "period": "115000106",
+          "date": "2026-11-17"
+        },
+        {
+          "period": "115000107",
+          "date": "2026-11-20"
+        },
+        {
+          "period": "115000108",
+          "date": "2026-11-24"
+        },
+        {
+          "period": "115000109",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "game": "daily539",
+      "historyCount": 952,
+      "archiveCount": 289,
+      "eligibleTargets": 289,
+      "windows": {
+        "30": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0.016666666666666666,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.625,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.075,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.5875,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.36666666666666664,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.0375,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.7208333333333333,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.09583333333333334,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.7625,
+                "winRate": 0.15416666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0.1375,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.6166666666666667,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.6,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.008333333333333333,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.6458333333333334,
+                "winRate": 0.1125,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0.020833333333333332,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6625,
+                "winRate": 0.125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0.05416666666666667,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.6083333333333333,
+                "winRate": 0.09166666666666666,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6791666666666667,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0.07083333333333333,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.6958333333333333,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.5,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.0875,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.6375,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.029166666666666667,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.5666666666666667,
+                "winRate": 0.07916666666666666,
+                "anyWinRate": 0.43333333333333335,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.041666666666666664,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.6791666666666667,
+                "winRate": 0.1125,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.07083333333333333,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.6583333333333333,
+                "winRate": 0.15,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": 0.05,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "60": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.008333333333333333,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.65,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.5875,
+                "winRate": 0.1,
+                "anyWinRate": 0.5,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.0625,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.49166666666666664,
+                "winRate": 0.05416666666666667,
+                "anyWinRate": 0.23333333333333334,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.15833333333333333,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.6583333333333333,
+                "winRate": 0.125,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.6541666666666667,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.004166666666666667,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.5916666666666667,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.058333333333333334,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.6625,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": 0.0125,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6583333333333333,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.041666666666666664,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.6166666666666667,
+                "winRate": 0.1,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.7375,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.12083333333333333,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.6833333333333333,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.5,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": 0.06666666666666667,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.5916666666666667,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.43333333333333335,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.6791666666666667,
+                "winRate": 0.125,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.0625,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.6375,
+                "winRate": 0.1,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.020833333333333332,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.6166666666666667,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.7,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6166666666666667,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.016666666666666666,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.6333333333333333,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6625,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.5,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.029166666666666667,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.575,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.4666666666666667,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.058333333333333334,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.7416666666666667,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.6,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.10833333333333334,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.5416666666666666,
+                "winRate": 0.08333333333333333,
+                "anyWinRate": 0.5,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.09166666666666666,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.6125,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.020833333333333332,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.6125,
+                "winRate": 0.09166666666666666,
+                "anyWinRate": 0.6,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.020833333333333332,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6541666666666667,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.0125,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.6666666666666666,
+                "winRate": 0.1125,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6958333333333333,
+                "winRate": 0.15833333333333333,
+                "anyWinRate": 0.8,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": 0.029166666666666667,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.7083333333333334,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.4666666666666667,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.041666666666666664,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.5,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.1375,
+                "anyWinRate": 0.8,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.6416666666666667,
+                "winRate": 0.125,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.025,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.6208333333333333,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.04583333333333333,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "200": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6375,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.05416666666666667,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.6916666666666667,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.675,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.016666666666666666,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.5208333333333334,
+                "winRate": 0.075,
+                "anyWinRate": 0.3333333333333333,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.17083333333333334,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.6291666666666667,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.5,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": -0.0625,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.6291666666666667,
+                "winRate": 0.1,
+                "anyWinRate": 0.43333333333333335,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.0625,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.6291666666666667,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.0625,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.65,
+                "winRate": 0.1,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.041666666666666664,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.6458333333333334,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.0125,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.6333333333333333,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.6291666666666667,
+                "winRate": 0.125,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0,
+                "maxHit": 2,
+                "delta": -0.004166666666666667,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.7333333333333333,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": 0.1,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.5833333333333334,
+                "winRate": 0.09166666666666666,
+                "anyWinRate": 0.5,
+                "threePlus": 0.004166666666666667,
+                "maxHit": 3,
+                "delta": -0.05,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.5833333333333334,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.05,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.5625,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": -0.07083333333333333,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.6291666666666667,
+                "winRate": 0.1625,
+                "anyWinRate": 0.9666666666666667,
+                "threePlus": 0.008333333333333333,
+                "maxHit": 3,
+                "delta": -0.004166666666666667,
+                "adjustedBound": 1
+              }
+            }
+          }
+        }
+      },
+      "splits": {
+        "development": [
+          "2026-09-22",
+          "2026-10-26"
+        ],
+        "evaluation": [
+          "2026-10-27",
+          "2026-11-30"
+        ]
+      },
+      "targets": [
+        {
+          "period": "115000230",
+          "date": "2026-09-22"
+        },
+        {
+          "period": "115000231",
+          "date": "2026-09-23"
+        },
+        {
+          "period": "115000232",
+          "date": "2026-09-24"
+        },
+        {
+          "period": "115000233",
+          "date": "2026-09-25"
+        },
+        {
+          "period": "115000234",
+          "date": "2026-09-26"
+        },
+        {
+          "period": "115000235",
+          "date": "2026-09-28"
+        },
+        {
+          "period": "115000236",
+          "date": "2026-09-29"
+        },
+        {
+          "period": "115000237",
+          "date": "2026-09-30"
+        },
+        {
+          "period": "115000238",
+          "date": "2026-10-01"
+        },
+        {
+          "period": "115000239",
+          "date": "2026-10-02"
+        },
+        {
+          "period": "115000240",
+          "date": "2026-10-03"
+        },
+        {
+          "period": "115000241",
+          "date": "2026-10-05"
+        },
+        {
+          "period": "115000242",
+          "date": "2026-10-06"
+        },
+        {
+          "period": "115000243",
+          "date": "2026-10-07"
+        },
+        {
+          "period": "115000244",
+          "date": "2026-10-08"
+        },
+        {
+          "period": "115000245",
+          "date": "2026-10-09"
+        },
+        {
+          "period": "115000246",
+          "date": "2026-10-10"
+        },
+        {
+          "period": "115000247",
+          "date": "2026-10-12"
+        },
+        {
+          "period": "115000248",
+          "date": "2026-10-13"
+        },
+        {
+          "period": "115000249",
+          "date": "2026-10-14"
+        },
+        {
+          "period": "115000250",
+          "date": "2026-10-15"
+        },
+        {
+          "period": "115000251",
+          "date": "2026-10-16"
+        },
+        {
+          "period": "115000252",
+          "date": "2026-10-17"
+        },
+        {
+          "period": "115000253",
+          "date": "2026-10-19"
+        },
+        {
+          "period": "115000254",
+          "date": "2026-10-20"
+        },
+        {
+          "period": "115000255",
+          "date": "2026-10-21"
+        },
+        {
+          "period": "115000256",
+          "date": "2026-10-22"
+        },
+        {
+          "period": "115000257",
+          "date": "2026-10-23"
+        },
+        {
+          "period": "115000258",
+          "date": "2026-10-24"
+        },
+        {
+          "period": "115000259",
+          "date": "2026-10-26"
+        },
+        {
+          "period": "115000260",
+          "date": "2026-10-27"
+        },
+        {
+          "period": "115000261",
+          "date": "2026-10-28"
+        },
+        {
+          "period": "115000262",
+          "date": "2026-10-29"
+        },
+        {
+          "period": "115000263",
+          "date": "2026-10-30"
+        },
+        {
+          "period": "115000264",
+          "date": "2026-10-31"
+        },
+        {
+          "period": "115000265",
+          "date": "2026-11-02"
+        },
+        {
+          "period": "115000266",
+          "date": "2026-11-03"
+        },
+        {
+          "period": "115000267",
+          "date": "2026-11-04"
+        },
+        {
+          "period": "115000268",
+          "date": "2026-11-05"
+        },
+        {
+          "period": "115000269",
+          "date": "2026-11-06"
+        },
+        {
+          "period": "115000270",
+          "date": "2026-11-07"
+        },
+        {
+          "period": "115000271",
+          "date": "2026-11-09"
+        },
+        {
+          "period": "115000272",
+          "date": "2026-11-10"
+        },
+        {
+          "period": "115000273",
+          "date": "2026-11-11"
+        },
+        {
+          "period": "115000274",
+          "date": "2026-11-12"
+        },
+        {
+          "period": "115000275",
+          "date": "2026-11-13"
+        },
+        {
+          "period": "115000276",
+          "date": "2026-11-14"
+        },
+        {
+          "period": "115000277",
+          "date": "2026-11-16"
+        },
+        {
+          "period": "115000278",
+          "date": "2026-11-17"
+        },
+        {
+          "period": "115000279",
+          "date": "2026-11-18"
+        },
+        {
+          "period": "115000280",
+          "date": "2026-11-19"
+        },
+        {
+          "period": "115000281",
+          "date": "2026-11-20"
+        },
+        {
+          "period": "115000282",
+          "date": "2026-11-21"
+        },
+        {
+          "period": "115000283",
+          "date": "2026-11-23"
+        },
+        {
+          "period": "115000284",
+          "date": "2026-11-24"
+        },
+        {
+          "period": "115000285",
+          "date": "2026-11-25"
+        },
+        {
+          "period": "115000286",
+          "date": "2026-11-26"
+        },
+        {
+          "period": "115000287",
+          "date": "2026-11-27"
+        },
+        {
+          "period": "115000288",
+          "date": "2026-11-28"
+        },
+        {
+          "period": "115000289",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "game": "super638",
+      "historyCount": 315,
+      "archiveCount": 96,
+      "eligibleTargets": 96,
+      "windows": {
+        "30": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9833333333333333,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.8,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 4,
+                "delta": 0.0375,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.9458333333333333,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.05,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.9625,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.058333333333333334,
+                "maxHit": 4,
+                "delta": 0.016666666666666666,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.9166666666666666,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.0375,
+                "maxHit": 4,
+                "delta": -0.029166666666666667,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.9416666666666667,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.05,
+                "maxHit": 4,
+                "delta": -0.004166666666666667,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 1.025,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 3,
+                "delta": 0.07916666666666666,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.9875,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 3,
+                "delta": 0.041666666666666664,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.925,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": -0.020833333333333332,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9708333333333333,
+                "winRate": 0.125,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.0625,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.9708333333333333,
+                "winRate": 0.09166666666666666,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.9875,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.07083333333333333,
+                "maxHit": 4,
+                "delta": 0.016666666666666666,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.8791666666666667,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": -0.09166666666666666,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 1.0208333333333333,
+                "winRate": 0.15,
+                "anyWinRate": 0.8666666666666667,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 3,
+                "delta": 0.05,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.975,
+                "winRate": 0.1,
+                "anyWinRate": 0.6,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 3,
+                "delta": 0.004166666666666667,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.9833333333333333,
+                "winRate": 0.125,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 4,
+                "delta": 0.0125,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.9541666666666667,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 4,
+                "delta": -0.016666666666666666,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "60": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9708333333333333,
+                "winRate": 0.1375,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.0625,
+                "maxHit": 4,
+                "delta": 0.0375,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.9333333333333333,
+                "winRate": 0.1125,
+                "anyWinRate": 0.6,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 5,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.9333333333333333,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.0375,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.8625,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": -0.07083333333333333,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 1,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": 0.06666666666666667,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 1.0125,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 3,
+                "delta": 0.07916666666666666,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.9458333333333333,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 3,
+                "delta": 0.0125,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.95,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.9,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 3,
+                "delta": 0.016666666666666666,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9375,
+                "winRate": 0.125,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.05,
+                "maxHit": 4,
+                "delta": -0.11666666666666667,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 1.0541666666666667,
+                "winRate": 0.125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.8583333333333333,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 4,
+                "delta": -0.19583333333333333,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.9291666666666667,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.5666666666666667,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 3,
+                "delta": -0.125,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.8375,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.016666666666666666,
+                "maxHit": 3,
+                "delta": -0.21666666666666667,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.8916666666666667,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.03333333333333333,
+                "maxHit": 3,
+                "delta": -0.1625,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.9958333333333333,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 3,
+                "delta": -0.058333333333333334,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.925,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": -0.12916666666666668,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9875,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.9791666666666666,
+                "winRate": 0.1125,
+                "anyWinRate": 0.5333333333333333,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.9458333333333333,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 4,
+                "delta": -0.03333333333333333,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.9,
+                "winRate": 0.09583333333333334,
+                "anyWinRate": 0.7,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 4,
+                "delta": -0.07916666666666666,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 0.9458333333333333,
+                "winRate": 0.12916666666666668,
+                "anyWinRate": 0.8,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 3,
+                "delta": -0.03333333333333333,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 0.9541666666666667,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.03333333333333333,
+                "maxHit": 4,
+                "delta": -0.025,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 1.0625,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.7,
+                "threePlus": 0.07083333333333333,
+                "maxHit": 3,
+                "delta": 0.08333333333333333,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.9625,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 4,
+                "delta": -0.016666666666666666,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9125,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.05,
+                "maxHit": 3,
+                "delta": 0.029166666666666667,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 0.8833333333333333,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.6,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.8916666666666667,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.9041666666666667,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.020833333333333332,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.9083333333333333,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.020833333333333332,
+                "maxHit": 3,
+                "delta": 0.025,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.8916666666666667,
+                "winRate": 0.125,
+                "anyWinRate": 0.8,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": 0.008333333333333333,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.9291666666666667,
+                "winRate": 0.0875,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.0125,
+                "maxHit": 3,
+                "delta": 0.04583333333333333,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.9416666666666667,
+                "winRate": 0.13333333333333333,
+                "anyWinRate": 0.8666666666666667,
+                "threePlus": 0.041666666666666664,
+                "maxHit": 3,
+                "delta": 0.058333333333333334,
+                "adjustedBound": 1
+              }
+            }
+          }
+        },
+        "200": {
+          "development": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.9208333333333333,
+                "winRate": 0.09166666666666666,
+                "anyWinRate": 0.6333333333333333,
+                "threePlus": 0.03333333333333333,
+                "maxHit": 3,
+                "delta": -0.075,
+                "adjustedBound": null
+              },
+              "random": {
+                "meanHits": 0.9958333333333333,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.7,
+                "threePlus": 0.058333333333333334,
+                "maxHit": 4,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 0.9625,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.058333333333333334,
+                "maxHit": 4,
+                "delta": -0.03333333333333333,
+                "adjustedBound": null
+              },
+              "gap": {
+                "meanHits": 0.9291666666666667,
+                "winRate": 0.11666666666666667,
+                "anyWinRate": 0.7,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": -0.06666666666666667,
+                "adjustedBound": null
+              },
+              "pair": {
+                "meanHits": 1.1083333333333334,
+                "winRate": 0.15416666666666667,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 4,
+                "delta": 0.1125,
+                "adjustedBound": null
+              },
+              "triple": {
+                "meanHits": 1.0333333333333334,
+                "winRate": 0.125,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": 0.0375,
+                "adjustedBound": null
+              },
+              "core": {
+                "meanHits": 0.8416666666666667,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.6,
+                "threePlus": 0.05,
+                "maxHit": 3,
+                "delta": -0.15416666666666667,
+                "adjustedBound": null
+              },
+              "coverage": {
+                "meanHits": 0.8916666666666667,
+                "winRate": 0.10416666666666667,
+                "anyWinRate": 0.7666666666666667,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 4,
+                "delta": -0.10416666666666667,
+                "adjustedBound": null
+              }
+            }
+          },
+          "evaluation": {
+            "count": 30,
+            "strategies": {
+              "combined": {
+                "meanHits": 0.95,
+                "winRate": 0.12083333333333333,
+                "anyWinRate": 0.8666666666666667,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 4,
+                "delta": -0.10833333333333334,
+                "adjustedBound": 1
+              },
+              "random": {
+                "meanHits": 1.0583333333333333,
+                "winRate": 0.14583333333333334,
+                "anyWinRate": 0.7333333333333333,
+                "threePlus": 0.03333333333333333,
+                "maxHit": 3,
+                "delta": 0,
+                "adjustedBound": null
+              },
+              "hotcold": {
+                "meanHits": 1.0208333333333333,
+                "winRate": 0.14166666666666666,
+                "anyWinRate": 0.8333333333333334,
+                "threePlus": 0.05416666666666667,
+                "maxHit": 4,
+                "delta": -0.0375,
+                "adjustedBound": 1
+              },
+              "gap": {
+                "meanHits": 0.9416666666666667,
+                "winRate": 0.1,
+                "anyWinRate": 0.5,
+                "threePlus": 0.04583333333333333,
+                "maxHit": 4,
+                "delta": -0.11666666666666667,
+                "adjustedBound": 1
+              },
+              "pair": {
+                "meanHits": 0.9583333333333334,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.0375,
+                "maxHit": 3,
+                "delta": -0.1,
+                "adjustedBound": 1
+              },
+              "triple": {
+                "meanHits": 0.9041666666666667,
+                "winRate": 0.10833333333333334,
+                "anyWinRate": 0.6666666666666666,
+                "threePlus": 0.029166666666666667,
+                "maxHit": 3,
+                "delta": -0.15416666666666667,
+                "adjustedBound": 1
+              },
+              "core": {
+                "meanHits": 0.9375,
+                "winRate": 0.1,
+                "anyWinRate": 0.7,
+                "threePlus": 0.025,
+                "maxHit": 3,
+                "delta": -0.12083333333333333,
+                "adjustedBound": 1
+              },
+              "coverage": {
+                "meanHits": 0.9583333333333334,
+                "winRate": 0.1125,
+                "anyWinRate": 0.7,
+                "threePlus": 0.0375,
+                "maxHit": 4,
+                "delta": -0.1,
+                "adjustedBound": 1
+              }
+            }
+          }
+        }
+      },
+      "splits": {
+        "development": [
+          "2026-05-07",
+          "2026-08-17"
+        ],
+        "evaluation": [
+          "2026-08-20",
+          "2026-11-30"
+        ]
+      },
+      "targets": [
+        {
+          "period": "115000037",
+          "date": "2026-05-07"
+        },
+        {
+          "period": "115000038",
+          "date": "2026-05-11"
+        },
+        {
+          "period": "115000039",
+          "date": "2026-05-14"
+        },
+        {
+          "period": "115000040",
+          "date": "2026-05-18"
+        },
+        {
+          "period": "115000041",
+          "date": "2026-05-21"
+        },
+        {
+          "period": "115000042",
+          "date": "2026-05-25"
+        },
+        {
+          "period": "115000043",
+          "date": "2026-05-28"
+        },
+        {
+          "period": "115000044",
+          "date": "2026-06-01"
+        },
+        {
+          "period": "115000045",
+          "date": "2026-06-04"
+        },
+        {
+          "period": "115000046",
+          "date": "2026-06-08"
+        },
+        {
+          "period": "115000047",
+          "date": "2026-06-11"
+        },
+        {
+          "period": "115000048",
+          "date": "2026-06-15"
+        },
+        {
+          "period": "115000049",
+          "date": "2026-06-18"
+        },
+        {
+          "period": "115000050",
+          "date": "2026-06-22"
+        },
+        {
+          "period": "115000051",
+          "date": "2026-06-25"
+        },
+        {
+          "period": "115000052",
+          "date": "2026-06-29"
+        },
+        {
+          "period": "115000053",
+          "date": "2026-07-02"
+        },
+        {
+          "period": "115000054",
+          "date": "2026-07-06"
+        },
+        {
+          "period": "115000055",
+          "date": "2026-07-09"
+        },
+        {
+          "period": "115000056",
+          "date": "2026-07-13"
+        },
+        {
+          "period": "115000057",
+          "date": "2026-07-16"
+        },
+        {
+          "period": "115000058",
+          "date": "2026-07-20"
+        },
+        {
+          "period": "115000059",
+          "date": "2026-07-23"
+        },
+        {
+          "period": "115000060",
+          "date": "2026-07-27"
+        },
+        {
+          "period": "115000061",
+          "date": "2026-07-30"
+        },
+        {
+          "period": "115000062",
+          "date": "2026-08-03"
+        },
+        {
+          "period": "115000063",
+          "date": "2026-08-06"
+        },
+        {
+          "period": "115000064",
+          "date": "2026-08-10"
+        },
+        {
+          "period": "115000065",
+          "date": "2026-08-13"
+        },
+        {
+          "period": "115000066",
+          "date": "2026-08-17"
+        },
+        {
+          "period": "115000067",
+          "date": "2026-08-20"
+        },
+        {
+          "period": "115000068",
+          "date": "2026-08-24"
+        },
+        {
+          "period": "115000069",
+          "date": "2026-08-27"
+        },
+        {
+          "period": "115000070",
+          "date": "2026-08-31"
+        },
+        {
+          "period": "115000071",
+          "date": "2026-09-03"
+        },
+        {
+          "period": "115000072",
+          "date": "2026-09-07"
+        },
+        {
+          "period": "115000073",
+          "date": "2026-09-10"
+        },
+        {
+          "period": "115000074",
+          "date": "2026-09-14"
+        },
+        {
+          "period": "115000075",
+          "date": "2026-09-17"
+        },
+        {
+          "period": "115000076",
+          "date": "2026-09-21"
+        },
+        {
+          "period": "115000077",
+          "date": "2026-09-24"
+        },
+        {
+          "period": "115000078",
+          "date": "2026-09-28"
+        },
+        {
+          "period": "115000079",
+          "date": "2026-10-01"
+        },
+        {
+          "period": "115000080",
+          "date": "2026-10-05"
+        },
+        {
+          "period": "115000081",
+          "date": "2026-10-08"
+        },
+        {
+          "period": "115000082",
+          "date": "2026-10-12"
+        },
+        {
+          "period": "115000083",
+          "date": "2026-10-15"
+        },
+        {
+          "period": "115000084",
+          "date": "2026-10-19"
+        },
+        {
+          "period": "115000085",
+          "date": "2026-10-22"
+        },
+        {
+          "period": "115000086",
+          "date": "2026-10-26"
+        },
+        {
+          "period": "115000087",
+          "date": "2026-10-29"
+        },
+        {
+          "period": "115000088",
+          "date": "2026-11-02"
+        },
+        {
+          "period": "115000089",
+          "date": "2026-11-05"
+        },
+        {
+          "period": "115000090",
+          "date": "2026-11-09"
+        },
+        {
+          "period": "115000091",
+          "date": "2026-11-12"
+        },
+        {
+          "period": "115000092",
+          "date": "2026-11-16"
+        },
+        {
+          "period": "115000093",
+          "date": "2026-11-19"
+        },
+        {
+          "period": "115000094",
+          "date": "2026-11-23"
+        },
+        {
+          "period": "115000095",
+          "date": "2026-11-26"
+        },
+        {
+          "period": "115000096",
+          "date": "2026-11-30"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "目標期與本地2026年度官方CSV逐期相符；訓練歷史未全數官方核實。",
+    "歷史回測非事前預測；保留段仍是已公開歷史，不能作為獨立前瞻證據。",
+    "校正界為公平獨立開獎假設下、策略事先固定時的探索性單尾Hoeffding指數界（固定 λ=0.25）；84項Bonferroni校正，非預測優勢證明。",
+    "不計獎金、回收率；不改動每日或平行研究紀錄。"
+  ]
+}
