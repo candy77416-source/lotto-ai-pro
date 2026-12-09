@@ -10,42 +10,117 @@ jobs:
       - name: Check public data endpoints (read only)
         run: |
           python3 - <<'PY'
-          import json, urllib.request, urllib.error
-          sources = {
-              'novice public JSON': 'https://lotto.novice.tw/api/latest.php',
-              'go539 public JSON': 'https://today.go539.com/api/lottery?mode=latest',
-          }
-          success = 0
-          for name, url in sources.items():
-              print('\nSOURCE:', name, flush=True)
-              try:
-                  req = urllib.request.Request(url, headers={'User-Agent':'LottoDataResearch/1.0','Accept':'application/json'})
-                  with urllib.request.urlopen(req, timeout=15) as response:
-                      raw = response.read(1024*1024+1)
-                      if len(raw)>1024*1024:
-                          raise ValueError('Oversized response')
-                      print('HTTP:', response.status)
-                  data = json.loads(raw)
-                  print('JSON type:', type(data).__name__)
-                  if name.startswith('novice'):
-                      expected = {'lotto649':(6,49),'daily539':(5,39),'super638':(6,38)}
-                      rows = {r['game']:r for r in data['data'] if r.get('game') in expected}
-                      if not data.get('ok') or set(rows)!=set(expected):
-                          raise ValueError('Missing expected games')
-                      for game,(k,m) in expected.items():
-                          r=rows[game]; n=r['numbers']
-                          if len(n)!=k or len(set(n))!=k or not all(type(x)==int and 1<=x<=m for x in n):
-                              raise ValueError('Invalid numbers: '+game)
-                          s=r.get('special')
-                          if game=='lotto649' and (type(s)!=int or not 1<=s<=49 or s in n): raise ValueError('Invalid special')
-                          if game=='super638' and (type(s)!=int or not 1<=s<=8): raise ValueError('Invalid second zone')
-                          print(game, 'period=',r['period'],'date=',r['date'],'numbers=',n,'special=',s)
-                  else:
-                      print('Response preview:', json.dumps(data, ensure_ascii=True)[:5000])
-                  print('RESULT: JSON accessible (freshness and agreement still require checking)')
-                  success += 1
-              except Exception as e:
-                  print('RESULT: FAILED:', str(e))
-          print('\nAccessible sources:',success,'/',len(sources))
-          raise SystemExit(0 if success else 1)
+          import json, re, urllib.request
+          from datetime import datetime, date, timedelta, timezone
+          from html.parser import HTMLParser
+          from urllib.parse import urlparse
+          
+          GAMES = {'lotto649': ('大樂透', 6, 49, {1,4}), 'daily539': ('今彩539', 5, 39, set(range(6))), 'super638': ('威力彩', 6, 38, {0,3})}
+          URLS = {'novice':'https://lotto.novice.tw/api/latest.php','go539':'https://today.go539.com/api/lottery?mode=latest','ctbc':'https://lotto.ctbcbank.com/result_all.htm'}
+          
+          class PageText(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.parts=[]; self.skip=0
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('script','style'): self.skip+=1
+              def handle_endtag(self, tag):
+                  if tag in ('script','style') and self.skip: self.skip-=1
+              def handle_data(self, data):
+                  if not self.skip: self.parts.append(data)
+          
+          def fetch(url, html=False):
+              req=urllib.request.Request(url, headers={'User-Agent':'LottoDataResearch/1.1','Accept':'text/html' if html else 'application/json'})
+              with urllib.request.urlopen(req,timeout=20) as resp:
+                  print('HTTP:',resp.status)
+                  if urlparse(resp.geturl()).hostname!=urlparse(url).hostname:
+                      raise ValueError('Unexpected redirect host')
+                  raw=resp.read(2*1024*1024+1)
+                  if len(raw)>2*1024*1024: raise ValueError('Oversized response')
+                  if not html: return json.loads(raw)
+                  for enc in (resp.headers.get_content_charset(),'utf-8-sig','cp950','big5'):
+                      if enc:
+                          try: return raw.decode(enc)
+                          except (UnicodeError, LookupError): pass
+                  raise ValueError('Unknown page encoding')
+          
+          def normalize(game,period,day,numbers,special):
+              _,k,m,_=GAMES[game]
+              p=str(period); d=date.fromisoformat(str(day)[:10])
+              if not re.fullmatch(r'\d{9}',p) or int(p[:3])!=d.year-1911: raise ValueError('Invalid period/date')
+              if len(numbers)!=k or any(type(x)!=int or not 1<=x<=m for x in numbers) or len(set(numbers))!=k: raise ValueError('Invalid main numbers')
+              if game=='lotto649' and (type(special)!=int or not 1<=special<=49 or special in numbers): raise ValueError('Invalid special')
+              if game=='super638' and (type(special)!=int or not 1<=special<=8): raise ValueError('Invalid second zone')
+              if game=='daily539': special=None
+              return (p,d.isoformat(),tuple(sorted(numbers)),special)
+          
+          def bank_parse(html):
+              parser=PageText(); parser.feed(html); s=re.sub(r'\s+',' ',' '.join(parser.parts))
+              result={}
+              for game,(name,k,_,_) in GAMES.items():
+                  try:
+                      matches=list(re.finditer(r'遊\s*戲\s*'+re.escape(name)+r'\s*期\s*別\s*第\s*(\d{9})\s*期\s*開獎日期\s*民國\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日',s))
+                      if len(matches)!=1: raise ValueError('Expected exactly one draw header')
+                      h=matches[0]; period,y,m,d=h.groups()
+                      section=s[h.end():]; section=re.split(r'遊\s*戲\s*|獎金分配表',section,maxsplit=1)[0]
+                      nums=re.search(r'依大小順序排列\s*[:：]\s*((?:\d{1,2}\s+){'+str(k-1)+r'}\d{1,2})(?!\d)',section)
+                      if not nums: raise ValueError('Missing sorted numbers')
+                      n=list(map(int,nums.group(1).split())); special=None
+                      if game!='daily539':
+                          label='特別號' if game=='lotto649' else r'第\s*2\s*區'
+                          sm=re.search(label+r'\s*[:：]\s*(\d{1,2})(?!\d)',section[nums.end():])
+                          if not sm: raise ValueError('Missing extra number')
+                          special=int(sm.group(1))
+                      result[game]=normalize(game,period,date(int(y)+1911,int(m),int(d)).isoformat(),n,special)
+                  except Exception as e: print(game,'PARSE FAILED:',e)
+              return result
+          
+          def parse_json(source,data):
+              if not data.get('ok'): raise ValueError('Source did not report ok')
+              result={}
+              for game in GAMES:
+                  try:
+                      if source=='novice':
+                          rows=[r for r in data['data'] if r.get('game')==game]
+                          if len(rows)!=1: raise ValueError('Expected exactly one game')
+                          r=rows[0]
+                      else: r=data['draws']['superLotto638' if game=='super638' else game]
+                      result[game]=normalize(game,r['period'],r['date'],r['numbers'],r.get('special'))
+                  except Exception as e: print(game,'PARSE FAILED:',e)
+              return result
+          
+          def expected_day(game,now):
+              # Before 21:30 Taiwan time, use the previous completed regular draw day.
+              # Special draws are not modeled; report newer records for manual review.
+              d=now.date() if (now.hour,now.minute)>=(21,30) else now.date()-timedelta(days=1)
+              while d.weekday() not in GAMES[game][3]: d-=timedelta(days=1)
+              return d.isoformat()
+          
+          def main():
+              now=datetime.now(timezone(timedelta(hours=8))); results={}
+              print('Taiwan time:',now.isoformat())
+              for source,url in URLS.items():
+                  print('\nSOURCE:',source,flush=True)
+                  try:
+                      data=fetch(url,source=='ctbc')
+                      results[source]=bank_parse(data) if source=='ctbc' else parse_json(source,data)
+                      for game,row in results[source].items():
+                          expected=expected_day(game,now)
+                          status='CURRENT' if row[1]==expected else 'STALE' if row[1]<expected else 'REVIEW NEWER DATE'
+                          print(game,status,'period=',row[0],'date=',row[1],'numbers=',list(row[2]),'special=',row[3], 'expected=',expected)
+                  except Exception as e: print('SOURCE FAILED:',type(e).__name__,str(e)); results[source]={}
+              print('\n=== CTBC / novice latest draw comparison ===')
+              matches=0
+              for game in GAMES:
+                  a=results['novice'].get(game); b=results['ctbc'].get(game); expected=expected_day(game,now)
+                  if not a or not b: status='UNVERIFIED - missing valid source record'
+                  elif a[1]!=expected or b[1]!=expected: status='UNVERIFIED - date not equal to expected regular draw'
+                  elif a!=b: status='CONFLICT - period/date/numbers differ'
+                  else: status='MATCH - same latest draw'; matches+=1
+                  print(game,':',status)
+              print('Latest draws matched:',matches,'/ 3')
+              print('Read-only test. No database changes. Matching sources are not proof of independent provenance.')
+              if not any(results.values()): raise SystemExit(1)
+          
+          if __name__=='__main__': main()
           PY
