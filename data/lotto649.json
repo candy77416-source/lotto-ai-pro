@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-08T23:25:59.701792+08:00",
+  "updated_at": "2026-12-09T14:54:26.567657+08:00",
   "count": 357,
   "completed_months": [
     "2023-12",
@@ -25995,13 +25995,21 @@
       "source_urls": [
         "https://lotto.novice.tw/api/latest.php"
       ],
-      "sellAmount": 97564400
+      "sellAmount": 97564400,
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-09T14:54:26.567657+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
     "latest_draw": "2026-12-08",
-    "new_records": 1,
+    "new_records": 0,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -26012,10 +26020,13 @@
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
-    "public_latest_status": "added",
+    "cross_verification_status": "matched",
+    "cross_verification_error": null,
+    "cross_verification_expected": "2026-12-08",
+    "public_latest_status": "matched",
     "public_latest_error": null,
     "public_latest_date": "2026-12-08",
-    "public_added": 1,
+    "public_added": 0,
     "verified_backfill_added": 0
   }
 }

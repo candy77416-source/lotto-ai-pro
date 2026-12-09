@@ -1,7 +1,7 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-08T23:25:59.701792+08:00",
+  "updated_at": "2026-12-09T14:54:26.567657+08:00",
   "count": 315,
   "completed_months": [
     "2023-12",
@@ -26684,7 +26684,15 @@
       "source_urls": [
         "https://lotto.novice.tw/api/latest.php"
       ],
-      "sellAmount": 59483200
+      "sellAmount": 59483200,
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-09T14:54:26.567657+08:00"
+      }
     }
   ],
   "update_status": {
@@ -26701,6 +26709,9 @@
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
+    "cross_verification_status": "matched",
+    "cross_verification_error": null,
+    "cross_verification_expected": "2026-12-07",
     "public_latest_status": "matched",
     "public_latest_error": null,
     "public_latest_date": "2026-12-07",
