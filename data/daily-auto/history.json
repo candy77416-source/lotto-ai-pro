@@ -115,6 +115,9 @@
         },
         "source": "novice public JSON (not official verification)",
         "sourceStatus": "partial",
+        "officialVerified": false,
+        "crossVerification": null,
+        "verificationStatus": "unverified",
         "groups": [
           {
             "main": [],
@@ -166,7 +169,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-07T16:19:51.849Z"
+      "checkedAt": "2026-12-09T07:04:32.835Z"
     },
     {
       "id": "super638-2026-12-07",
@@ -291,6 +294,16 @@
         },
         "source": "novice public JSON (not official verification)",
         "sourceStatus": "partial",
+        "officialVerified": false,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-09T14:54:26.567657+08:00"
+        },
+        "verificationStatus": "matched",
         "groups": [
           {
             "main": [],
@@ -342,7 +355,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-07T16:19:51.849Z"
+      "checkedAt": "2026-12-09T07:04:32.835Z"
     },
     {
       "id": "lotto649-2026-12-08",
@@ -467,6 +480,16 @@
         },
         "source": "novice public JSON (not official verification)",
         "sourceStatus": "partial",
+        "officialVerified": false,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-09T14:54:26.567657+08:00"
+        },
+        "verificationStatus": "matched",
         "groups": [
           {
             "main": [],
@@ -520,7 +543,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T16:16:31.906Z"
+      "checkedAt": "2026-12-09T07:04:32.835Z"
     },
     {
       "id": "daily539-2026-12-08",
@@ -636,6 +659,16 @@
         },
         "source": "novice public JSON (not official verification)",
         "sourceStatus": "partial",
+        "officialVerified": false,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-09T14:54:26.567657+08:00"
+        },
+        "verificationStatus": "matched",
         "groups": [
           {
             "main": [
@@ -689,7 +722,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T16:16:31.906Z"
+      "checkedAt": "2026-12-09T07:04:32.835Z"
     },
     {
       "id": "daily539-2026-12-09",
@@ -792,8 +825,8 @@
       "result": null
     }
   ],
-  "updated": "2026-12-09T00:28:52.485Z",
-  "runId": "48196372080",
+  "updated": "2026-12-09T07:04:32.835Z",
+  "runId": "48248883837",
   "status": {
     "lotto649": "非一般開獎日",
     "daily539": "已保存當日模擬",
