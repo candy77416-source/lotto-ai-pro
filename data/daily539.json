@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-10T00:00:10.732949+08:00",
-  "count": 953,
+  "updated_at": "2026-12-11T00:01:49.877810+08:00",
+  "count": 954,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -35153,11 +35153,35 @@
         ],
         "checked_at": "2026-12-10T00:00:10.732949+08:00"
       }
+    },
+    {
+      "period": 115000298,
+      "lotteryDate": "2026-12-10T00:00:00",
+      "drawNumberSize": [
+        2,
+        14,
+        30,
+        32,
+        39
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 35437700,
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-11T00:01:49.877810+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-09",
+    "latest_draw": "2026-12-10",
     "new_records": 1,
     "api_months": [],
     "api_errors": {
@@ -35171,10 +35195,10 @@
     "offline": false,
     "cross_verification_status": "matched",
     "cross_verification_error": null,
-    "cross_verification_expected": "2026-12-09",
+    "cross_verification_expected": "2026-12-10",
     "public_latest_status": "added",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-09",
+    "public_latest_date": "2026-12-10",
     "public_added": 1,
     "verified_backfill_added": 0
   }
