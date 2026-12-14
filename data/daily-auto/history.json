@@ -2175,13 +2175,221 @@
         ]
       },
       "checkedAt": "2026-12-14T17:17:31.792Z"
+    },
+    {
+      "id": "lotto649-2026-12-15",
+      "game": "lotto649",
+      "targetDate": "2026-12-15",
+      "created": "2026-12-14T23:39:05.823Z",
+      "runId": "49421431834",
+      "asOf": "2026-12-11",
+      "asOfPeriod": "115000113",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2026-12"
+      ],
+      "sourceHash": "76cfca2c7690ccee458892f723044cbcbeaeb9242c9522fe9b01ca0b102836dc",
+      "strategy": "combined",
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            4,
+            26,
+            29,
+            37,
+            48,
+            49
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            19,
+            25,
+            33,
+            34,
+            40
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            12,
+            14,
+            16,
+            36,
+            47
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            6,
+            15,
+            35,
+            41,
+            43,
+            45
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            13,
+            17,
+            21,
+            24,
+            28,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            3,
+            9,
+            20,
+            39,
+            44
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            22,
+            27,
+            30,
+            39,
+            46
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            1,
+            11,
+            18,
+            23,
+            29,
+            39
+          ],
+          "second": null
+        }
+      ],
+      "result": null
+    },
+    {
+      "id": "daily539-2026-12-15",
+      "game": "daily539",
+      "targetDate": "2026-12-15",
+      "created": "2026-12-14T23:39:05.823Z",
+      "runId": "49421431834",
+      "asOf": "2026-12-14",
+      "asOfPeriod": "115000301",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2026-12"
+      ],
+      "sourceHash": "19f4ad253e8e89cf277ec2aa9d753a5db1987c10efdb5924199d804672086c8e",
+      "strategy": "combined",
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            3,
+            8,
+            14,
+            17,
+            30
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            13,
+            19,
+            24,
+            35,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            6,
+            12,
+            28,
+            29
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            10,
+            32,
+            34,
+            37
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            15,
+            21,
+            23,
+            33,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            1,
+            2,
+            9,
+            16,
+            25
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            4,
+            11,
+            20,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            6,
+            22,
+            27,
+            29,
+            31
+          ],
+          "second": null
+        }
+      ],
+      "result": null
     }
   ],
-  "updated": "2026-12-14T17:17:31.792Z",
-  "runId": "49345767380",
+  "updated": "2026-12-14T23:39:05.823Z",
+  "runId": "49421431834",
   "status": {
-    "lotto649": "非模擬時段（06:00–18:59）",
-    "daily539": "非模擬時段（06:00–18:59）",
+    "lotto649": "已新增 8 組零元模擬",
+    "daily539": "已新增 8 組零元模擬",
     "super638": "非一般開獎日"
   }
 }
