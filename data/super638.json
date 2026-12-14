@@ -1,8 +1,8 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-13T23:32:13.317201+08:00",
-  "count": 316,
+  "updated_at": "2026-12-15T00:06:35.718692+08:00",
+  "count": 317,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -26719,12 +26719,38 @@
         ],
         "checked_at": "2026-12-13T23:32:13.317201+08:00"
       }
+    },
+    {
+      "period": 115000100,
+      "lotteryDate": "2026-12-14T00:00:00",
+      "drawNumberSize": [
+        9,
+        12,
+        24,
+        28,
+        30,
+        38,
+        2
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 58512000,
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-15T00:06:35.718692+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-10",
-    "new_records": 0,
+    "latest_draw": "2026-12-14",
+    "new_records": 1,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -26737,11 +26763,11 @@
     "offline": false,
     "cross_verification_status": "matched",
     "cross_verification_error": null,
-    "cross_verification_expected": "2026-12-10",
-    "public_latest_status": "matched",
+    "cross_verification_expected": "2026-12-14",
+    "public_latest_status": "added",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-10",
-    "public_added": 0,
+    "public_latest_date": "2026-12-14",
+    "public_added": 1,
     "verified_backfill_added": 0
   }
 }
