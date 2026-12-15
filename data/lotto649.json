@@ -1,8 +1,8 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-15T00:06:35.718692+08:00",
-  "count": 358,
+  "updated_at": "2026-12-15T23:56:15.125125+08:00",
+  "count": 359,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -26030,12 +26030,38 @@
         ],
         "checked_at": "2026-12-15T00:06:35.718692+08:00"
       }
+    },
+    {
+      "period": 115000114,
+      "lotteryDate": "2026-12-15T00:00:00",
+      "drawNumberSize": [
+        3,
+        28,
+        31,
+        32,
+        45,
+        47,
+        12
+      ],
+      "record_source": "novice public JSON (not official verification)",
+      "source_urls": [
+        "https://lotto.novice.tw/api/latest.php"
+      ],
+      "sellAmount": 105165850,
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-15T23:56:15.125125+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-11",
-    "new_records": 0,
+    "latest_draw": "2026-12-15",
+    "new_records": 1,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -26048,11 +26074,11 @@
     "offline": false,
     "cross_verification_status": "matched",
     "cross_verification_error": null,
-    "cross_verification_expected": "2026-12-11",
-    "public_latest_status": "matched",
+    "cross_verification_expected": "2026-12-15",
+    "public_latest_status": "added",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-11",
-    "public_added": 0,
+    "public_latest_date": "2026-12-15",
+    "public_added": 1,
     "verified_backfill_added": 0
   }
 }
