@@ -1,7 +1,7 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-15T23:56:15.125125+08:00",
+  "updated_at": "2026-12-16T23:07:23.554607+08:00",
   "count": 317,
   "completed_months": [
     "2023-12",
@@ -26743,7 +26743,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-15T23:56:15.125125+08:00"
+        "checked_at": "2026-12-16T23:07:23.554607+08:00"
       }
     }
   ],
