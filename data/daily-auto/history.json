@@ -2816,7 +2816,85 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-17",
+          "period": "115000304",
+          "n": [
+            6,
+            8,
+            17,
+            29,
+            33
+          ],
+          "second": null,
+          "first": 29
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-17T23:03:06.558186+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              8,
+              29
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              6,
+              17
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              33
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-17T16:20:38.577Z"
     },
     {
       "id": "super638-2026-12-17",
@@ -2924,14 +3002,161 @@
           "second": 7
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-17",
+          "period": "115000101",
+          "n": [
+            2,
+            5,
+            8,
+            14,
+            22,
+            29
+          ],
+          "second": 1,
+          "first": 22
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-17T23:03:06.558186+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              14
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              29
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              22
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              8
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              5,
+              29
+            ],
+            "special": null,
+            "second": true
+          },
+          {
+            "main": [
+              2,
+              29
+            ],
+            "special": null,
+            "second": false
+          }
+        ]
+      },
+      "checkedAt": "2026-12-17T16:20:38.577Z"
     }
   ],
-  "updated": "2026-12-16T23:40:54.079Z",
-  "runId": "49933905093",
+  "updated": "2026-12-17T16:20:38.577Z",
+  "runId": "50099537800",
   "status": {
-    "lotto649": "非一般開獎日",
-    "daily539": "已保存當日模擬",
-    "super638": "已保存當日模擬"
+    "lotto649": "非模擬時段（06:00–18:59）",
+    "daily539": "非模擬時段（06:00–18:59）",
+    "super638": "非一般開獎日"
+  },
+  "review": {
+    "daily539-2026-12-07": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "super638-2026-12-07": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "lotto649-2026-12-08": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-08": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-09": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-10": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "super638-2026-12-10": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "lotto649-2026-12-11": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-11": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-12": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-14": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "super638-2026-12-14": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "lotto649-2026-12-15": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-15": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    },
+    "daily539-2026-12-16": {
+      "observedAt": "2026-12-17T16:20:38.577Z",
+      "reason": "Result source needs review; original retained"
+    }
   }
 }
