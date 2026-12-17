@@ -9632,11 +9632,1706 @@
       "result": null
     }
   ],
-  "updated": "2026-12-16T23:40:55.761Z",
+  "updated": "2026-12-17T16:20:40.136Z",
   "status": {
     "lotto649": "尚無當日原版8組／非開獎日",
-    "daily539": "已保存，不重產",
-    "super638": "已保存，不重產"
+    "daily539": "尚無當日原版8組／非開獎日",
+    "super638": "尚無當日原版8組／非開獎日"
   },
-  "runId": "49933905093"
+  "runId": "50099537800",
+  "verificationLog": [
+    {
+      "recordId": "daily539-2026-12-10",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-10",
+          "period": "115000298",
+          "n": [
+            2,
+            14,
+            30,
+            32,
+            39
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 3,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              5,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 7,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              4,
+              2,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 7,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              1,
+              7,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 15,
+            "wins": 5,
+            "max": 3,
+            "hist": [
+              0,
+              3,
+              3,
+              2,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 6,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 8,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              1,
+              6,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 5,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              3,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-10",
+        "period": "115000298",
+        "n": [
+          2,
+          14,
+          30,
+          32,
+          39
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "super638-2026-12-10",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "86d233b4880599cc03b7731c237ee246e8af7b5f616a6839d2f4c9c8aaa9dd88",
+      "result": {
+        "actual": {
+          "date": "2026-12-10",
+          "period": "115000099",
+          "n": [
+            7,
+            15,
+            18,
+            19,
+            20,
+            25
+          ],
+          "second": 3
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 7,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              3,
+              3,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 10,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              0,
+              6,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 11,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              1,
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 11,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              1,
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 7,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 10,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              2,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 3,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              5,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 9,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              1,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-10",
+        "period": "115000099",
+        "n": [
+          7,
+          15,
+          18,
+          19,
+          20,
+          25
+        ],
+        "second": 3,
+        "first": null
+      }
+    },
+    {
+      "recordId": "lotto649-2026-12-11",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "6fc23d3737d91bb80d6c2aa1111de00ddae73b8d30f3252adf19fc7d2bb80046",
+      "result": {
+        "actual": {
+          "date": "2026-12-11",
+          "period": "115000113",
+          "n": [
+            8,
+            21,
+            25,
+            39,
+            48,
+            49
+          ],
+          "second": 38
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 6,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              5,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 7,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              3,
+              3,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 7,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              3,
+              4,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 9,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              2,
+              4,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 12,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              1,
+              3,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 4,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              6,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 11,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              1,
+              3,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-11",
+        "period": "115000113",
+        "n": [
+          8,
+          21,
+          25,
+          39,
+          48,
+          49
+        ],
+        "second": 38,
+        "first": null
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-11",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-11",
+          "period": "115000299",
+          "n": [
+            28,
+            29,
+            31,
+            36,
+            37
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 3,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              5,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 10,
+            "wins": 3,
+            "max": 3,
+            "hist": [
+              2,
+              3,
+              2,
+              1,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 7,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              1,
+              7,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 3,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              6,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 6,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              4,
+              3,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 5,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              3,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-11",
+        "period": "115000299",
+        "n": [
+          28,
+          29,
+          31,
+          36,
+          37
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-12",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-12",
+          "period": "115000300",
+          "n": [
+            12,
+            16,
+            30,
+            32,
+            33
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 6,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 7,
+            "wins": 1,
+            "max": 3,
+            "hist": [
+              3,
+              4,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 10,
+            "wins": 3,
+            "max": 2,
+            "hist": [
+              1,
+              4,
+              3,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 3,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              5,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 10,
+            "wins": 2,
+            "max": 2,
+            "hist": [
+              0,
+              6,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 8,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 13,
+            "wins": 5,
+            "max": 2,
+            "hist": [
+              0,
+              3,
+              5,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-12",
+        "period": "115000300",
+        "n": [
+          12,
+          16,
+          30,
+          32,
+          33
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-14",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-14",
+          "period": "115000301",
+          "n": [
+            2,
+            5,
+            10,
+            25,
+            39
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 3,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              6,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 1,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 6,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 7,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              4,
+              2,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-14",
+        "period": "115000301",
+        "n": [
+          2,
+          5,
+          10,
+          25,
+          39
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "super638-2026-12-14",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "86d233b4880599cc03b7731c237ee246e8af7b5f616a6839d2f4c9c8aaa9dd88",
+      "result": {
+        "actual": {
+          "date": "2026-12-14",
+          "period": "115000100",
+          "n": [
+            9,
+            12,
+            24,
+            28,
+            30,
+            38
+          ],
+          "second": 2
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 8,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              4,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 6,
+            "wins": 1,
+            "max": 1,
+            "hist": [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 10,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              0,
+              7,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 7,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 11,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              1,
+              3,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 11,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 11,
+            "wins": 2,
+            "max": 3,
+            "hist": [
+              1,
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 7,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              3,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-14",
+        "period": "115000100",
+        "n": [
+          9,
+          12,
+          24,
+          28,
+          30,
+          38
+        ],
+        "second": 2,
+        "first": null
+      }
+    },
+    {
+      "recordId": "lotto649-2026-12-15",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "6fc23d3737d91bb80d6c2aa1111de00ddae73b8d30f3252adf19fc7d2bb80046",
+      "result": {
+        "actual": {
+          "date": "2026-12-15",
+          "period": "115000114",
+          "n": [
+            3,
+            28,
+            31,
+            32,
+            45,
+            47
+          ],
+          "second": 12
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 7,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 8,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 7,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 6,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 9,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              3,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 5,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              4,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 6,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-15",
+        "period": "115000114",
+        "n": [
+          3,
+          28,
+          31,
+          32,
+          45,
+          47
+        ],
+        "second": 12,
+        "first": 31
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-15",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-15",
+          "period": "115000302",
+          "n": [
+            4,
+            9,
+            11,
+            14,
+            29
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 4,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              5,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 2,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              7,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 8,
+            "wins": 2,
+            "max": 2,
+            "hist": [
+              2,
+              4,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 5,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              4,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 5,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              4,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-15",
+        "period": "115000302",
+        "n": [
+          4,
+          9,
+          11,
+          14,
+          29
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-16",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-16",
+          "period": "115000303",
+          "n": [
+            27,
+            30,
+            34,
+            38,
+            39
+          ],
+          "second": null
+        },
+        "verificationStatus": "conflict",
+        "grades": {
+          "combined": {
+            "hits": 5,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              3,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 5,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              4,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 7,
+            "wins": 2,
+            "max": 2,
+            "hist": [
+              3,
+              3,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 15,
+            "wins": 7,
+            "max": 2,
+            "hist": [
+              0,
+              1,
+              7,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 4,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              5,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 7,
+            "wins": 3,
+            "max": 2,
+            "hist": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observedActual": {
+        "date": "2026-12-16",
+        "period": "115000303",
+        "n": [
+          27,
+          30,
+          34,
+          38,
+          39
+        ],
+        "second": null,
+        "first": null
+      }
+    },
+    {
+      "recordId": "daily539-2026-12-17",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "a1aee7bef73ca284fe921abb787e1f2a713ae53cb6ff3c6b052ab1fdb85406f7",
+      "result": {
+        "actual": {
+          "date": "2026-12-17",
+          "period": "115000304",
+          "n": [
+            6,
+            8,
+            17,
+            29,
+            33
+          ],
+          "second": null,
+          "first": 29
+        },
+        "verificationStatus": "matched",
+        "grades": {
+          "combined": {
+            "hits": 5,
+            "wins": 2,
+            "max": 2,
+            "hist": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 8,
+            "wins": 3,
+            "max": 2,
+            "hist": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 7,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 4,
+            "wins": 0,
+            "max": 1,
+            "hist": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 6,
+            "wins": 2,
+            "max": 2,
+            "hist": [
+              4,
+              2,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 4,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              5,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 5,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              4,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "recordId": "super638-2026-12-17",
+      "checkedAt": "2026-12-17T16:20:40.136Z",
+      "sourceHash": "86d233b4880599cc03b7731c237ee246e8af7b5f616a6839d2f4c9c8aaa9dd88",
+      "result": {
+        "actual": {
+          "date": "2026-12-17",
+          "period": "115000101",
+          "n": [
+            2,
+            5,
+            8,
+            14,
+            22,
+            29
+          ],
+          "second": 1,
+          "first": 22
+        },
+        "verificationStatus": "matched",
+        "grades": {
+          "combined": {
+            "hits": 8,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              4,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "random": {
+            "hits": 10,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              2,
+              2,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hotcold": {
+            "hits": 7,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              2,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "gap": {
+            "hits": 12,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              0,
+              4,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pair": {
+            "hits": 10,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              0,
+              6,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "triple": {
+            "hits": 6,
+            "wins": 1,
+            "max": 2,
+            "hist": [
+              3,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "core": {
+            "hits": 10,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              1,
+              4,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "hits": 9,
+            "wins": 0,
+            "max": 2,
+            "hist": [
+              2,
+              3,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
