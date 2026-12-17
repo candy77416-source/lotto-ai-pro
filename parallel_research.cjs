@@ -24,11 +24,34 @@ function generate(id,rows,mode,seed){const g=G[id],p=pool(g),r=rng(seed),f=Array
  if(!best)throw Error('candidate search exhausted');seen.add(best.join(','));best.forEach(n=>used.add(n));combos(best,2).forEach(n=>up.add(n));combos(best,3).forEach(n=>ut.add(n));out.push({n:best,second:id==='super638'?(mode==='random'?1+r(8):secondOrder[i]):null});}
  return out;}
 function grade(id,groups,a){let hits=0,wins=0,max=0;const hist=Array(G[id].k+1).fill(0);for(const t of groups){const h=t.n.filter(n=>a.n.includes(n)).length,s=id==='lotto649'?t.n.includes(a.second):id==='super638'?t.second===a.second:false;hits+=h;hist[h]++;max=Math.max(max,h);wins+=Number(id==='daily539'?h>=2:id==='lotto649'?h>=3||(h===2&&s):h>=3||(h>=1&&s));}return{hits,wins,max,hist};}
-function status(d,a){const u=d.updateStatus||{},v=d.verifications?.get(a.period);if(u.cross_verification_status==='conflict'&&(u.cross_verification_expected===a.date||u.public_latest_date===a.date))return 'conflict';return v?.officialVerified?'official':v?.crossVerification?'matched':'unverified';}
+function status(d,a){const u=d.updateStatus||{},v=d.verifications?.get(a.period);if((u.cross_verification_status==='conflict'||u.verification?.latest==='conflict')&&(u.latest_draw===a.date||u.cross_verification_expected===a.date||u.public_latest_date===a.date))return 'conflict';return v?.officialVerified?'official':v?.crossVerification?'matched':v?.issuerVerified?'issuer':'unverified';}
+function verificationIndex(h) {
+ const entries=h.verificationLog??[];
+ if(!Array.isArray(entries))throw Error('Invalid append-only verification log');
+ const base=new Set(h.records.map(r=>r.id)),out=new Map();
+ for(const e of entries){
+  if(!base.has(e?.recordId)||!Number.isFinite(Date.parse(e.checkedAt))||!e.result||typeof e.result.verificationStatus!=='string')throw Error('Invalid verification event');
+  out.set(e.recordId,e);
+ }
+ return out;
+}
 function validate(h){if(h.version!==1||!Array.isArray(h.records)||new Set(h.records.map(r=>r.id)).size!==h.records.length)throw Error('Invalid research history');for(const r of h.records){if(!G[r.game]||r.id!==r.game+'-'+r.targetDate||!Number.isFinite(Date.parse(r.created))||Date.parse(r.created)>=cutoff(r.targetDate)||!names.every(n=>validGroups(r.game,r.strategies?.[n])))throw Error('Invalid saved research record: '+r.id);}return h;}
 function run(now,db,old,daily){const h=structuredClone(validate(old)),today=dateAt(now),created=now.toISOString();h.updated=created;h.status={};h.runId=process.env.GITHUB_RUN_ID||'local-test';
- for(const r of h.records){const d=db[r.game];if(!d||d.error)continue;const m=d.rows.filter(a=>a.date===r.targetDate);if(m.length!==1||!actualValid(r.game,m[0]))continue;const a=m[0],s=status(d,a);const changed=r.result?.actual&&JSON.stringify(r.result.actual)!==JSON.stringify(a);if(changed||s==='conflict'||r.result?.verificationStatus==='conflict'){r.result={...(r.result||{actual:a}),verificationStatus:'conflict'};continue;}const next={actual:a,verificationStatus:s,grades:Object.fromEntries(names.map(n=>[n,grade(r.game,r.strategies[n],a)]))};if(JSON.stringify(r.result)!==JSON.stringify(next)){r.result=next;r.checkedAt=created;}}
+ const current=verificationIndex(h);
+ for(const r of h.records){
+  const d=db[r.game];if(!d||d.error)continue;
+  const m=d.rows.filter(a=>a.date===r.targetDate);if(m.length!==1||!actualValid(r.game,m[0]))continue;
+  const a=m[0],observed=status(d,a),last=current.get(r.id),previous=last?.result??r.result;
+  const changed=previous?.actual&&JSON.stringify(previous.actual)!==JSON.stringify(a);
+  const next=changed||observed==='conflict'
+    ?{...(previous||{actual:a}),verificationStatus:'conflict'}
+    :{actual:a,verificationStatus:observed,grades:Object.fromEntries(names.map(n=>[n,grade(r.game,r.strategies[n],a)]))};
+  if(JSON.stringify(previous)===JSON.stringify(next))continue;
+  const event={recordId:r.id,checkedAt:created,sourceHash:d.hash??null,result:next};
+  if(changed||observed==='conflict')event.observedActual=a;
+  (h.verificationLog??=[]).push(event);current.set(r.id,event);
+ }
  for(const id of Object.keys(G)){const key=id+'-'+today,d=db[id];if(h.records.some(r=>r.id===key)){h.status[id]='已保存，不重產';continue;}const src=(daily.records||[]).find(r=>r.id===key);if(!src){h.status[id]='尚無當日原版8組／非開獎日';continue;}if(now.getTime()>=cutoff(today)||!Number.isFinite(Date.parse(src.created))||Date.parse(src.created)>now.getTime()||Date.parse(src.created)>=cutoff(today)){h.status[id]='已過19:00截止，不補做';continue;}if(!d||d.error||d.rows.some(r=>r.date>=today)||d.hash!==src.sourceHash||src.strategy!=='combined'||src.window!==100||!validGroups(id,src.groups)||src.asOf!==prior(id,today)){h.status[id]='原版資料快照或條件不一致，跳過';continue;}const rows=d.rows.filter(r=>r.date<today).slice(-100);if(rows.length!==100||rows.at(-1)?.period!==src.asOfPeriod||!actualValid(id,rows.at(-1))||!Array.isArray(d.gaps)||d.gaps.length||status(d,rows.at(-1))==='conflict'){h.status[id]='前期資料不足或衝突，跳過';continue;}const seed=hash('parallel-v1|'+key+'|'+d.hash),strategies={combined:structuredClone(src.groups)};for(const n of names.slice(1))strategies[n]=generate(id,rows,n,seed+'|'+n);h.records.push({id:key,game:id,targetDate:today,created,runId:h.runId,originalCreated:src.created,sourceHash:d.hash,asOf:src.asOf,asOfPeriod:src.asOfPeriod,window:100,sourceStatus:d.status,strategies,result:null});h.status[id]='已保存8策略×8組（含原版）';}
  return validate(h);}
-function main(){const daily=JSON.parse(fs.readFileSync(dailyFile,'utf8'));if(daily.version!==1||!Array.isArray(daily.records))throw Error('Invalid original daily history');const old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};const h=run(new Date(),loadDb(),old,daily);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Research saved',h.records.length,'draws; checked',h.records.filter(r=>r.result&&r.result.verificationStatus!=='conflict').length);}
-if(require.main===module)main();module.exports={run,grade,generate,validate,names};
+function main(){const daily=JSON.parse(fs.readFileSync(dailyFile,'utf8'));if(daily.version!==1||!Array.isArray(daily.records))throw Error('Invalid original daily history');const old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};const h=run(new Date(),loadDb(),old,daily);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));const checked=verificationIndex(h);console.log('Research saved',h.records.length,'draws; checked',h.records.filter(r=>{const result=checked.get(r.id)?.result??r.result;return result&&result.verificationStatus!=='conflict';}).length);}
+if(require.main===module)main();module.exports={run,grade,generate,validate,names,verificationIndex};

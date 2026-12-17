@@ -1,8 +1,10 @@
 """V10.1 data sync: official API, annual archive fallback, fail-visible diagnostics."""
-import argparse, csv, io, json, os, re, time, urllib.request, urllib.parse, urllib.error, zipfile
+import argparse, copy, hashlib, csv, io, json, os, re, time, urllib.request, urllib.parse, urllib.error, zipfile
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 from html.parser import HTMLParser
+from data_quality import add_evidence, appear_signature, record_order, assess, month_status, record_financials
+from draw_calendar import latest_expected, month_pairs, period_successor
 
 BASE = 'https://api.taiwanlottery.com/TLCAPIWeB/Lottery/'
 CATALOG = 'https://gaze.nta.gov.tw/dntmb/OpenData/csvDw?ntaCode=D423F'
@@ -25,7 +27,6 @@ LIMIT = 20 * 1024 * 1024
 
 CTBC = 'https://lotto.ctbcbank.com/result_all.htm'
 BANK_GAMES = {game: (v[2], v[3], v[4], None) for game,v in GAMES.items()}
-REGULAR = {'lotto649': {1,4}, 'super638': {0,3}, 'daily539': set(range(6))}
 
 class PageText(HTMLParser):
     def __init__(self):
@@ -61,7 +62,12 @@ def bank_parse(html):
                 sm=re.search(label+r'\s*[:：]\s*(\d{1,2})(?!\d)',section[nums.end():])
                 if not sm: raise ValueError('Missing extra number')
                 special=int(sm.group(1))
-            result[game]=bank_row(game,period,date(int(y)+1911,int(m),int(d)).isoformat(),n,special)
+            row=bank_row(game,period,date(int(y)+1911,int(m),int(d)).isoformat(),n,special)
+            seq=re.search(r'依開出順序排列\s*[:：]\s*((?:\d{1,2}\s+){'+str(k-1)+r'}\d{1,2})(?!\d)',section)
+            if seq:
+                row['drawNumberAppear']=list(map(int,seq.group(1).split()))+([special] if game!='daily539' else [])
+                appear_signature(row,k,game!='daily539')
+            result[game]=row
         except Exception as e: print(game,'PARSE FAILED:',e)
     return result
 
@@ -80,12 +86,39 @@ def bank_latest():
         else: raise ValueError('Unknown page encoding')
     result=bank_parse(html)
     if not result: raise ValueError('No valid bank records')
-    return result
+    evidence={'source':'CTBC issuer results','url':CTBC,'sha256':hashlib.sha256(raw).hexdigest(),
+              'observed_at':datetime.now(TZ).isoformat(),'first_public_at':None}
+    return {game:dict(r,_issuer_evidence=evidence) for game,r in result.items()}
 
 def expected_day(game,now):
-    d=now.date() if (now.hour,now.minute)>=(21,30) else now.date()-timedelta(days=1)
-    while d.weekday() not in REGULAR[game]: d-=timedelta(days=1)
-    return d.isoformat()
+    return latest_expected(game,now).isoformat()
+
+def month_verified_through(game,records,incoming,month,now):
+    target=month_pairs(game,month,now)
+    if not incoming or not target:
+        return False
+    got={}
+    for r in incoming:
+        d=signature(game,r)[0]
+        if d in got or d[:7]!=month:
+            return False
+        got[d]=int(key(r))
+    stored={int(key(r)) for r in records.values() if signature(game,r)[0][:7]==month}
+    if got.keys()!=target.keys() or stored!=set(got.values()):
+        return False
+    if any(p is not None and p!=got[d] for d,p in target.items()):
+        return False
+    ids=[got[d] for d in sorted(got)]
+    if any(not period_successor(a,b) for a,b in zip(ids,ids[1:])):
+        return False
+    previous=[(signature(game,r)[0],int(key(r))) for r in records.values() if signature(game,r)[0][:7]<month]
+    if previous:
+        prior_day,prior_id=max(previous)
+        if not period_successor(prior_id,ids[0]):
+            return False
+    elif not all(p is not None for p in target.values()) and ids[0]%1000000!=1:
+        return False
+    return True
 
 def compare_latest(game,public,bank,now):
     if public is None or bank is None: return 'unavailable'
@@ -97,12 +130,14 @@ def compare_latest(game,public,bank,now):
 def months(now):
     return [f'{y:04d}-{m+1:02d}' for y,m in (divmod(now.year*12+now.month-1-i,12) for i in range(HISTORY_MONTHS))]
 
-def download(url):
+def download(url, allowed_host=None):
     # No spoofing, proxy or bypass of a forbidden response.
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={'User-Agent':'LottoDataResearch/1.0','Accept':'*/*'})
             with urllib.request.urlopen(req, timeout=12) as r:
+                if allowed_host and urllib.parse.urlparse(r.geturl()).hostname!=allowed_host:
+                    raise ValueError('Unexpected archive redirect host')
                 data = r.read(LIMIT+1)
                 if len(data)>LIMIT: raise ValueError('Download too large')
                 return data
@@ -124,7 +159,7 @@ def key(row): return str(int(row['period']))
 def signature(game,row):
     _,_,_,k,m,extra=GAMES[game]
     p=key(row); d=date.fromisoformat(str(row['lotteryDate'])[:10]); a=row['drawNumberSize']
-    if len(p)!=9 or int(p[:3])!=d.year-1911 or int(p[3:])<1: raise ValueError('Invalid period/date')
+    if len(p) not in (8,9) or int(p[:-6])!=d.year-1911 or int(p[-6:])<1: raise ValueError('Invalid period/date')
     if not isinstance(a,list) or len(a)!=k+bool(extra) or any(type(x)!=int for x in a): raise ValueError('Invalid number count')
     main=tuple(sorted(a[:k])); s=a[k] if extra else None
     if len(set(main))!=k or any(not 1<=n<=m for n in main): raise ValueError('Invalid main numbers')
@@ -132,13 +167,20 @@ def signature(game,row):
     if game=='super638' and not 1<=s<=8: raise ValueError('Invalid second zone')
     return d.isoformat(),main,s
 
-def fetch(game,month):
+def fetch(game,month,now=None):
     endpoint,field,*_=GAMES[game]
     params=urllib.parse.urlencode({'period':'','month':month,'pageNum':1,'pageSize':100})
-    rows=json.loads(download(BASE+endpoint+'?'+params))['content'][field]
+    url=BASE+endpoint+'?'+params
+    raw=download(url)
+    rows=json.loads(raw)['content'][field]
+    checked=(now or datetime.now(TZ)).isoformat()
+    evidence={'source':'Taiwan Lottery monthly API','url':url,'sha256':hashlib.sha256(raw).hexdigest(),
+              'observed_at':checked,'first_public_at':None}
     if not isinstance(rows,list) or len(rows)>100: raise ValueError('Invalid API result')
     for r in rows:
         if signature(game,r)[0][:7]!=month: raise ValueError('Unexpected month')
+        if now and signature(game,r)[0]>now.date().isoformat(): raise ValueError('Future API draw')
+        r['_operator_evidence']=evidence
     if len({key(r) for r in rows})!=len(rows): raise ValueError('Duplicate API periods')
     return rows
 
@@ -146,14 +188,16 @@ def archive_rows(raw,year):
     output={}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         for game,(_,_,cn,k,m,extra) in GAMES.items():
-            expected=f'{cn}_{year}.csv'; matches=[]
+            expected={f'{cn}_{year}.csv',f'{cn}_{year}01_{year}12.csv'}; matches=[]
             for info in z.infolist():
                 name=info.filename
                 variants=[name]
                 try: variants.append(name.encode('cp437').decode('cp950'))
                 except UnicodeError: pass
-                if any(v.rsplit('/',1)[-1]==expected for v in variants): matches.append(info)
-            if len(matches)!=1 or matches[0].file_size>LIMIT: raise ValueError('Missing or oversized '+expected)
+                if any(v.rsplit('/',1)[-1] in expected for v in variants): matches.append(info)
+            if year==2007 and game=='super638' and not matches:
+                output[game]=[]; continue # Official catalogue has no game before its 2008 launch.
+            if len(matches)!=1 or matches[0].file_size>LIMIT: raise ValueError('Missing or oversized '+str(expected))
             data={}
             for line in csv.DictReader(io.StringIO(decode(z.read(matches[0])))):
                 p=int(line['期別']); d=datetime.strptime(line['開獎日期'],'%Y/%m/%d').date()
@@ -164,10 +208,10 @@ def archive_rows(raw,year):
                 signature(game,r)
                 if key(r) in data: raise ValueError('Duplicate archive period')
                 data[key(r)]=r
-            if not data: raise ValueError('Empty archive '+expected)
+            if not data: raise ValueError('Empty archive '+str(expected))
             # Annual file starts at period 1 and should not have internal holes.
             ids=sorted(map(int,data)); start=(year-1911)*1000000+1
-            if ids[0]!=start or ids!=list(range(start,ids[-1]+1)): raise ValueError('Archive period gaps '+expected)
+            if ids[0]!=start or ids!=list(range(start,ids[-1]+1)): raise ValueError('Archive period gaps '+str(expected))
             output[game]=list(data.values())
     return output
 
@@ -178,7 +222,7 @@ def archive_url(year):
         if not re.fullmatch(rf'(?:{year}|{year-1911})(?:年|年度)?',label): continue
         url=str(row.get('下載連結','')).strip(); parsed=urllib.parse.urlparse(url)
         host=parsed.hostname or ''
-        if parsed.scheme=='https' and (host=='taiwanlottery.com' or host.endswith('.taiwanlottery.com') or host=='smcampaign.megatime.com.tw' or host.endswith('.gov.tw')):
+        if parsed.scheme=='https' and (host=='taiwanlottery.com' or host.endswith('.taiwanlottery.com') or host in {'smcampaign.megatime.com.tw','cdn.taiwanlottery.com.tw'} or host.endswith('.gov.tw')):
             return url
     raise ValueError('Official archive link not found for '+str(year))
 
@@ -192,6 +236,41 @@ def merge(game,records,incoming):
         if p not in records: pending[p]=r
     records.update(pending)
     return len(pending)
+
+def merge_official(game,records,incoming):
+    trial=records.copy()
+    n=GAMES[game][3]; extra=bool(GAMES[game][5])
+    for raw in incoming:
+        r=copy.deepcopy(raw); evidence=r.pop('_operator_evidence')
+        p=key(r); signature(game,r)
+        if p in trial and signature(game,r)!=signature(game,trial[p]):
+            raise ValueError('Conflicting official draw '+p+'; original preserved')
+        target=copy.deepcopy(trial[p]) if p in trial else r
+        add_evidence(target,'official_verification',evidence)
+        if p in trial:
+            record_financials(game,target,r,evidence)
+        if r.get('drawNumberAppear') is not None:
+            try: record_order(target,r,n,extra,evidence)
+            except ValueError as e: raise ValueError(f'Order validation failed for {p}: {e}') from e
+        trial[p]=target
+    new=len(trial)-len(records)
+    records.update(trial)
+    return new
+
+def merge_issuer(game,records,raw,now):
+    r=copy.deepcopy(raw); evidence=r.pop('_issuer_evidence')
+    p=key(r)
+    if signature(game,r)[0]>expected_day(game,now):
+        raise ValueError('Issuer draw after regular expected date; calendar review')
+    # Never replace existing draw values, even when source is authoritative.
+    trial=records.copy()
+    status,n=append_contiguous(game,trial,r)
+    target=copy.deepcopy(trial[p])
+    add_evidence(target,'issuer_verification',evidence)
+    record_order(target,r,GAMES[game][3],bool(GAMES[game][5]),evidence)
+    trial[p]=target
+    records.update(trial)
+    return status,n
 
 def novice_latest(now):
     data=json.loads(download(NOVICE))
@@ -230,15 +309,32 @@ def warning(msg):
     print('WARNING',msg)
     if os.environ.get('GITHUB_ACTIONS')=='true': print('::warning::'+str(msg).replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
 
-def run(folder,archive_path=None,offline=False,now=None):
+def run(folder,archive_path=None,offline=False,now=None,archive_origins=None):
     now=now or datetime.now(TZ); folder.mkdir(exist_ok=True,parents=True)
-    ms=months(now); backup={}; archive_error=None
+    ms=months(now); backup={}; archive_error=None; archives=[]
+    def register_archive(raw,year,url):
+        values=archive_rows(raw,year)
+        evidence={'source':'Taiwan Lottery annual CSV','url':url,
+                  'sha256':hashlib.sha256(raw).hexdigest(),'observed_at':now.isoformat(),
+                  'first_public_at':None}
+        for game in GAMES:
+            for row in values[game]:
+                if signature(game,row)[0]>now.date().isoformat():
+                    raise ValueError('Future draw found in annual archive')
+                row['_operator_evidence']=evidence
+        archives.append((year,values))
+        return values
     if archive_path:
-        backup=archive_rows(archive_path.read_bytes(),now.year)
+        for local in ([archive_path] if isinstance(archive_path,Path) else archive_path):
+            if not re.fullmatch(r'20\d{2}\.zip',local.name):
+                raise ValueError('Archive filename must be YYYY.zip')
+            year=int(local.stem)
+            values=register_archive(local.read_bytes(),year,(archive_origins or {}).get(year,'local:'+local.name))
+            if year==now.year: backup=values
     elif not offline:
         # Fetch annual archive only when needed, below.
         pass
-    states={}; blocked=set(); any_failed=False
+    states={}; blocked=set(); any_failed=False; conflicts={g:[] for g in GAMES}; verified_to_date={g:None for g in GAMES}; reopened_months={}
     for game,(endpoint,*_) in GAMES.items():
         path=folder/(game+'.json'); old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
         records={}
@@ -246,30 +342,44 @@ def run(folder,archive_path=None,offline=False,now=None):
             p=key(r); signature(game,r)
             if p in records: raise ValueError('Duplicate existing period '+game+' '+p)
             records[p]=r
-        completed=set(old.get('completed_months',[])); failed=set(old.get('failed_months',[])); errors={}; added=0; fetched=[]
+        completed, failed, reopened_months[game] = month_status(old.get('completed_months',[]),old.get('failed_months',[]),now.strftime('%Y-%m'))
+        errors={}; added=0; fetched=[]
         if not offline:
             for month in ms:
                 if month in completed and month not in ms[:2] and month not in failed: continue
                 try:
                     if game in blocked: raise ValueError('API returned 403; not retrying this game')
-                    rows=fetch(game,month)
+                    rows=fetch(game,month,now)
                     if not rows:
                         # A current month may legitimately have no draws yet.
                         raise ValueError('Empty month; current month may have no draws yet')
-                    added+=merge(game,records,rows); completed.add(month); failed.discard(month); fetched.append(month)
+                    added+=merge_official(game,records,rows)
+                    # The ongoing month is observations to date, not full archive coverage.
+                    if month_verified_through(game,records,rows,month,now):
+                        failed.discard(month)
+                        if month==now.strftime('%Y-%m'):
+                            verified_to_date[game]=max(signature(game,r)[0] for r in rows)
+                        else: completed.add(month)
+                    else:
+                        completed.discard(month); failed.add(month)
+                        errors[month]='Official API responded, but complete coverage to the expected date was not demonstrated'
+                    fetched.append(month)
                 except Exception as e:
                     if isinstance(e,urllib.error.HTTPError) and e.code==403: blocked.add(game)
-                    failed.add(month); errors[month]=str(e); warning(f'{game} {month}: {e}')
+                    if any(k in str(e).lower() for k in ('conflict','order validation')): conflicts[game].append(str(e))
+                    completed.discard(month); failed.add(month); errors[month]=str(e); warning(f'{game} {month}: {e}')
                 if game not in blocked: time.sleep(.25)
         states[game]=(path,old,records,completed,failed,errors,added,fetched)
     if not offline and not backup and any(s[5] for s in states.values()):
-        try: backup=archive_rows(download(archive_url(now.year)),now.year)
+        try:
+            url=archive_url(now.year)
+            backup=register_archive(download(url,urllib.parse.urlparse(url).hostname),now.year,url)
         except Exception as e:
             archive_error=str(e); warning('Online annual archive unavailable: '+archive_error)
             local=Path(__file__).resolve().parent / f'{now.year}.zip'
             if local.exists():
                 try:
-                    backup=archive_rows(local.read_bytes(),now.year)
+                    backup=register_archive(local.read_bytes(),now.year,'local:'+local.name)
                     print('Using local official annual archive:',local.name)
                 except Exception as local_error:
                     warning('Local annual archive rejected: '+str(local_error))
@@ -289,19 +399,36 @@ def run(folder,archive_path=None,offline=False,now=None):
             bank_error=str(e); warning('CTBC unavailable: '+bank_error)
     for game,(path,old,records,completed,failed,errors,added,fetched) in states.items():
         verified=0; archive_through=None
-        if backup:
+        for archive_year, current_archive in sorted(archives,key=lambda x:x[0]):
             try:
-                incoming=backup[game]; added+=merge(game,records,incoming); verified=len(incoming)
+                incoming=current_archive[game]
+                if not incoming: continue
+                added+=merge_official(game,records,incoming); verified+=len(incoming)
                 archive_through=max(signature(game,r)[0] for r in incoming)
                 # The latest month of the archive is not assumed complete until the fifth of the next month.
                 for month in {r['lotteryDate'][:7] for r in incoming}:
                     y,m=map(int,month.split('-')); next_y,next_m=(y+1,1) if m==12 else (y,m+1)
-                    if month<archive_through[:7] or (month==archive_through[:7] and now.date()>=date(next_y,next_m,5)):
-                        completed.add(month); failed.discard(month)
+                    if now.date()>=date(next_y,next_m,1):
+                        month_rows=[r for r in incoming if r['lotteryDate'][:7]==month]
+                        if month_verified_through(game,records,month_rows,month,now):
+                            completed.add(month); failed.discard(month)
+                        elif month in failed:
+                            warning(game+' annual month cannot clear missing coverage: '+month)
             except Exception as e:
                 archive_error=str(e); warning(game+' archive rejected: '+str(e)); any_failed=True
+                if any(k in str(e).lower() for k in ('conflict','order validation')): conflicts[game].append(str(e))
         backfill_added=0; public_added=0; public_status='not_checked'; public_game_error=public_error
         comparison='not_checked' if offline else compare_latest(game,public.get(game),bank.get(game),now)
+        issuer_status='not_checked' if offline else 'unavailable'
+        if game in bank:
+            try:
+                if comparison=='conflict': raise ValueError('Issuer and public source conflict')
+                issuer_status,amount=merge_issuer(game,records,bank[game],now)
+                added+=amount
+            except Exception as e:
+                issuer_status='conflict' if 'conflict' in str(e).lower() else 'rejected'
+                if issuer_status=='conflict': conflicts[game].append(str(e))
+                warning(game+' issuer sync: '+str(e))
         if not offline:
             try:
                 for r in VERIFIED_BACKFILL.get(game,[]):
@@ -333,6 +460,24 @@ def run(folder,archive_path=None,offline=False,now=None):
         if gaps: warning(game+' missing periods: '+', '.join(gaps)); any_failed=True
         latest=rows[-1]['lotteryDate'][:10] if rows else None
         out=dict(old,game=game,source=BASE+GAMES[game][0],updated_at=now.isoformat(),count=len(rows),completed_months=sorted(completed),failed_months=sorted(failed,reverse=True),records=rows,update_status={'status':'partial' if failed or gaps or not rows else 'ok','latest_draw':latest,'new_records':added,'api_months':fetched,'api_errors':errors,'annual_verified':verified,'annual_through':archive_through,'annual_error':archive_error,'period_gaps':gaps,'offline':offline,'cross_verification_status':comparison,'cross_verification_error':bank_error,'cross_verification_expected':expected_day(game,now),'public_latest_status':public_status,'public_latest_error':public_game_error,'public_latest_date':signature(game,public[game])[0] if game in public else None,'public_added':public_added,'verified_backfill_added':backfill_added})
+        if offline:
+            # Preserve prior online transport evidence; offline verification is not a fresh check.
+            for name in ('api_months','api_errors','annual_error','cross_verification_status','cross_verification_error',
+                         'cross_verification_expected','public_latest_status','public_latest_error','public_latest_date'):
+                if name in old.get('update_status',{}):
+                    out['update_status'][name]=old['update_status'][name]
+            if not archive_through:
+                out['update_status']['annual_through']=old.get('update_status',{}).get('annual_through')
+        out['update_status'].update(assess(rows,GAMES[game][3],bool(GAMES[game][5]),gaps,failed,
+            expected_day(game,now),now,api_state='not_checked' if offline else 'partial' if errors and fetched else
+            'unavailable' if errors else 'responded' if fetched else 'not_needed',
+            archive_state='verified' if verified else 'unavailable' if archive_error else 'not_checked',
+            issuer_state=issuer_status,offline=offline,conflicts=conflicts[game]))
+        prior_reopened=old.get('update_status',{}).get('integrity',{}).get('legacy_months_reopened',[])
+        if reopened_months[game] or prior_reopened:
+            out['update_status']['integrity']['legacy_months_reopened']=sorted(set(prior_reopened) | set(reopened_months[game]))
+        if verified_to_date[game]:
+            out['update_status']['integrity']['current_month_verified_through']=verified_to_date[game]
         if fetched: out['last_api_success_at']=now.isoformat()
         tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8'); tmp.replace(path)
         print(f'{game} TOTAL: {len(rows)}; ADDED: {added}; ANNUAL CHECK: {verified}; LATEST: {latest}; FAILED: {sorted(failed)}')
@@ -340,7 +485,7 @@ def run(folder,archive_path=None,offline=False,now=None):
     return 2 if any_failed else 0
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--data-dir',type=Path,default=Path('data'));p.add_argument('--archive',type=Path);p.add_argument('--offline',action='store_true');p.add_argument('--strict',action='store_true',help='Return nonzero if sync incomplete (use with always-save workflow)');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--data-dir',type=Path,default=Path('data'));p.add_argument('--archive',type=Path,action='append',help='Verified YYYY.zip annual file; repeat for multiple years');p.add_argument('--offline',action='store_true');p.add_argument('--strict',action='store_true',help='Return nonzero if sync incomplete (use with always-save workflow)');args=p.parse_args()
     # Existing workflow saves diagnostics only on success; strict mode is enabled after workflow is upgraded.
     code=run(args.data_dir,args.archive,args.offline)
     if code: warning('Data sync incomplete; existing records retained. See failed_months and update_status.')

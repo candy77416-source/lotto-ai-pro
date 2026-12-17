@@ -1,4 +1,4 @@
-name: Daily Automatic Simulation V10.1
+name: Daily Automatic Simulation V10.5
 on:
   workflow_dispatch:
   schedule:
@@ -6,13 +6,15 @@ on:
     - cron: '47 22 * * *'
     - cron: '17 23 * * *'
     - cron: '47 15 * * *'
-permissions:
-  contents: write
+permissions: {}
 concurrency:
   group: daily-auto-v98
   cancel-in-progress: false
 jobs:
   daily:
+    if: ${{ github.repository == 'candy77416-source/lotto-ai-pro' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -33,7 +35,7 @@ jobs:
           git commit -m "Daily simulation ${GITHUB_RUN_ID}"
           for attempt in 1 2 3; do
             git pull --rebase || exit 1
-            if git push; then exit 0; fi
+            if git push origin HEAD:refs/heads/main; then echo "History pushed at $(date -u +%FT%TZ)"; exit 0; fi
             sleep 3
           done
           exit 1
@@ -46,7 +48,7 @@ jobs:
           git commit -m "Parallel research ${GITHUB_RUN_ID}"
           for attempt in 1 2 3; do
             git pull --rebase || exit 1
-            if git push; then exit 0; fi
+            if git push origin HEAD:refs/heads/main; then echo "History pushed at $(date -u +%FT%TZ)"; exit 0; fi
             sleep 3
           done
           exit 1
