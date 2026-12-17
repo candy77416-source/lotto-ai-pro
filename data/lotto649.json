@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-16T23:07:23.554607+08:00",
+  "updated_at": "2026-12-17T23:03:06.558186+08:00",
   "count": 359,
   "completed_months": [
     "2023-12",
@@ -39,8 +39,7 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11",
-    "2026-12"
+    "2026-11"
   ],
   "failed_months": [
     "2026-12"
@@ -18002,7 +18001,16 @@
         "lastPrize": 0,
         "winnerCount": 32152,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000002,
@@ -18075,7 +18083,16 @@
         "lastPrize": 0,
         "winnerCount": 33926,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000003,
@@ -18148,7 +18165,16 @@
         "lastPrize": 0,
         "winnerCount": 32275,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000004,
@@ -18221,7 +18247,16 @@
         "lastPrize": 0,
         "winnerCount": 34467,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000005,
@@ -18294,7 +18329,16 @@
         "lastPrize": 0,
         "winnerCount": 38842,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000006,
@@ -18367,7 +18411,16 @@
         "lastPrize": 0,
         "winnerCount": 31903,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000007,
@@ -18440,7 +18493,16 @@
         "lastPrize": 0,
         "winnerCount": 31915,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000008,
@@ -18513,7 +18575,16 @@
         "lastPrize": 0,
         "winnerCount": 38014,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000009,
@@ -18586,7 +18657,16 @@
         "lastPrize": 0,
         "winnerCount": 38332,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000010,
@@ -18659,7 +18739,16 @@
         "lastPrize": 0,
         "winnerCount": 37562,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000011,
@@ -18732,7 +18821,16 @@
         "lastPrize": 0,
         "winnerCount": 39294,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000012,
@@ -18805,7 +18903,16 @@
         "lastPrize": 0,
         "winnerCount": 42313,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000013,
@@ -18878,7 +18985,16 @@
         "lastPrize": 0,
         "winnerCount": 69587,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000014,
@@ -18951,7 +19067,16 @@
         "lastPrize": 0,
         "winnerCount": 66026,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000015,
@@ -19024,7 +19149,16 @@
         "lastPrize": 0,
         "winnerCount": 62938,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000016,
@@ -19097,7 +19231,16 @@
         "lastPrize": 0,
         "winnerCount": 82253,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000017,
@@ -19170,7 +19313,16 @@
         "lastPrize": 0,
         "winnerCount": 96788,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000018,
@@ -19243,7 +19395,16 @@
         "lastPrize": 0,
         "winnerCount": 115297,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000019,
@@ -19316,7 +19477,16 @@
         "lastPrize": 0,
         "winnerCount": 92510,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000020,
@@ -19389,7 +19559,16 @@
         "lastPrize": 0,
         "winnerCount": 87631,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000021,
@@ -19462,7 +19641,16 @@
         "lastPrize": 0,
         "winnerCount": 96168,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000022,
@@ -19535,7 +19723,16 @@
         "lastPrize": 0,
         "winnerCount": 84726,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000023,
@@ -19608,7 +19805,16 @@
         "lastPrize": 0,
         "winnerCount": 82918,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000024,
@@ -19681,7 +19887,16 @@
         "lastPrize": 0,
         "winnerCount": 65429,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000025,
@@ -19754,7 +19969,16 @@
         "lastPrize": 0,
         "winnerCount": 67798,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000026,
@@ -19827,7 +20051,16 @@
         "lastPrize": 0,
         "winnerCount": 54897,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000027,
@@ -19900,7 +20133,16 @@
         "lastPrize": 0,
         "winnerCount": 52340,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000028,
@@ -19973,7 +20215,16 @@
         "lastPrize": 0,
         "winnerCount": 53120,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000029,
@@ -20046,7 +20297,16 @@
         "lastPrize": 0,
         "winnerCount": 51535,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000030,
@@ -20119,7 +20379,16 @@
         "lastPrize": 0,
         "winnerCount": 46368,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000031,
@@ -20192,7 +20461,16 @@
         "lastPrize": 0,
         "winnerCount": 56315,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000032,
@@ -20265,7 +20543,16 @@
         "lastPrize": 0,
         "winnerCount": 68977,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000033,
@@ -20338,7 +20625,16 @@
         "lastPrize": 0,
         "winnerCount": 51128,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000034,
@@ -20411,7 +20707,16 @@
         "lastPrize": 0,
         "winnerCount": 33398,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000035,
@@ -20484,7 +20789,16 @@
         "lastPrize": 0,
         "winnerCount": 33393,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000036,
@@ -20557,7 +20871,16 @@
         "lastPrize": 0,
         "winnerCount": 36087,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000037,
@@ -20630,7 +20953,16 @@
         "lastPrize": 0,
         "winnerCount": 33728,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000038,
@@ -20703,7 +21035,16 @@
         "lastPrize": 0,
         "winnerCount": 28698,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000039,
@@ -20776,7 +21117,16 @@
         "lastPrize": 0,
         "winnerCount": 37146,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000040,
@@ -20849,7 +21199,16 @@
         "lastPrize": 0,
         "winnerCount": 32812,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000041,
@@ -20922,7 +21281,16 @@
         "lastPrize": 0,
         "winnerCount": 33276,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000042,
@@ -20995,7 +21363,16 @@
         "lastPrize": 0,
         "winnerCount": 36776,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000043,
@@ -21068,7 +21445,16 @@
         "lastPrize": 0,
         "winnerCount": 37237,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000044,
@@ -21141,7 +21527,16 @@
         "lastPrize": 0,
         "winnerCount": 37125,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000045,
@@ -21214,7 +21609,16 @@
         "lastPrize": 0,
         "winnerCount": 40277,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000046,
@@ -21287,7 +21691,16 @@
         "lastPrize": 0,
         "winnerCount": 38131,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000047,
@@ -21360,7 +21773,16 @@
         "lastPrize": 0,
         "winnerCount": 28160,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000048,
@@ -21433,7 +21855,16 @@
         "lastPrize": 0,
         "winnerCount": 32255,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000049,
@@ -21506,7 +21937,16 @@
         "lastPrize": 0,
         "winnerCount": 28151,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000050,
@@ -21579,7 +22019,16 @@
         "lastPrize": 0,
         "winnerCount": 31365,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000051,
@@ -21652,7 +22101,16 @@
         "lastPrize": 0,
         "winnerCount": 30662,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000052,
@@ -21725,7 +22183,16 @@
         "lastPrize": 0,
         "winnerCount": 34250,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000053,
@@ -21798,7 +22265,16 @@
         "lastPrize": 0,
         "winnerCount": 26988,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000054,
@@ -21871,7 +22347,16 @@
         "lastPrize": 0,
         "winnerCount": 30369,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000055,
@@ -21944,7 +22429,16 @@
         "lastPrize": 0,
         "winnerCount": 29977,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000056,
@@ -22017,7 +22511,16 @@
         "lastPrize": 0,
         "winnerCount": 26227,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000057,
@@ -22090,7 +22593,16 @@
         "lastPrize": 0,
         "winnerCount": 27393,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000058,
@@ -22163,7 +22675,16 @@
         "lastPrize": 0,
         "winnerCount": 33193,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000059,
@@ -22236,7 +22757,16 @@
         "lastPrize": 0,
         "winnerCount": 39877,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000060,
@@ -22309,7 +22839,16 @@
         "lastPrize": 0,
         "winnerCount": 44321,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000061,
@@ -22382,7 +22921,16 @@
         "lastPrize": 0,
         "winnerCount": 49068,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000062,
@@ -22455,7 +23003,16 @@
         "lastPrize": 0,
         "winnerCount": 65420,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000063,
@@ -22528,7 +23085,16 @@
         "lastPrize": 0,
         "winnerCount": 68023,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000064,
@@ -22601,7 +23167,16 @@
         "lastPrize": 0,
         "winnerCount": 62950,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000065,
@@ -22674,7 +23249,16 @@
         "lastPrize": 0,
         "winnerCount": 56732,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000066,
@@ -22747,7 +23331,16 @@
         "lastPrize": 0,
         "winnerCount": 65832,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000067,
@@ -22820,7 +23413,16 @@
         "lastPrize": 0,
         "winnerCount": 64382,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000068,
@@ -22893,7 +23495,16 @@
         "lastPrize": 0,
         "winnerCount": 72286,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000069,
@@ -22966,7 +23577,16 @@
         "lastPrize": 0,
         "winnerCount": 70711,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000070,
@@ -23039,7 +23659,16 @@
         "lastPrize": 0,
         "winnerCount": 71295,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000071,
@@ -23112,7 +23741,16 @@
         "lastPrize": 0,
         "winnerCount": 112337,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000072,
@@ -23185,7 +23823,16 @@
         "lastPrize": 0,
         "winnerCount": 95658,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000073,
@@ -23258,7 +23905,16 @@
         "lastPrize": 0,
         "winnerCount": 100051,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000074,
@@ -23331,7 +23987,16 @@
         "lastPrize": 0,
         "winnerCount": 117082,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000075,
@@ -23404,7 +24069,16 @@
         "lastPrize": 0,
         "winnerCount": 31818,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000076,
@@ -23477,7 +24151,16 @@
         "lastPrize": 0,
         "winnerCount": 33486,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000077,
@@ -23550,7 +24233,16 @@
         "lastPrize": 0,
         "winnerCount": 34722,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000078,
@@ -23623,7 +24315,16 @@
         "lastPrize": 0,
         "winnerCount": 36699,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000079,
@@ -23696,7 +24397,16 @@
         "lastPrize": 0,
         "winnerCount": 32577,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000080,
@@ -23769,7 +24479,16 @@
         "lastPrize": 0,
         "winnerCount": 29486,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000081,
@@ -23842,7 +24561,16 @@
         "lastPrize": 0,
         "winnerCount": 31991,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000082,
@@ -23915,7 +24643,16 @@
         "lastPrize": 0,
         "winnerCount": 27600,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000083,
@@ -23988,7 +24725,16 @@
         "lastPrize": 0,
         "winnerCount": 33705,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000084,
@@ -24061,7 +24807,16 @@
         "lastPrize": 0,
         "winnerCount": 32695,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000085,
@@ -24134,7 +24889,16 @@
         "lastPrize": 0,
         "winnerCount": 40203,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000086,
@@ -24207,7 +24971,16 @@
         "lastPrize": 0,
         "winnerCount": 38993,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000087,
@@ -24280,7 +25053,16 @@
         "lastPrize": 0,
         "winnerCount": 29559,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000088,
@@ -24353,7 +25135,16 @@
         "lastPrize": 0,
         "winnerCount": 48132,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000089,
@@ -24426,7 +25217,16 @@
         "lastPrize": 0,
         "winnerCount": 51026,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000090,
@@ -24499,7 +25299,16 @@
         "lastPrize": 0,
         "winnerCount": 49720,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000091,
@@ -24572,7 +25381,16 @@
         "lastPrize": 0,
         "winnerCount": 68462,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000092,
@@ -24645,7 +25463,16 @@
         "lastPrize": 0,
         "winnerCount": 57969,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000093,
@@ -24718,7 +25545,16 @@
         "lastPrize": 0,
         "winnerCount": 52125,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000094,
@@ -24791,7 +25627,16 @@
         "lastPrize": 0,
         "winnerCount": 53010,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000095,
@@ -24864,7 +25709,16 @@
         "lastPrize": 0,
         "winnerCount": 64949,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000096,
@@ -24937,7 +25791,16 @@
         "lastPrize": 0,
         "winnerCount": 55308,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000097,
@@ -25010,7 +25873,16 @@
         "lastPrize": 0,
         "winnerCount": 39017,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000098,
@@ -25083,7 +25955,16 @@
         "lastPrize": 0,
         "winnerCount": 39853,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000099,
@@ -25156,7 +26037,16 @@
         "lastPrize": 0,
         "winnerCount": 39246,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000100,
@@ -25229,7 +26119,16 @@
         "lastPrize": 0,
         "winnerCount": 32247,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000101,
@@ -25302,7 +26201,16 @@
         "lastPrize": 0,
         "winnerCount": 32921,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000102,
@@ -25375,7 +26283,16 @@
         "lastPrize": 0,
         "winnerCount": 36040,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000103,
@@ -25448,7 +26365,16 @@
         "lastPrize": 0,
         "winnerCount": 34210,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000104,
@@ -25521,7 +26447,16 @@
         "lastPrize": 0,
         "winnerCount": 29461,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000105,
@@ -25594,7 +26529,16 @@
         "lastPrize": 0,
         "winnerCount": 36242,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000106,
@@ -25667,7 +26611,16 @@
         "lastPrize": 0,
         "winnerCount": 29901,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000107,
@@ -25740,7 +26693,16 @@
         "lastPrize": 0,
         "winnerCount": 37210,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000108,
@@ -25813,7 +26775,16 @@
         "lastPrize": 0,
         "winnerCount": 33950,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000109,
@@ -25886,7 +26857,16 @@
         "lastPrize": 0,
         "winnerCount": 31281,
         "perPrize": 400
-      }
+      },
+      "official_verification": [
+        {
+          "source": "Taiwan Lottery annual CSV",
+          "url": "local:2026.zip",
+          "sha256": "90567d60cf8d8a3ab370637f8b6bc417a7281bdbfc714ed78b06a273615fa4d0",
+          "observed_at": "2026-12-17T23:03:06.558186+08:00",
+          "first_public_at": null
+        }
+      ]
     },
     {
       "period": 115000110,
@@ -26054,8 +27034,44 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-16T23:07:23.554607+08:00"
-      }
+        "checked_at": "2026-12-17T23:03:06.558186+08:00"
+      },
+      "issuer_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "3de0730583a02dc558fbac8fa29b0def79e825473d87bd2d0069a6598c1b0432",
+          "observed_at": "2026-12-17T23:03:38.856108+08:00",
+          "first_public_at": null
+        }
+      ],
+      "drawNumberAppear": [
+        31,
+        28,
+        32,
+        47,
+        45,
+        3,
+        12
+      ],
+      "draw_order_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "3de0730583a02dc558fbac8fa29b0def79e825473d87bd2d0069a6598c1b0432",
+          "observed_at": "2026-12-17T23:03:38.856108+08:00",
+          "first_public_at": null,
+          "values": [
+            31,
+            28,
+            32,
+            47,
+            45,
+            3,
+            12
+          ]
+        }
+      ]
     }
   ],
   "update_status": {
@@ -26079,6 +27095,40 @@
     "public_latest_error": null,
     "public_latest_date": "2026-12-15",
     "public_added": 0,
-    "verified_backfill_added": 0
+    "verified_backfill_added": 0,
+    "refresh": {
+      "mode": "online",
+      "monthly_api": "unavailable",
+      "annual_archive": "verified",
+      "issuer_page": "matched",
+      "freshness": "current_for_regular_schedule"
+    },
+    "integrity": {
+      "period_coverage": "no_internal_period_gaps",
+      "months_pending_official_coverage": [
+        "2026-12"
+      ],
+      "latest_official_verified": false,
+      "official_verified_count": 109,
+      "duplicate_dates": [],
+      "future_dates": [],
+      "conflicts": [],
+      "checked_through": "2026-12-15",
+      "legacy_months_reopened": [
+        "2026-12"
+      ]
+    },
+    "verification": {
+      "latest": "issuer_verified",
+      "operator_rows": 109,
+      "issuer_rows": 1
+    },
+    "draw_order": {
+      "source_verified": 1,
+      "consistent_unverified": 355,
+      "missing": 3,
+      "invalid": 0,
+      "invalid_periods": []
+    }
   }
 }
