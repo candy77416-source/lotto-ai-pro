@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-17T23:03:06.558186+08:00",
-  "count": 960,
+  "updated_at": "2026-12-18T23:00:45.468952+08:00",
+  "count": 961,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -37953,11 +37953,66 @@
         ],
         "checked_at": "2026-12-17T23:03:06.558186+08:00"
       }
+    },
+    {
+      "period": 115000305,
+      "lotteryDate": "2026-12-18T00:00:00",
+      "drawNumberSize": [
+        3,
+        6,
+        9,
+        16,
+        21
+      ],
+      "record_source": "CTBC published results",
+      "source_urls": [
+        "https://lotto.ctbcbank.com/result_all.htm"
+      ],
+      "drawNumberAppear": [
+        16,
+        6,
+        3,
+        9,
+        21
+      ],
+      "issuer_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "3d0b6d6a1bc380ae50287cde78bd15c49fde1be2b18371d61a5a7e855135071f",
+          "observed_at": "2026-12-18T23:01:17.678612+08:00",
+          "first_public_at": null
+        }
+      ],
+      "draw_order_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "3d0b6d6a1bc380ae50287cde78bd15c49fde1be2b18371d61a5a7e855135071f",
+          "observed_at": "2026-12-18T23:01:17.678612+08:00",
+          "first_public_at": null,
+          "values": [
+            16,
+            6,
+            3,
+            9,
+            21
+          ]
+        }
+      ],
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2026-12-18T23:00:45.468952+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-17",
+    "latest_draw": "2026-12-18",
     "new_records": 1,
     "api_months": [],
     "api_errors": {
@@ -37971,10 +38026,10 @@
     "offline": false,
     "cross_verification_status": "matched",
     "cross_verification_error": null,
-    "cross_verification_expected": "2026-12-17",
+    "cross_verification_expected": "2026-12-18",
     "public_latest_status": "matched",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-17",
+    "public_latest_date": "2026-12-18",
     "public_added": 0,
     "verified_backfill_added": 0,
     "refresh": {
@@ -37994,15 +38049,15 @@
       "duplicate_dates": [],
       "future_dates": [],
       "conflicts": [],
-      "checked_through": "2026-12-17"
+      "checked_through": "2026-12-18"
     },
     "verification": {
       "latest": "issuer_verified",
       "operator_rows": 289,
-      "issuer_rows": 1
+      "issuer_rows": 2
     },
     "draw_order": {
-      "source_verified": 1,
+      "source_verified": 2,
       "consistent_unverified": 945,
       "missing": 14,
       "invalid": 0,
