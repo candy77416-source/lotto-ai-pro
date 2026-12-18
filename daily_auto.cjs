@@ -128,7 +128,39 @@ function inputContinuity(rows,window){
 function checkSaved(now,db,h,allow=null){const created=now.toISOString(),addVerification=verificationAppender(h);
  for(const r of h.records){if(allow&&!allow(r))continue;const d=db[r.game];if(!d||d.error)continue;const matches=d.rows.filter(x=>x.date===r.targetDate);if(matches.length!==1||!validActual(r.game,matches[0]))continue;const a=matches[0];if(Date.parse(r.created)>=Date.parse(r.targetDate+'T20:00:00+08:00'))throw Error('late simulation in history');const source=d.sources.get(a.period)||'unknown';const v=resultVerification(d,a);if(r.result){if(v.verificationStatus==='conflict'||JSON.stringify(r.result.actual)!==JSON.stringify(a)){h.review??={};if(!Object.hasOwn(h.review,r.id))h.review[r.id]={observedAt:created,reason:'Result source needs review; original retained'};}else addVerification(r,v,created);continue;}const result={actual:a,source,sourceStatus:d.status,...v,groups:r.groups.map(x=>({main:x.n.filter(n=>a.n.includes(n)),special:r.game==='lotto649'?x.n.includes(a.second):null,second:r.game==='super638'?x.second===a.second:null}))};if(v.verificationStatus!=='conflict'){r.result=result;r.checkedAt=created;}}
  return h;}
-function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);
+
+// The three portfolios are stored separately from the original eight.
+function updateT10(now,db,h,clock){
+ const forecast=require('./t10-engine.cjs'), today=day(now);
+ h.t10??=[];
+ if(!Array.isArray(h.t10)||new Set(h.t10.map(x=>x.id+x.day)).size!==h.t10.length)throw Error('Invalid T10 history');
+ h.t10Status={};
+ for(const p of h.t10){
+  const d=db[p.id];if(!d||d.error||today<p.day)continue;
+  const matches=d.rows.filter(x=>x.date===p.day);
+  if(matches.length!==1||!validActual(p.id,matches[0]))continue;
+  const a=matches[0],v=resultVerification(d,a);
+  const same=b=>b.period===a.period&&b.n.join()===a.n.join()&&b.second===a.second;
+  if(v.verificationStatus==='conflict'||(p.result&&!same(p.result.actual))){
+   p.review=true;continue;
+  }
+  if(!p.result)p.result={actual:a,checkedAt:now.toISOString(),verification:v.verificationStatus,
+   hits:p.groups.map(g=>g.map(x=>({main:intersection(x.n,a.n),extra:p.id==='super638'?x.second===a.second:p.id==='lotto649'&&x.n.includes(a.second)})))};
+ }
+ for(const id of Object.keys(G)){
+  if(!scheduled(id,today)||h.t10.some(x=>x.id===id&&x.day===today))continue;
+  const d=db[id],rows=d?.rows?.slice(-10);
+  if(+now<Date.parse(today+'T06:00:00+08:00')||+now>=Date.parse(today+'T19:00:00+08:00'))continue;
+  if(!rows||rows.length!==10||rows.at(-1).date!==prior(id,today)||inputContinuity(rows,10)||rows.some(x=>!validActual(id,x)||resultVerification(d,x).verificationStatus==='conflict')){
+   h.t10Status[id]='前十期資料待核對';continue;
+  }
+  const p=forecast(id,today,rows),savedAt=new Date(Math.max(+now,+clock()));
+  if(+savedAt>=Date.parse(today+'T19:00:00+08:00'))continue;
+  h.t10.push({...p,savedAt:savedAt.toISOString(),runId:h.runId,sourceHash:d.hash});
+ }
+}
+
+function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
 
  for(const id of Object.keys(G)){const d=db[id];const key=id+'-'+today;const existing=h.records.find(r=>r.id===key);if(existing){const timing=morningTiming(today,existing.generatedAt??existing.created);h.status[id]=timing==='after_deadline'?'已保存當日模擬（08:00 後）':'已保存當日模擬'+(timing==='before_deadline'?(existing.generatedAt?'（08:00 前完成運算）':'（08:00 前建立；舊紀錄未記運算完成時間）'):'');continue;}if(!scheduled(id,today)){h.status[id]='非一般開獎日';continue;}if(hour<6||hour>=19){h.status[id]='非模擬時段（06:00–18:59）';continue;}if(d.error){h.status[id]='資料讀取失敗：'+d.error;continue;}if(d.rows.some(r=>r.date>=today)){h.status[id]='已有當日或更晚資料，不產生事後紀錄';continue;}const rows=d.rows.filter(r=>r.date<today);if(rows.length<100||rows.at(-1)?.date!==prior(id,today)||!validActual(id,rows.at(-1))){h.status[id]='前一期資料不足或過期，暫停模擬；預期 '+prior(id,today);continue;}if(Array.isArray(d.gaps)&&d.gaps.length){h.status[id]='資料回報期別缺漏，暫停模擬';continue;}const extraPeriod=special(id,today,today);if(extraPeriod!==null&&nextPeriod(today,rows.at(-1).period)!==extraPeriod){h.status[id]='加開期別與前期不符，暫停模擬';continue;}const opts={count:8,mode:'lab12',goal:4,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};const issue=inputContinuity(rows,opts.window);if(issue){h.status[id]=issue;continue;}
  const inputs=Object.values(db);
