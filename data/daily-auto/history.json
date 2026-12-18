@@ -3205,7 +3205,89 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-18",
+          "period": "115000115",
+          "n": [
+            4,
+            8,
+            26,
+            40,
+            48,
+            49
+          ],
+          "second": 1,
+          "first": 48
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-18T23:00:45.468952+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              26,
+              49
+            ],
+            "special": true,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              40
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              48
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              4,
+              40,
+              49
+            ],
+            "special": false,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-18T16:18:46.401Z"
     },
     {
       "id": "daily539-2026-12-18",
@@ -3315,14 +3397,91 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-18",
+          "period": "115000305",
+          "n": [
+            3,
+            6,
+            9,
+            16,
+            21
+          ],
+          "second": null,
+          "first": 16
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-18T23:00:45.468952+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              6
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              9
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              3,
+              21
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-18T16:18:46.401Z"
     }
   ],
-  "updated": "2026-12-17T23:39:14.757Z",
-  "runId": "50185067855",
+  "updated": "2026-12-18T16:18:46.401Z",
+  "runId": "50336412784",
   "status": {
-    "lotto649": "已保存當日模擬（08:00 前完成運算）",
-    "daily539": "已保存當日模擬（08:00 前完成運算）",
+    "lotto649": "非一般開獎日",
+    "daily539": "非模擬時段（06:00–18:59）",
     "super638": "非一般開獎日"
   },
   "review": {
@@ -3388,8 +3547,1084 @@
     }
   },
   "t10": [
-    {"id":"lotto649","day":"2026-12-18","asOf":"2026-12-15","groups":[[{"n":[3,7,8,27,32,48],"second":null},{"n":[11,13,28,39,42,44],"second":null},{"n":[1,15,38,40,45,49],"second":null},{"n":[6,12,14,21,37,47],"second":null},{"n":[10,16,20,24,25,34],"second":null},{"n":[18,19,22,29,31,35],"second":null},{"n":[4,17,32,33,41,46],"second":null},{"n":[8,9,12,23,36,43],"second":null}],[{"n":[24,27,28,32,35,45],"second":null},{"n":[7,12,13,25,38,48],"second":null},{"n":[3,8,21,32,39,40],"second":null},{"n":[19,27,33,37,42,47],"second":null},{"n":[10,11,15,16,23,49],"second":null},{"n":[2,18,20,28,31,46],"second":null},{"n":[13,14,26,36,43,44],"second":null},{"n":[1,5,7,17,30,45],"second":null}],[{"n":[3,13,25,28,39,40],"second":null},{"n":[7,8,17,21,32,45],"second":null},{"n":[15,27,38,42,44,47],"second":null},{"n":[12,13,27,32,34,48],"second":null},{"n":[1,18,28,35,45,47],"second":null},{"n":[3,8,31,36,42,43],"second":null},{"n":[4,7,24,40,46,49],"second":null},{"n":[6,12,14,21,23,25],"second":null}]],"sourceCommit":"93331f67f0575fb79c6c2f236b513c0ad4254149","origin":"T10-20261218"},
-    {"id":"daily539","day":"2026-12-18","asOf":"2026-12-17","groups":[[{"n":[5,14,29,33,39],"second":null},{"n":[2,6,11,30,38],"second":null},{"n":[8,9,17,26,27],"second":null},{"n":[3,12,16,32,34],"second":null},{"n":[1,4,10,35,36],"second":null},{"n":[18,19,24,25,31],"second":null},{"n":[7,21,28,32,37],"second":null},{"n":[15,20,22,23,33],"second":null}],[{"n":[2,14,17,30,32],"second":null},{"n":[1,9,33,38,39],"second":null},{"n":[10,11,12,25,38],"second":null},{"n":[6,27,28,29,31],"second":null},{"n":[3,4,8,29,37],"second":null},{"n":[5,19,21,23,34],"second":null},{"n":[7,13,16,35,36],"second":null},{"n":[17,18,22,24,33],"second":null}],[{"n":[2,10,14,30,39],"second":null},{"n":[8,11,29,33,39],"second":null},{"n":[4,27,29,34,38],"second":null},{"n":[5,12,25,26,30],"second":null},{"n":[2,6,9,16,33],"second":null},{"n":[11,14,17,19,32],"second":null},{"n":[5,17,21,31,37],"second":null},{"n":[8,9,10,32,36],"second":null}]],"sourceCommit":"93331f67f0575fb79c6c2f236b513c0ad4254149","origin":"T10-20261218"},
-    {"id":"super638","day":"2026-12-21","asOf":"2026-12-17","groups":[[{"n":[2,5,8,14,22,25],"second":6},{"n":[7,15,23,28,29,38],"second":1},{"n":[3,17,18,30,36,37],"second":4},{"n":[10,12,21,24,31,34],"second":7},{"n":[5,6,9,13,19,33],"second":2},{"n":[1,4,11,16,20,28],"second":5},{"n":[3,19,20,26,27,32],"second":8},{"n":[16,18,25,29,32,35],"second":3}],[{"n":[7,8,14,15,28,29],"second":7},{"n":[1,10,12,13,30,33],"second":2},{"n":[5,18,23,31,37,38],"second":5},{"n":[2,3,17,25,26,29],"second":8},{"n":[15,19,20,25,34,35],"second":3},{"n":[6,24,26,27,32,36],"second":6},{"n":[2,4,9,14,21,37],"second":1},{"n":[9,10,11,16,22,31],"second":4}],[{"n":[2,5,8,12,14,19],"second":8},{"n":[5,15,20,28,29,30],"second":3},{"n":[3,7,9,14,18,26],"second":6},{"n":[9,10,15,23,25,38],"second":1},{"n":[2,6,13,24,25,29],"second":4},{"n":[1,7,17,30,37,38],"second":7},{"n":[1,8,18,21,23,28],"second":2},{"n":[16,19,20,22,24,34],"second":5}]],"sourceCommit":"93331f67f0575fb79c6c2f236b513c0ad4254149","origin":"T10-20261218"}
-  ]
+    {
+      "id": "lotto649",
+      "day": "2026-12-18",
+      "asOf": "2026-12-15",
+      "groups": [
+        [
+          {
+            "n": [
+              3,
+              7,
+              8,
+              27,
+              32,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              13,
+              28,
+              39,
+              42,
+              44
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              15,
+              38,
+              40,
+              45,
+              49
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              12,
+              14,
+              21,
+              37,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              16,
+              20,
+              24,
+              25,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              18,
+              19,
+              22,
+              29,
+              31,
+              35
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              17,
+              32,
+              33,
+              41,
+              46
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              8,
+              9,
+              12,
+              23,
+              36,
+              43
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              24,
+              27,
+              28,
+              32,
+              35,
+              45
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              12,
+              13,
+              25,
+              38,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              8,
+              21,
+              32,
+              39,
+              40
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              19,
+              27,
+              33,
+              37,
+              42,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              11,
+              15,
+              16,
+              23,
+              49
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              18,
+              20,
+              28,
+              31,
+              46
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              14,
+              26,
+              36,
+              43,
+              44
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              5,
+              7,
+              17,
+              30,
+              45
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              3,
+              13,
+              25,
+              28,
+              39,
+              40
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              8,
+              17,
+              21,
+              32,
+              45
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              15,
+              27,
+              38,
+              42,
+              44,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              12,
+              13,
+              27,
+              32,
+              34,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              18,
+              28,
+              35,
+              45,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              8,
+              31,
+              36,
+              42,
+              43
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              7,
+              24,
+              40,
+              46,
+              49
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              12,
+              14,
+              21,
+              23,
+              25
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "sourceCommit": "93331f67f0575fb79c6c2f236b513c0ad4254149",
+      "origin": "T10-20261218",
+      "result": {
+        "actual": {
+          "date": "2026-12-18",
+          "period": "115000115",
+          "n": [
+            4,
+            8,
+            26,
+            40,
+            48,
+            49
+          ],
+          "second": 1,
+          "first": 48
+        },
+        "checkedAt": "2026-12-18T16:18:46.401Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": true
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": true
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": true
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 3,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "daily539",
+      "day": "2026-12-18",
+      "asOf": "2026-12-17",
+      "groups": [
+        [
+          {
+            "n": [
+              5,
+              14,
+              29,
+              33,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              6,
+              11,
+              30,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              8,
+              9,
+              17,
+              26,
+              27
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              12,
+              16,
+              32,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              4,
+              10,
+              35,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              18,
+              19,
+              24,
+              25,
+              31
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              21,
+              28,
+              32,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              15,
+              20,
+              22,
+              23,
+              33
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              2,
+              14,
+              17,
+              30,
+              32
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              9,
+              33,
+              38,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              11,
+              12,
+              25,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              27,
+              28,
+              29,
+              31
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              4,
+              8,
+              29,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              5,
+              19,
+              21,
+              23,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              13,
+              16,
+              35,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              17,
+              18,
+              22,
+              24,
+              33
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              2,
+              10,
+              14,
+              30,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              8,
+              11,
+              29,
+              33,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              27,
+              29,
+              34,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              5,
+              12,
+              25,
+              26,
+              30
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              6,
+              9,
+              16,
+              33
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              14,
+              17,
+              19,
+              32
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              5,
+              17,
+              21,
+              31,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              8,
+              9,
+              10,
+              32,
+              36
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "sourceCommit": "93331f67f0575fb79c6c2f236b513c0ad4254149",
+      "origin": "T10-20261218",
+      "result": {
+        "actual": {
+          "date": "2026-12-18",
+          "period": "115000305",
+          "n": [
+            3,
+            6,
+            9,
+            16,
+            21
+          ],
+          "second": null,
+          "first": 16
+        },
+        "checkedAt": "2026-12-18T16:18:46.401Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 3,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "super638",
+      "day": "2026-12-21",
+      "asOf": "2026-12-17",
+      "groups": [
+        [
+          {
+            "n": [
+              2,
+              5,
+              8,
+              14,
+              22,
+              25
+            ],
+            "second": 6
+          },
+          {
+            "n": [
+              7,
+              15,
+              23,
+              28,
+              29,
+              38
+            ],
+            "second": 1
+          },
+          {
+            "n": [
+              3,
+              17,
+              18,
+              30,
+              36,
+              37
+            ],
+            "second": 4
+          },
+          {
+            "n": [
+              10,
+              12,
+              21,
+              24,
+              31,
+              34
+            ],
+            "second": 7
+          },
+          {
+            "n": [
+              5,
+              6,
+              9,
+              13,
+              19,
+              33
+            ],
+            "second": 2
+          },
+          {
+            "n": [
+              1,
+              4,
+              11,
+              16,
+              20,
+              28
+            ],
+            "second": 5
+          },
+          {
+            "n": [
+              3,
+              19,
+              20,
+              26,
+              27,
+              32
+            ],
+            "second": 8
+          },
+          {
+            "n": [
+              16,
+              18,
+              25,
+              29,
+              32,
+              35
+            ],
+            "second": 3
+          }
+        ],
+        [
+          {
+            "n": [
+              7,
+              8,
+              14,
+              15,
+              28,
+              29
+            ],
+            "second": 7
+          },
+          {
+            "n": [
+              1,
+              10,
+              12,
+              13,
+              30,
+              33
+            ],
+            "second": 2
+          },
+          {
+            "n": [
+              5,
+              18,
+              23,
+              31,
+              37,
+              38
+            ],
+            "second": 5
+          },
+          {
+            "n": [
+              2,
+              3,
+              17,
+              25,
+              26,
+              29
+            ],
+            "second": 8
+          },
+          {
+            "n": [
+              15,
+              19,
+              20,
+              25,
+              34,
+              35
+            ],
+            "second": 3
+          },
+          {
+            "n": [
+              6,
+              24,
+              26,
+              27,
+              32,
+              36
+            ],
+            "second": 6
+          },
+          {
+            "n": [
+              2,
+              4,
+              9,
+              14,
+              21,
+              37
+            ],
+            "second": 1
+          },
+          {
+            "n": [
+              9,
+              10,
+              11,
+              16,
+              22,
+              31
+            ],
+            "second": 4
+          }
+        ],
+        [
+          {
+            "n": [
+              2,
+              5,
+              8,
+              12,
+              14,
+              19
+            ],
+            "second": 8
+          },
+          {
+            "n": [
+              5,
+              15,
+              20,
+              28,
+              29,
+              30
+            ],
+            "second": 3
+          },
+          {
+            "n": [
+              3,
+              7,
+              9,
+              14,
+              18,
+              26
+            ],
+            "second": 6
+          },
+          {
+            "n": [
+              9,
+              10,
+              15,
+              23,
+              25,
+              38
+            ],
+            "second": 1
+          },
+          {
+            "n": [
+              2,
+              6,
+              13,
+              24,
+              25,
+              29
+            ],
+            "second": 4
+          },
+          {
+            "n": [
+              1,
+              7,
+              17,
+              30,
+              37,
+              38
+            ],
+            "second": 7
+          },
+          {
+            "n": [
+              1,
+              8,
+              18,
+              21,
+              23,
+              28
+            ],
+            "second": 2
+          },
+          {
+            "n": [
+              16,
+              19,
+              20,
+              22,
+              24,
+              34
+            ],
+            "second": 5
+          }
+        ]
+      ],
+      "sourceCommit": "93331f67f0575fb79c6c2f236b513c0ad4254149",
+      "origin": "T10-20261218"
+    }
+  ],
+  "verificationLog": [
+    {
+      "id": "65c8384330b4ed1e41180df296dd112f25e45c173c02327f7c74d86b349fe6df",
+      "recordId": "super638-2026-12-17",
+      "period": "115000101",
+      "date": "2026-12-17",
+      "observedAt": "2026-12-18T16:18:46.401Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-18T15:00:45.468Z"
+        }
+      }
+    }
+  ],
+  "t10Status": {}
 }
