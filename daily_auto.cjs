@@ -168,6 +168,11 @@ function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.ge
  h.status[id]='跨彩或歷史資料不足或不連續，暫停模擬';continue;}
  const sim=labPick(id,today,opts,0,db).result;
  const generatedAt=new Date(Math.max(+now,+clock())).toISOString();if(Date.parse(generatedAt)>=Date.parse(today+'T19:00:00+08:00')){h.status[id]='已超過模擬時段，不保存事後模擬';continue;}const morningDeadline=morningTiming(today,generatedAt);h.records.push({id:key,game:id,targetDate:today,created,generatedAt,morningDeadline,runId:h.runId,asOf:rows.at(-1).date,asOfPeriod:rows.at(-1).period,sourceStatus:d.status,failedMonths:d.failed,sourceHash:d.hash,strategy:'lab12',engineVersion:'12.2.0',goal:4,cross:true,inputHashes:Object.fromEntries(Object.keys(G).map(s=>[s,db[s].hash])),count:8,window:100,groups:sim.groups,result:null});h.status[id]='已新增 8 組零元模擬'+(morningDeadline==='before_deadline'?'（08:00 前完成運算）':'（08:00 後補跑）');}
+ try{
+  const work={t10:h.t10,runId:h.runId,arena:structuredClone(h.arena||[])};
+  require('./arena.cjs').update(work,db,now,clock,resultVerification,inputContinuity);
+  h.arena=work.arena;h.arenaStatus=work.arenaStatus;
+ }catch(e){console.error('Arena isolated:',e.message);h.arenaStatus={error:'擂台暫停，原版照常'};}
  return h;}
 function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date());fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 if(require.main===module)main();
