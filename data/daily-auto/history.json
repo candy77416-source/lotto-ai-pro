@@ -3667,12 +3667,12 @@
       "checkedAt": "2026-12-19T16:12:35.501Z"
     }
   ],
-  "updated": "2026-12-19T23:36:56.504Z",
-  "runId": "50554632848",
+  "updated": "2026-12-20T16:34:18.374Z",
+  "runId": "50651006030",
   "status": {
     "lotto649": "非一般開獎日",
-    "daily539": "非一般開獎日",
-    "super638": "非一般開獎日"
+    "daily539": "非模擬時段（06:00–18:59）",
+    "super638": "非模擬時段（06:00–18:59）"
   },
   "review": {
     "daily539-2026-12-07": {
@@ -5229,6 +5229,66 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2026-12-19T14:51:01.227Z"
+        }
+      }
+    },
+    {
+      "id": "d040810b7ebac51f86b56f89f5003fa0145fa1162502697f33a1a273ff4022b0",
+      "recordId": "super638-2026-12-17",
+      "period": "115000101",
+      "date": "2026-12-17",
+      "observedAt": "2026-12-20T16:34:18.374Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-20T15:00:41.853Z"
+        }
+      }
+    },
+    {
+      "id": "96e9c68c77ff98b22a19d1ba5d2fc849325e3e7efe70c409c61123242b6113fa",
+      "recordId": "lotto649-2026-12-18",
+      "period": "115000115",
+      "date": "2026-12-18",
+      "observedAt": "2026-12-20T16:34:18.374Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-20T15:00:41.853Z"
+        }
+      }
+    },
+    {
+      "id": "23cedefc99d417bded523651497ec9a32eec9a128f67c813afef1a5f31facfba",
+      "recordId": "daily539-2026-12-19",
+      "period": "115000306",
+      "date": "2026-12-19",
+      "observedAt": "2026-12-20T16:34:18.374Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-20T15:00:41.853Z"
         }
       }
     }
