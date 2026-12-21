@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-20T23:00:41.853757+08:00",
+  "updated_at": "2026-12-21T23:09:27.366505+08:00",
   "count": 360,
   "completed_months": [
     "2023-12",
@@ -27112,6 +27112,13 @@
           "sha256": "a3e739fdbfcf3a9c0d227f4692e0fef165cdaf09ea108f21ff1189b295beef56",
           "observed_at": "2026-12-19T22:51:35.438570+08:00",
           "first_public_at": null
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "09628d9b2605eac7d61d5c88ed0a808ab8b6350ea95deee068e9f4d83b3c0d5d",
+          "observed_at": "2026-12-21T23:10:00.137896+08:00",
+          "first_public_at": null
         }
       ],
       "draw_order_verification": [
@@ -27146,6 +27153,22 @@
             49,
             1
           ]
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "09628d9b2605eac7d61d5c88ed0a808ab8b6350ea95deee068e9f4d83b3c0d5d",
+          "observed_at": "2026-12-21T23:10:00.137896+08:00",
+          "first_public_at": null,
+          "values": [
+            48,
+            40,
+            26,
+            8,
+            4,
+            49,
+            1
+          ]
         }
       ],
       "cross_verification": {
@@ -27154,7 +27177,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-20T23:00:41.853757+08:00"
+        "checked_at": "2026-12-21T23:09:27.366505+08:00"
       }
     }
   ],
