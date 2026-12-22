@@ -173,6 +173,7 @@ function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.ge
   require('./arena.cjs').update(work,db,now,clock,resultVerification,inputContinuity);
   h.arena=work.arena;h.arenaStatus=work.arenaStatus;
  }catch(e){console.error('Arena isolated:',e.message);h.arenaStatus={error:'擂台暫停，原版照常'};}
+ try{require('./four.cjs').append(h,db,now,clock,labFit,labPick)}catch(e){console.error('Four isolated:',e.message)}
  return h;}
 function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date());fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 if(require.main===module)main();
