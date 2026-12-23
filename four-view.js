@@ -14,8 +14,8 @@ function validGroups(groups,id){
 function diagnose(g,actual){
  const winning=new Set(actual.n), hits=g.map(t=>t.n.filter(n=>winning.has(n)).length);
  const picked=new Set(g.flatMap(t=>t.n)), missing=actual.n.filter(n=>!picked.has(n));
- const pool=actual.n.length-missing.length,best=Math.max(...hits);
- return {hits,best,pool,missing,four:hits.filter(n=>n>=4).length,kind:best>=4?'單組達四碼':pool<4?'八組漏選，重排也不夠四碼':'已選到至少四碼，但分散在不同組'};
+ const pool=actual.n.length-missing.length,best=Math.max(...hits),selected=actual.n.filter(n=>picked.has(n));
+ return {hits,best,pool,selected,missing,four:hits.filter(n=>n>=4).length,kind:best>=4?'單組達四碼':pool<4?'八組漏選，重排也不夠四碼':'已選到至少四碼，但分散在不同組'};
 }
 function trustedActual(h,r,base,a){
  const b=base.result?.actual;
@@ -123,7 +123,18 @@ const direction=[
  ['layout','① 同號重排','號碼和每個號碼出現的次數都不變，只把它們重新分組。'],
  ['random','② 同排法換號','各組之間重複幾個號碼都不變，只把號碼一致換掉。']
 ];
-function theoryRow(h,a,launch){
+function launchIssuerActual(h,original,arena,records,day){
+ // Only the 12/23 pilot can use a published issuer record before the normal scorer runs.
+ if(original.result||original.review||arena?.actual||arena?.review||h.review?.[original.id]||
+    !/^115[0-9]{6}$/.test(String(original.asOfPeriod))||!Array.isArray(records))return null;
+ const rows=records.filter(r=>r?.date===day);
+ if(rows.length!==1)return null;
+ const result=rows[0],n=result.n;
+ if(String(result.period)!==String(Number(original.asOfPeriod)+1)||!Array.isArray(n)||
+    n.length!==5||new Set(n).size!==5||n.some(x=>!Number.isInteger(x)||x<1||x>39))return null;
+ return {date:day,period:String(result.period),n:[...n].sort((x,y)=>x-y),second:null};
+}
+function theoryRow(h,a,launch,issuerRecords){
  if(a?.version!==1||!Object.hasOwn(labels,a.id)||typeof a.day!=='string')return null;
  const original=h.records?.find(r=>r.game===a.id&&r.targetDate===a.day);
  const old=h.four?.find(r=>r.id===a.id&&r.day===a.day);
@@ -135,35 +146,43 @@ function theoryRow(h,a,launch){
  const saved=Date.parse(a.savedAt), cutoff=Date.parse(a.day+'T19:00:00+08:00');
  if(!(saved>=Date.parse(a.baseAt)&&saved<cutoff))return null;
  const arena=h.arena?.find(r=>r.day===a.day&&r.id===a.id);
- return {a,isLaunch,groups:{base:reference.groups,layout:a.layout,random:a.random},actual:trustedActual(h,old,original,arena),awaitReview:Boolean(arena?.actual||original.result||h.review?.[original.id]||arena?.review||original.review)};
+ const cloud=trustedActual(h,old,original,arena);
+ const issuer=isLaunch&&!cloud&&a.id==='daily539'&&a.day==='2026-12-23'?launchIssuerActual(h,original,arena,issuerRecords,a.day):null;
+ return {a,isLaunch,original,issuerOnly:Boolean(issuer),groups:{base:reference.groups,layout:a.layout,random:a.random},actual:cloud||issuer,awaitReview:Boolean(arena?.actual||original.result||h.review?.[original.id]||arena?.review||original.review)};
 }
-function theory(h,launch,pilot){
+function theory(h,launch,pilot,issuerRecords){
  const root=document.getElementById('theoryBody');if(!root)return;
  root.replaceChildren();
  const tabs=add(root,'div','','ringTabs');
  for(const [id,label] of Object.entries(labels)){
   const b=add(tabs,'button',label,theoryGame===id?'':'secondary');b.type='button';
   b.setAttribute('aria-pressed',String(theoryGame===id));
-  b.onclick=()=>{theoryGame=id;theory(h,launch,pilot)};
+  b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords)};
  }
  const rows=[...(Array.isArray(h.theory127)?h.theory127:[]),pilot]
-  .filter(a=>a?.id===theoryGame).map(a=>theoryRow(h,a,launch)).filter(Boolean)
+  .filter(a=>a?.id===theoryGame).map(a=>theoryRow(h,a,launch,issuerRecords)).filter(Boolean)
   .sort((a,b)=>b.a.day.localeCompare(a.a.day));
  const item=rows[0];
  if(item){
-  add(root,'p',item.a.day+' · '+(item.actual?'已對獎':item.awaitReview?'待核對，暫不計分':'已封存，待開獎')+' · '+stamp(item.a.savedAt),'fine');
-  if(item.isLaunch)add(root,'p','用當天 09:18 新規則八組當基準；早上 06:52 的紀錄保留在下方。','fine');
+  add(root,'p',item.a.day+' · '+(item.issuerOnly?'官方獎號已核對 · 雲端紀錄待更新':item.actual?'已對獎':item.awaitReview?'待核對，暫不計分':'已封存，待開獎')+' · '+stamp(item.a.savedAt),'fine');
+  if(item.actual)add(root,'p','開獎主號：'+item.actual.n.map(pads).join('、')+'。','fine');
+  if(item.isLaunch){
+   const stampOriginal=stamp(item.original.generatedAt??item.original.created);
+   const orig=item.actual&&validGroups(item.original.groups,item.a.id)?diagnose(item.original.groups,item.actual):null;
+   add(root,'p',stampOriginal+' 原版另計'+(orig?'：八組共選到 '+orig.pool+' 碼，單組最多 '+orig.best+' 碼。':'，不併入下方對照。'),'fine');
+  }
  }else add(root,'p','這個彩種還沒有新版對照。下次符合開獎及資料條件時才會產生。','fine');
  if(theoryGame==='super638')add(root,'p','威力彩每組的第二區固定，不拿第二區變化代替主號比較。','fine');
  for(const [k,title,desc] of direction){
   const box=add(root,'section','','theoryCard');
-  add(box,'h3',title);
+  add(box,'h3',k==='base'&&item?.isLaunch?stamp(item.a.baseAt)+' 新規則八組（比較基準）':title);
   add(box,'p',desc);
   if(!item)continue;
   const g=item.groups[k], scored=item.actual?diagnose(g,item.actual):null;
-  if(scored)add(box,'strong','最好的一組中 '+scored.best+' 碼');
-  if(k==='base'&&scored){
-   add(box,'p',scored.kind+(scored.missing.length?'；沒選到 '+scored.missing.map(pads).join('、'):''),'fine');
+  if(scored){
+   add(box,'strong','八組共選到 '+scored.pool+'/'+item.actual.n.length+' 碼｜單組最多 '+scored.best+' 碼');
+   add(box,'p',scored.kind,'fine');
+   add(box,'p','有選到：'+(scored.selected.map(pads).join('、')||'無')+'｜沒選到：'+(scored.missing.map(pads).join('、')||'無'),'fine');
   }
   const ds=add(box,'details','');
   add(ds,'summary','查看八組號碼'+(k!=='base'&&sameGroup(g,item.groups.base)?'（與基準相同）':''));
@@ -174,10 +193,23 @@ function theory(h,launch,pilot){
    if(scored)add(n,'small',scored.hits[i]+'中');
   }
  }
- const scoredRows=rows.filter(r=>r.actual).slice(0,10);
+ const previous=rows.slice(1).find(r=>r.actual);
+ if(!item?.actual&&previous){
+  const d=add(root,'details','');add(d,'summary','查看上期已核對結果｜'+previous.a.day);
+  if(previous.isLaunch)add(d,'p','比較基準：'+stamp(previous.a.baseAt)+' 新規則八組（試跑）。','fine');
+  for(const [k,title] of direction){
+   const s=diagnose(previous.groups[k],previous.actual);
+   add(d,'p',(k==='base'?'比較基準':title)+'：八組共選到 '+s.pool+'/'+previous.actual.n.length+' 碼，單組最多 '+s.best+' 碼。'+(s.missing.length?'沒選到 '+s.missing.map(pads).join('、')+'。':''),'fine');
+  }
+ }
+ const scoredRows=rows.filter(r=>r.actual&&!r.isLaunch).slice(0,10);
  if(scoredRows.length){
   const wins=Object.fromEntries(direction.map(([k])=>[k,scoredRows.filter(r=>diagnose(r.groups[k],r.actual).best>=4).length]));
-  add(root,'p','近 '+scoredRows.length+' 個已核對共同期：單組中 4 碼以上，基準 '+wins.base+'、重排 '+wins.layout+'、換號 '+wins.random+' 期。','fine');
+  const pick=Object.fromEntries(direction.map(([k])=>[k,scoredRows.filter(r=>diagnose(r.groups[k],r.actual).pool>=4).length]));
+  const d=add(root,'details','');add(d,'summary','最近 '+scoredRows.length+' 期實際比較');
+  add(d,'p','八組共選到至少 4 碼：基準 '+pick.base+'、重排 '+pick.layout+'、換號 '+pick.random+' 期。','fine');
+  add(d,'p','單組中 4 碼以上：基準 '+wins.base+'、重排 '+wins.layout+'、換號 '+wins.random+' 期。','fine');
+  add(d,'p','只算已核對的共同期，不含 12/23 試跑。少數期數不能判定哪個方法較準。','fine');
  }
  if(item&&item.a.coverage){
   const d=add(root,'details','');add(d,'summary','理論覆蓋與實際命中有什麼不同？');
