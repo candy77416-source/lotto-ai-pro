@@ -1,7 +1,7 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2026-12-22T23:07:26.722301+08:00",
+  "updated_at": "2026-12-23T23:10:13.174071+08:00",
   "count": 319,
   "completed_months": [
     "2023-12",
@@ -27756,6 +27756,13 @@
           "sha256": "fc08429bfcfa3e80a2785611d02ae0b246939c7b91a625776cffb2e01a8cb9e1",
           "observed_at": "2026-12-22T23:07:58.664709+08:00",
           "first_public_at": null
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "cacef08660ec1c4169cca7b9c8ecebc8914a2c7df38540993e7fd990bbeed499",
+          "observed_at": "2026-12-23T23:10:46.821785+08:00",
+          "first_public_at": null
         }
       ],
       "draw_order_verification": [
@@ -27790,6 +27797,22 @@
             32,
             6
           ]
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "cacef08660ec1c4169cca7b9c8ecebc8914a2c7df38540993e7fd990bbeed499",
+          "observed_at": "2026-12-23T23:10:46.821785+08:00",
+          "first_public_at": null,
+          "values": [
+            18,
+            9,
+            31,
+            13,
+            20,
+            32,
+            6
+          ]
         }
       ],
       "cross_verification": {
@@ -27798,7 +27821,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-22T23:07:26.722301+08:00"
+        "checked_at": "2026-12-23T23:10:13.174071+08:00"
       }
     }
   ],
