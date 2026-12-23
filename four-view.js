@@ -28,11 +28,19 @@ function trustedActual(h,r,base,a){
  if(r.id==='super638'&&(!Number.isInteger(b.second)||b.second<1||b.second>8))return null;
  return b;
 }
+function launchFor(launch,r,base){
+ if(!launch||launch.version!==1||launch.id!==r.id||launch.day!==r.day||
+    launch.originalRecordId!==base.id||launch.engineVersion!=='12.6.2'||
+    launch.repeatPolicy!=='allow-cross-group-v1'||launch.asOf!==base.asOf||
+    launch.asOfPeriod!==base.asOfPeriod||!validGroups(launch.groups,r.id))return null;
+ const saved=Date.parse(launch.generatedAt),cutoff=Date.parse(r.day+'T19:00:00+08:00');
+ return saved>Date.parse(base.generatedAt??base.created)&&saved<cutoff?launch:null;
+}
 function add(p,tag,s,cls=''){
  const n=document.createElement(tag);n.textContent=s;n.className=cls;p.append(n);return n;
 }
 let active;
-function render(h){
+function render(h,launch=null){
  const el=document.getElementById('fourBody');
  el.replaceChildren();
  const rows=(h.four||[]).filter(r=>r&&Object.hasOwn(labels,r.id)&&typeof r.day==='string').slice().sort((a,b)=>b.day.localeCompare(a.day));
@@ -40,7 +48,7 @@ function render(h){
  const tabs=add(el,'div','','ringTabs');
  for(const [id,label] of Object.entries(labels)){
   const btn=add(tabs,'button',label,id===active?'':'secondary');
-  btn.type='button';btn.setAttribute('aria-pressed',String(id===active));btn.onclick=()=>{active=id;render(h)};
+  btn.type='button';btn.setAttribute('aria-pressed',String(id===active));btn.onclick=()=>{active=id;render(h,launch)};
  }
  const list=rows.filter(x=>x.id===active);
  if(active==='daily539')add(el,'p','選號檢驗：保持八組的重疊結構，比較原版、隨機換號與 539 短長期差。新版尚未鎖定的期別不補登。','fine');
@@ -74,6 +82,18 @@ function render(h){
   const status=actual?'已核對 · '+(a.source||'來源未標註'):!locked?'鎖定時間不完整，不計分':a.actual||base.result?'結果待核對，暫不計分':'已鎖定，待開獎';
   add(box,i?'summary':'strong',r.day+'　'+status);
   add(box,'p','台灣時間 · 基準 '+stamp(base.generatedAt??base.created)+' ／ 實驗 '+stamp(r.savedAt)+(base.repeatPolicy==='allow-cross-group-v1'?' · 基準可跨組重複':' · 舊版基準')+(r.disjoint?' · 重排的四碼結果不重疊':''),'fine');
+  const extra=launchFor(launch,r,base);
+  if(extra){
+   const e=add(box,'details','');e.open=i===0;
+   const launchScore=actual?diagnose(extra.groups,actual):null;
+   add(e,'summary','今天加跑｜新規則 8 組'+(launchScore?' · 最佳 '+launchScore.best+' 碼':''));
+   add(e,'p','台灣時間 '+stamp(extra.generatedAt)+'；保留早上已鎖定的八組。這批單獨對照，不併入下方四種方法的既有統計。','fine');
+   for(const [j,t] of extra.groups.entries()){
+    const row=add(e,'div','','fourRow');add(row,'small',pads(j+1));
+    for(const n of t.n)add(row,'span',pads(n),launchScore&&actual.n.includes(n)?'fourHit':'');
+    if(launchScore)add(row,'small',launchScore.hits[j]+'中');
+   }
+  }
   if(d.base){
    const b=d.base,card=add(box,'div','','fourDiagnosis');
    add(card,'strong','原版｜'+b.kind);
@@ -98,5 +118,5 @@ function render(h){
  if(active==='daily539')add(el,'p','539 同結構選號比較 · 同場 '+pair.n+' 期'+(pair.n?'｜'+['base','random','shortLong'].map(k=>methods[k]+' '+pair[k]+' 期').join('、'):'，等新版事前鎖定後才計分。'),'fine');
 }
 if(typeof window!=='undefined')window.renderFour=render;
-if(typeof module!=='undefined')module.exports={diagnose,trustedActual,validGroups,render};
+if(typeof module!=='undefined')module.exports={diagnose,trustedActual,validGroups,launchFor,render};
 })();

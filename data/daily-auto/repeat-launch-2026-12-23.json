@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "daily539",
+  "day": "2026-12-23",
+  "originalRecordId": "daily539-2026-12-23",
+  "engineVersion": "12.6.2",
+  "repeatPolicy": "allow-cross-group-v1",
+  "generatedAt": "2026-12-23T01:18:02.002Z",
+  "asOf": "2026-12-22",
+  "asOfPeriod": "115000308",
+  "inputHashes": {
+    "lotto649": "bcb6b7fcd1e486d6e766073fb98add9bb7f3244e8652f15c816b690ad0dbe746",
+    "daily539": "a1dfcd9af14b5b2bf5d18bc64cebe7f3dfd09477b9ab30b1b8fd16a4ba3abcba",
+    "super638": "b908d93c1c6fa26b8dfc874b91d2f47589c85f5ee4c875f2380be082c043fe9f"
+  },
+  "groups": [
+    {
+      "n": [
+        2,
+        8,
+        13,
+        17,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        2,
+        17,
+        24,
+        30,
+        34
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        17,
+        24,
+        30,
+        34,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        5,
+        17,
+        18,
+        32,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        5,
+        28,
+        30,
+        34,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        18,
+        28,
+        30,
+        32,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        2,
+        17,
+        18,
+        28,
+        39
+      ],
+      "second": null
+    },
+    {
+      "n": [
+        15,
+        17,
+        30,
+        32,
+        34
+      ],
+      "second": null
+    }
+  ]
+}
