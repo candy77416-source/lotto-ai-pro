@@ -51,6 +51,21 @@ function reduced(id,day,db,fit){
  const score=f.score.map((_,n)=>models.reduce((v,m)=>v+m.w*f.F[m.key][n],0)/den);
  return {...f,score};
 }
+const selectionStart='2026-12-24';
+function fixedLayout539(base,rows,day,originalScore){
+ const past=rows.filter(x=>x.date<day).slice(-100);
+ if(past.length!==100||!Array.isArray(originalScore)||originalScore.length!==40||
+    !originalScore.slice(1).every(Number.isFinite))throw Error('539 selection inputs incomplete');
+ const frequencies=(rows)=>{const f=Array(40).fill(0);for(const r of rows)for(const n of r.n)f[n]++;return f;};
+ const wide=frequencies(past),short=frequencies(past.slice(-10));
+ const numbers=Array.from({length:39},(_,i)=>i+1);
+ // Freeze recipe: short-minus-long frequency, integer-scaled (10·short−wide).
+ // A bijection leaves all within- and cross-ticket intersections unchanged.
+ const source=numbers.slice().sort((a,b)=>originalScore[b]-originalScore[a]||a-b);
+ const target=numbers.slice().sort((a,b)=>(10*short[b]-wide[b])-(10*short[a]-wide[a])||a-b);
+ const map=new Map(source.map((n,i)=>[n,target[i]]));
+ return base.map(t=>({...t,n:sort(t.n.map(n=>map.get(n)))}));
+}
 function append(h,db,now,clock,fit,pick){
  const day=new Date(+now+28800000).toISOString().slice(0,10);
  const end=Date.parse(day+'T19:00:00+08:00');
@@ -63,14 +78,19 @@ function append(h,db,now,clock,fit,pick){
   if(!r||r.review||r.result||!a||a.review||a.actual||r.asOf!==prior(id,day)||r.groups.length!==8||
     ![r.generatedAt,a.savedAt].every(t=>Date.parse(t)<end)||
     Object.keys(limits).some(k=>!db[k]?.hash||db[k].hash!==r.inputHashes?.[k]||db[k].rows.some(x=>x.date>=day)))continue;
-  const opts={count:8,goal:4,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};
+  const opts={count:8,goal:4,allowCrossGroupRepeat:r.repeatPolicy==='allow-cross-group-v1',window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};
   const base=r.groups,layout=rearrange(base),seed='four1/'+id+'/'+day;
   const random=rename(base,limits[id],seed);
   const mild=pick(id,day,opts,0,db,reduced(id,day,db,fit)).result.groups;
   mild.forEach((g,i)=>g.second=base[i].second);
+  const sets={layout,random,mild};
+  if(id==='daily539'&&day>=selectionStart){
+   try{sets.shortLong=fixedLayout539(base,db[id].rows,day,fit(id,day,true,db).score)}
+   catch(e){console.error('539 selection skipped:',e.message);}
+  }
   const saved=new Date(Math.max(+now,+clock()));
   if(+saved>=end||+saved<Math.max(Date.parse(r.generatedAt),Date.parse(a.savedAt)))continue;
-  h.four.push({version:1,id,day,recordId:r.id,seed,savedAt:saved.toISOString(),disjoint:cost(layout)===0,sets:{layout,random,mild}});
+  h.four.push({version:1,id,day,recordId:r.id,seed,savedAt:saved.toISOString(),disjoint:cost(layout)===0,sets,...(sets.shortLong?{selectionProtocol:'539-short-long-fixed-layout-v1'}:{})});
  }
 }
-module.exports={append,rearrange,cost,rename};
+module.exports={append,rearrange,cost,rename,fixedLayout539};
