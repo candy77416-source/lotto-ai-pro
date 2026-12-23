@@ -117,6 +117,74 @@ function render(h,launch=null){
  add(el,'p','至少一組中四碼 · 四種方法同場 '+valid+' 期'+(valid?'｜'+common.map(k=>methods[k]+' '+counts[k]+' 期').join('、'):'，尚無可比較成績。'),'fine');
  if(active==='daily539')add(el,'p','539 同結構選號比較 · 同場 '+pair.n+' 期'+(pair.n?'｜'+['base','random','shortLong'].map(k=>methods[k]+' '+pair[k]+' 期').join('、'):'，等新版事前鎖定後才計分。'),'fine');
 }
-if(typeof window!=='undefined')window.renderFour=render;
-if(typeof module!=='undefined')module.exports={diagnose,trustedActual,validGroups,launchFor,render};
+let theoryGame='daily539';
+const direction=[
+ ['base','原來的八組','當作比較基準，號碼不變。'],
+ ['layout','① 同號重排','號碼和每個號碼出現的次數都不變，只把它們重新分組。'],
+ ['random','② 同排法換號','各組之間重複幾個號碼都不變，只把號碼一致換掉。']
+];
+function theoryRow(h,a,launch){
+ if(a?.version!==1||!Object.hasOwn(labels,a.id)||typeof a.day!=='string')return null;
+ const original=h.records?.find(r=>r.game===a.id&&r.targetDate===a.day);
+ const old=h.four?.find(r=>r.id===a.id&&r.day===a.day);
+ if(!original||!old)return null;
+ const isLaunch=a.baseRef==='repeat-launch-2026-12-23';
+ const reference=isLaunch?launchFor(launch,old,original):original;
+ if(!reference||(!isLaunch&&a.baseRef!==original.id)||a.baseAt!==reference.generatedAt||
+    ![reference.groups,a.layout,a.random].every(g=>validGroups(g,a.id)))return null;
+ const saved=Date.parse(a.savedAt), cutoff=Date.parse(a.day+'T19:00:00+08:00');
+ if(!(saved>=Date.parse(a.baseAt)&&saved<cutoff))return null;
+ const arena=h.arena?.find(r=>r.day===a.day&&r.id===a.id);
+ return {a,isLaunch,groups:{base:reference.groups,layout:a.layout,random:a.random},actual:trustedActual(h,old,original,arena),awaitReview:Boolean(arena?.actual||original.result||h.review?.[original.id]||arena?.review||original.review)};
+}
+function theory(h,launch,pilot){
+ const root=document.getElementById('theoryBody');if(!root)return;
+ root.replaceChildren();
+ const tabs=add(root,'div','','ringTabs');
+ for(const [id,label] of Object.entries(labels)){
+  const b=add(tabs,'button',label,theoryGame===id?'':'secondary');b.type='button';
+  b.setAttribute('aria-pressed',String(theoryGame===id));
+  b.onclick=()=>{theoryGame=id;theory(h,launch,pilot)};
+ }
+ const rows=[...(Array.isArray(h.theory127)?h.theory127:[]),pilot]
+  .filter(a=>a?.id===theoryGame).map(a=>theoryRow(h,a,launch)).filter(Boolean)
+  .sort((a,b)=>b.a.day.localeCompare(a.a.day));
+ const item=rows[0];
+ if(item){
+  add(root,'p',item.a.day+' · '+(item.actual?'已對獎':item.awaitReview?'待核對，暫不計分':'已封存，待開獎')+' · '+stamp(item.a.savedAt),'fine');
+  if(item.isLaunch)add(root,'p','用當天 09:18 新規則八組當基準；早上 06:52 的紀錄保留在下方。','fine');
+ }else add(root,'p','這個彩種還沒有新版對照。下次符合開獎及資料條件時才會產生。','fine');
+ if(theoryGame==='super638')add(root,'p','威力彩每組的第二區固定，不拿第二區變化代替主號比較。','fine');
+ for(const [k,title,desc] of direction){
+  const box=add(root,'section','','theoryCard');
+  add(box,'h3',title);
+  add(box,'p',desc);
+  if(!item)continue;
+  const g=item.groups[k], scored=item.actual?diagnose(g,item.actual):null;
+  if(scored)add(box,'strong','最好的一組中 '+scored.best+' 碼');
+  if(k==='base'&&scored){
+   add(box,'p',scored.kind+(scored.missing.length?'；沒選到 '+scored.missing.map(pads).join('、'):''),'fine');
+  }
+  const ds=add(box,'details','');
+  add(ds,'summary','查看八組號碼'+(k!=='base'&&sameGroup(g,item.groups.base)?'（與基準相同）':''));
+  for(const [i,t] of g.entries()){
+   const n=add(ds,'div','','fourRow');add(n,'small','第 '+(i+1)+' 組');
+   for(const x of t.n)add(n,'span',pads(x),item.actual?.n.includes(x)?'fourHit':'');
+   if(theoryGame==='super638')add(n,'b','＋'+pads(t.second),item.actual?.second===t.second?'fourHit':'');
+   if(scored)add(n,'small',scored.hits[i]+'中');
+  }
+ }
+ const scoredRows=rows.filter(r=>r.actual).slice(0,10);
+ if(scoredRows.length){
+  const wins=Object.fromEntries(direction.map(([k])=>[k,scoredRows.filter(r=>diagnose(r.groups[k],r.actual).best>=4).length]));
+  add(root,'p','近 '+scoredRows.length+' 個已核對共同期：單組中 4 碼以上，基準 '+wins.base+'、重排 '+wins.layout+'、換號 '+wins.random+' 期。','fine');
+ }
+ if(item&&item.a.coverage){
+  const d=add(root,'details','');add(d,'summary','理論覆蓋與實際命中有什麼不同？');
+  const c=item.a.coverage;add(d,'p','同組四碼以上的理論開獎組合，基準 '+c.base.toLocaleString('zh-TW')+'、重排 '+c.layout.toLocaleString('zh-TW')+'、換號 '+c.random.toLocaleString('zh-TW')+' 種。這不是實際成績，也不代表更容易中頭獎。','fine');
+  if(c.layout===c.base)add(d,'p','在固定每個號碼次數的條件下，這次沒有找到覆蓋更多的排法。','fine');
+ }
+}
+if(typeof window!=='undefined'){window.renderFour=render;window.renderTheory127=theory;}
+if(typeof module!=='undefined')module.exports={diagnose,trustedActual,validGroups,launchFor,render,theory,theoryRow};
 })();
