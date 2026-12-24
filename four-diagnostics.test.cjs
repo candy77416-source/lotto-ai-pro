@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {append,fixedLayout539,rename,rearrange}=require('./four.cjs');
 const {diagnose,trustedActual,validGroups}=require('./four-view.js');
 const history=require('./data/daily-auto/history.json');
+history.records=history.records.filter(x=>x.targetDate<'2026-12-24');history.arena=history.arena.filter(x=>x.day<'2026-12-24');history.four=history.four.filter(x=>x.day<'2026-12-24');
 const {prior}=require('./draw_calendar.cjs');
 const games=['daily539','lotto649','super638'];
 const r=history.records.find(x=>x.id==='daily539-2026-12-22');

@@ -150,14 +150,93 @@ function theoryRow(h,a,launch,issuerRecords){
  const issuer=isLaunch&&!cloud&&a.id==='daily539'&&a.day==='2026-12-23'?launchIssuerActual(h,original,arena,issuerRecords,a.day):null;
  return {a,isLaunch,original,issuerOnly:Boolean(issuer),groups:{base:reference.groups,layout:a.layout,random:a.random},actual:cloud||issuer,awaitReview:Boolean(arena?.actual||original.result||h.review?.[original.id]||arena?.review||original.review)};
 }
+const arms=['base','test','related','control'];
+function comboRow(h,r){
+ const id=r.id,day=r.day,cut=Date.parse(day+'T19:00:00+08:00'),at=Date.parse(r.savedAt);
+ const b=h.records.find(x=>x.id===r.recordId&&x.game===id&&x.targetDate===day);
+ const a=h.arena?.find(x=>x.id===id&&x.day===day);
+ const daily=id==='daily539',ref=daily?b?.groups:a?.sets?.hot5;
+ if(!b||!a||r.version!==1||a.version!==1||r.review||a.review||b.review||h.review?.[b.id]||
+    !(at<cut&&at>=cut-13*3600000&&at>=Date.parse(b.generatedAt)&&at>=Date.parse(a.savedAt))||
+    !arms.every(k=>validGroups(r.sets?.[k],id))||!sameGroup(ref,r.sets.base))return null;
+ const counts=m=>m.flatMap(t=>t.n).sort((x,y)=>x-y).join();
+ if(!arms.slice(1).every(k=>counts(r.sets[k])===counts(daily?r.sets.test:ref)&&
+    (daily||r.sets[k].every((g,i)=>g.second===ref[i].second))))return null;
+ if(daily&&!r.sets.test.every((g,i)=>g.n.includes(r.core)===(i<4)))return null;
+ const actual=trustedActual(h,r,b,a);
+ return {r,actual,wait:!actual&&(b.result||a.actual)};
+}
+function hitPatterns(groups,winners){
+ const sets=[new Set(),new Set(),new Set()];
+ for(const g of groups){
+  const n=g.n.filter(x=>winners.includes(x)).sort((a,b)=>a-b);
+  for(let mask=1;mask<2**n.length;mask++){
+   const t=n.filter((_,i)=>mask&(1<<i));
+   sets[t.length-2]?.add(t.join());
+  }
+ }
+ return sets.map(s=>s.size);
+}
+function showCombo(root,h,id){
+ const daily=id==='daily539',panel=add(root,'div','','theoryCard');
+ add(panel,'h3',daily?'今彩539｜4 組核心＋4 組新候選':'威力彩｜近 5 期熱號重排');
+ add(panel,'p',daily?'前四組保留原版最常用的號碼，後四組改用前四組沒選的號碼。':'保留熱號組的每碼次數及每組第二區，優先減少重複的四碼搭配。','fine');
+ const raw=(h.combo128||[]).filter(x=>x.id===id).sort((a,b)=>b.day.localeCompare(a.day));
+ const rows=raw.map(x=>raw.filter(t=>t.day===x.day).length===1?comboRow(h,x):null);
+ const titles=[daily?'原版八組':'近 5 期熱度',daily?'4＋4 分組':'四碼重排','組合關聯','同池隨機重排'];
+ const about=add(panel,'details','');add(about,'summary','組合關聯怎麼測？');
+ add(about,'p','用'+(daily?' 4＋4 ':'熱號')+'的同一批號碼與相同次數，比較關聯排法和隨機排法。依序偏重歷史配對、三碼、連號、同尾、區間、跨彩、綜合關係，整套兼顧四碼覆蓋。只看前十期及另一彩前一期。','fine');
+ add(about,'p','每種排法各 8 組模擬，理論覆蓋只計能讓至少一組中四碼的開獎組合數。短期表現不能證明預測優勢。','fine');
+ if(!raw.length){add(panel,'p','等待下一個開獎日事前封存，舊期不補算。','fourDiagnosis');return}
+ function show(parent,item){
+  if(!item){add(parent,'p','紀錄待核對，暫不計分。');return}
+  const {r,actual,wait}=item;
+  add(parent,'p',r.day+' · '+stamp(r.savedAt)+' 封存'+(daily?' · 核心 '+pads(r.core):''),'fine');
+  add(parent,'strong',actual?'第 '+actual.period+' 期 · '+actual.n.map(pads).join(' ')+(daily?'':' ＋'+pads(actual.second)):wait?'獎號待核對，暫不計分':'等待開獎資料');
+  arms.forEach((k,i)=>{
+   const g=r.sets[k],d=actual&&diagnose(g,actual),box=add(parent,'details','');
+   add(box,'summary',titles[i]+(d?' · 最高 '+d.best+' 碼 · '+(d.four?'達標':d.pool<4?'漏選':'分散'):' · 8 組'));
+   const ref=daily&&i>1?r.sets.test:r.sets.base;
+   const repeats=g.filter(t=>ref.some(u=>t.n.join()===u.n.join()&&t.second===u.second)).length;
+   if(i)add(box,'p','與'+(daily&&i>1?' 4＋4 ':'基準')+'重合 '+repeats+' 組','fine');
+   if(d){
+    add(box,'p','八組合計選到 '+d.pool+' 碼 · 漏號 '+(d.missing.map(pads).join('、')||'無')+' · 達標 '+d.four+' 組');
+    add(box,'p','同組命中的不同雙碼／三碼／四碼搭配共 '+hitPatterns(g,actual.n).join('／')+' 種','fine');
+   }
+   const c=r.coverage?.[k];
+   if(c)add(box,'p','不同四碼搭配 '+c.quads+' 種 · 理論覆蓋 '+c.outcomes+' 種','fine');
+   g.forEach((t,j)=>{
+    const line=add(box,'div','','fourRow');add(line,'small',String(j+1));
+    t.n.forEach(x=>add(line,'span',pads(x),actual?.n.includes(x)?'fourHit':''));
+    if(!daily)add(line,'b','＋'+pads(t.second),t.second===actual?.second?'fourHit':'');
+    if(d)add(line,'small',d.hits[j]+'中');
+   });
+  });
+ }
+ show(panel,rows[0]);
+ const done=rows.filter(x=>x?.actual).slice(0,10);
+ if(done.length){
+  const stats=add(panel,'details','');add(stats,'summary','單組達四碼 · 最近 '+done.length+' 個共同有效期');
+  arms.forEach((k,i)=>add(stats,'p',titles[i]+'　'+done.filter(x=>diagnose(x.r.sets[k],x.actual).four).length+' / '+done.length+' 期'));
+  for(const past of done)if(past!==rows[0]){
+   const detail=add(stats,'details','');add(detail,'summary',past.r.day);show(detail,past);
+  }
+ }
+}
 function theory(h,launch,pilot,issuerRecords){
- const root=document.getElementById('theoryBody');if(!root)return;
+ let root=document.getElementById('theoryBody');if(!root)return;
  root.replaceChildren();
  const tabs=add(root,'div','','ringTabs');
  for(const [id,label] of Object.entries(labels)){
   const b=add(tabs,'button',label,theoryGame===id?'':'secondary');b.type='button';
   b.setAttribute('aria-pressed',String(theoryGame===id));
   b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords)};
+ }
+ if(theoryGame!=='lotto649'){
+  try{showCombo(root,h,theoryGame)}catch{add(root,'p','新實驗資料待核對')}
+  if(h.combo128?.some(x=>x.id===theoryGame)){
+   root=add(root,'details','');add(root,'summary','查看原有 V12.7 比較');
+  }
  }
  const rows=[...(Array.isArray(h.theory127)?h.theory127:[]),pilot]
   .filter(a=>a?.id===theoryGame).map(a=>theoryRow(h,a,launch,issuerRecords)).filter(Boolean)
@@ -218,5 +297,5 @@ function theory(h,launch,pilot,issuerRecords){
  }
 }
 if(typeof window!=='undefined'){window.renderFour=render;window.renderTheory127=theory;}
-if(typeof module!=='undefined')module.exports={diagnose,trustedActual,validGroups,launchFor,render,theory,theoryRow};
+if(typeof module!=='undefined')module.exports={comboRow,hitPatterns,diagnose,trustedActual,validGroups,launchFor,render,theory,theoryRow};
 })();

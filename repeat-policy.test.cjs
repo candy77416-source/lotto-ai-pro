@@ -5,7 +5,7 @@ const {validGroups}=require('./four-view.js');
 const html=fs.readFileSync('index.html','utf8'),backend=fs.readFileSync('daily_auto.cjs','utf8');
 const chunk=(s)=>s.slice(s.indexOf('function generate('),s.indexOf('return{groups:out,coverage:',s.indexOf('function generate('))).trim();
 assert.equal(chunk(html),chunk(backend),'browser and scheduled scoring identical');
-for(const x of ['id="labRun"','allowCrossGroupRepeat=true','不必把所有號碼用完','重新載入新版 APP','four-view.js?v=1271'])assert.ok(html.includes(x));
+for(const x of ['id="labRun"','allowCrossGroupRepeat=true','不必把所有號碼用完','重新載入新版 APP','four-view.js?v=1280'])assert.ok(html.includes(x));
 new vm.Script(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
 const db=loadDb(),history=require('./data/daily-auto/history.json'),old=JSON.stringify(history);
 const examples={daily539:[39,5,'2026-12-24'],lotto649:[49,6,'2026-12-25'],super638:[38,6,'2026-12-24']};
@@ -46,7 +46,7 @@ assert.equal(launchFor({...launch,generatedAt:launch.day+'T19:00:00+08:00'},laun
 assert.equal(launchFor({...launch,asOfPeriod:'unknown'},launchRow,launchBase),null);
 const make=tag=>({tag,textContent:'',children:[],setAttribute(){},append(n){this.children.push(n)},replaceChildren(){this.children=[]}});
 const root=make('root');global.document={createElement:make,getElementById:()=>root};
-render(history,launch);
+render({...history,four:history.four.filter(x=>x.day<=launch.day)},launch);
 const extra=root.children.find(e=>e.tag==='details'&&e.children[0]?.textContent.startsWith('今天加跑'));
 assert.equal(extra.children.filter(n=>n.className==='fourRow').length,8);
 assert.ok(root.children.some(e=>e.tag==='details'&&e.children[0]?.textContent.startsWith('原版 · 8 組')));

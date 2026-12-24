@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs');
 const t=require('./theory127.cjs'), view=require('./four-view.js');
 const h=require('./data/daily-auto/history.json'), launch=require('./data/daily-auto/repeat-launch-2026-12-23.json'), pilot=require('./data/daily-auto/theory127-launch-2026-12-23.json');
+h.theory127=[]; h.combo128=[]; // The 12/23 pilot predates both scheduled series.
 const freq=g=>g.flatMap(t=>t.n).sort((a,b)=>a-b);
 const overlaps=g=>g.map(x=>g.map(y=>x.n.filter(n=>y.n.includes(n)).length));
 const numbers=g=>g.map(t=>t.second);
