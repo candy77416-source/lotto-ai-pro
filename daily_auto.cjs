@@ -11,7 +11,7 @@ function shuffle(a,rng){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(
 function generate(id,rows,o,refs=[],rng=Math.random,attempts=420){const g=G[id],pool=range(g.max).filter(n=>!o.exclude.includes(n)),f=features(rows.slice(-o.window),g),seen=new Set(),used=new Set(),ps=new Set(),ts=new Set(),out=[],secondUsed=Array(9).fill(0);if(o.must.some(n=>!pool.includes(n))||o.must.length>g.k||pool.length<g.k)throw Error('必選與排除條件衝突，或可用號碼不足');const score=n=>f.f[n]/Math.max(1,f.N)*2+Math.min(f.gap[n],30)/150+(o.cross&&refs.includes(n)?.12:0);let core=o.mode==='lab'?o.core:o.mode==='core'?(o.core.length?o.core:pool.filter(n=>!o.must.includes(n)).sort((a,b)=>score(b)-score(a)).slice(0,Math.min(2,g.k-o.must.length))):[];if(core.some(n=>!pool.includes(n))||new Set([...o.must,...core]).size>g.k)throw Error('核心號碼與限制衝突');
 if(g.k===6&&o.odd.length&&!o.odd.some(n=>n>0&&n<6))throw Error('六碼組合須同時有奇數與偶數，請選擇 1 至 5 個奇數。');
 function valid(a){const n=a.filter(x=>x%2).length,z=[...new Set(a.map(x=>Math.floor(x/10)))],s=sum(a);return (g.k!==6||(n>0&&n<6))&&(!o.odd.length||o.odd.includes(n))&&(!o.zones.length||(z.length===o.zones.length&&z.every(x=>o.zones.includes(x))))&&(o.min===null||s>=o.min)&&(o.max===null||s<=o.max)&&(!o.tail||new Set(a.map(x=>x%10)).size<a.length)&&(!o.consecutive||a.some((x,i)=>i&&x-a[i-1]===1));}
-for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set([...o.must,...(i<Math.ceil(o.count/2)?core:[])])],rest=pool.filter(n=>!fixed.includes(n));for(let j=0;j<attempts;j++){const a=sorted([...fixed,...shuffle(rest,rng).slice(0,g.k-fixed.length)]),key=a.join(',');if(seen.has(key)||!valid(a))continue;const p=combos(a,2),t=combos(a,3),cov=a.filter(n=>!used.has(n)).length*2+p.filter(x=>!ps.has(x)).length*.15+t.filter(x=>!ts.has(x)).length*.12;let v=o.mode==='random'?0:o.mode==='coverage'?cov:(o.allowCrossGroupRepeat?0:cov*.38)+sum(a.map(score))+sum(p.map(x=>(f.p.get(x)||0)/Math.max(1,f.N)))*2+sum(t.map(x=>(f.t.get(x)||0)/Math.max(1,f.N)))*3;if(o.mode==='lab'){
+for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set([...o.must,...(i<Math.ceil(o.count/2)?core:[])])],rest=pool.filter(n=>!fixed.includes(n));for(let j=0;j<attempts;j++){const a=sorted([...fixed,...shuffle(rest,rng).slice(0,g.k-fixed.length)]),key=a.join(',');if(seen.has(key)||!valid(a)){if(o.trace)for(const n of a)o.trace[n].blocked++;continue;}const p=combos(a,2),t=combos(a,3),cov=a.filter(n=>!used.has(n)).length*2+p.filter(x=>!ps.has(x)).length*.15+t.filter(x=>!ts.has(x)).length*.12;let v=o.mode==='random'?0:o.mode==='coverage'?cov:(o.allowCrossGroupRepeat?0:cov*.38)+sum(a.map(score))+sum(p.map(x=>(f.p.get(x)||0)/Math.max(1,f.N)))*2+sum(t.map(x=>(f.t.get(x)||0)/Math.max(1,f.N)))*3;if(o.mode==='lab'){
  const novel=sum(a.map(n=>Number(!used.has(n)))),repeat=sum(a.map(n=>out.filter(x=>x.n.includes(n)).length**2));
  const overlap=sum(out.map(x=>Math.max(0,intersection(x.n,a)-o.goal+1)**2));
  // Cross-group repeats are allowed. The relaxed rule does not award new numbers
@@ -19,7 +19,7 @@ for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set(
  v=sum(a.map(n=>o.labScore[n]))+(v-(o.allowCrossGroupRepeat?0:cov*.38)-sum(a.map(score)))+
  (o.allowCrossGroupRepeat?-.35*overlap:
   (.065*(g.k-o.goal)+.025)*novel+.018*t.filter(x=>!ts.has(x)).length-.09*repeat-1.5*overlap);
- }if(v>high){best=a;high=v;}if(o.mode==='random')break;}if(!best)throw Error(`只找到 ${out.length} 組；請放寬條件或減少組數（有限搜尋並非無解證明）`);seen.add(best.join(','));best.forEach(n=>used.add(n));combos(best,2).forEach(n=>ps.add(n));combos(best,3).forEach(n=>ts.add(n));let second=null;if(id==='super638'){const a=shuffle(range(8),rng);if(o.second==='balance')a.sort((x,y)=>secondUsed[x]-secondUsed[y]);if(o.second==='freq')a.sort((x,y)=>f.s[y]-f.s[x]);second=a[0];secondUsed[second]++;}out.push({n:best,second});}return{groups:out,coverage:used.size,pairs:ps.size,triples:ts.size,unused:range(g.max).filter(n=>!used.has(n)),core};}
+ }if(o.trace)for(const n of a){const q=o.trace[n];q.tried++;q.best[i]=Math.max(q.best[i]??-Infinity,v);}if(v>high){best=a;high=v;}if(o.mode==='random')break;}if(!best)throw Error(`只找到 ${out.length} 組；請放寬條件或減少組數（有限搜尋並非無解證明）`);if(o.trace)o.trace[0].push(high);seen.add(best.join(','));best.forEach(n=>used.add(n));combos(best,2).forEach(n=>ps.add(n));combos(best,3).forEach(n=>ts.add(n));let second=null;if(id==='super638'){const a=shuffle(range(8),rng);if(o.second==='balance')a.sort((x,y)=>secondUsed[x]-secondUsed[y]);if(o.second==='freq')a.sort((x,y)=>f.s[y]-f.s[x]);second=a[0];secondUsed[second]++;}out.push({n:best,second});}return{groups:out,coverage:used.size,pairs:ps.size,triples:ts.size,unused:range(g.max).filter(n=>!used.has(n)),core};}
 // V12 experimental ranking. Every historical feature is cut at its own draw date.
 function labSeed(s){return [...s].reduce((v,c)=>Math.imul(v^c.charCodeAt(0),16777619)>>>0,2166136261)}
 function labFeatures(id,day,cross,source=db){
@@ -163,13 +163,22 @@ function updateT10(now,db,h,clock){
  }
 }
 
-function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
+function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const traces={},h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
 
  for(const id of Object.keys(G)){const d=db[id];const key=id+'-'+today;const existing=h.records.find(r=>r.id===key);if(existing){const timing=morningTiming(today,existing.generatedAt??existing.created);h.status[id]=timing==='after_deadline'?'已保存當日模擬（08:00 後）':'已保存當日模擬'+(timing==='before_deadline'?(existing.generatedAt?'（08:00 前完成運算）':'（08:00 前建立；舊紀錄未記運算完成時間）'):'');continue;}if(!scheduled(id,today)){h.status[id]='非一般開獎日';continue;}if(hour<6||hour>=19){h.status[id]='非模擬時段（06:00–18:59）';continue;}if(d.error){h.status[id]='資料讀取失敗：'+d.error;continue;}if(d.rows.some(r=>r.date>=today)){h.status[id]='已有當日或更晚資料，不產生事後紀錄';continue;}const rows=d.rows.filter(r=>r.date<today);if(rows.length<100||rows.at(-1)?.date!==prior(id,today)||!validActual(id,rows.at(-1))){h.status[id]='前一期資料不足或過期，暫停模擬；預期 '+prior(id,today);continue;}if(Array.isArray(d.gaps)&&d.gaps.length){h.status[id]='資料回報期別缺漏，暫停模擬';continue;}const extraPeriod=special(id,today,today);if(extraPeriod!==null&&nextPeriod(today,rows.at(-1).period)!==extraPeriod){h.status[id]='加開期別與前期不符，暫停模擬';continue;}const opts={count:8,mode:'lab12',goal:4,allowCrossGroupRepeat:true,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};const issue=inputContinuity(rows,opts.window);if(issue){h.status[id]=issue;continue;}
  const inputs=Object.values(db);
  if(rows.length<140||inputs.some(x=>x.error||!x.rows?.some(r=>r.date<today)||x.gaps?.length||inputContinuity(x.rows.filter(r=>r.date<today),x.rows.length))){
  h.status[id]='跨彩或歷史資料不足或不連續，暫停模擬';continue;}
- const sim=labPick(id,today,opts,0,db).result;
+ const trace=[[],...range(G[id].max).map(n=>({n,blocked:0,tried:0,best:[]}))];
+ const {result:sim,fit}=labPick(id,today,{...opts,trace},0,db);
+ try{
+  const rank=range(G[id].max).sort((a,b)=>fit.score[b]-fit.score[a]||a-b);
+  traces[id]=trace.slice(1).map(({n,blocked,tried,best})=>{
+   const weak=fit.models.filter(m=>m.w>0&&fit.F[m.key]?.[n]<0).sort((a,b)=>a.w*fit.F[a.key][n]-b.w*fit.F[b.key][n])[0];
+   const gaps=best.flatMap((v,i)=>[trace[0][i]-v]);
+   return {n,rank:rank.indexOf(n)+1,weak:weak?.key??null,blocked,tried,gap:gaps.length?+Math.min(...gaps).toFixed(5):null};
+  });
+ }catch(e){console.warn('trace unavailable',e.message)}
  const generatedAt=new Date(Math.max(+now,+clock())).toISOString();if(Date.parse(generatedAt)>=Date.parse(today+'T19:00:00+08:00')){h.status[id]='已超過模擬時段，不保存事後模擬';continue;}const morningDeadline=morningTiming(today,generatedAt);h.records.push({id:key,game:id,targetDate:today,created,generatedAt,morningDeadline,runId:h.runId,asOf:rows.at(-1).date,asOfPeriod:rows.at(-1).period,sourceStatus:d.status,failedMonths:d.failed,sourceHash:d.hash,strategy:'lab12',engineVersion:'12.6.2',repeatPolicy:'allow-cross-group-v1',goal:4,cross:true,inputHashes:Object.fromEntries(Object.keys(G).map(s=>[s,db[s].hash])),count:8,window:100,groups:sim.groups,result:null});h.status[id]='已新增 8 組零元模擬'+(morningDeadline==='before_deadline'?'（08:00 前完成運算）':'（08:00 後補跑）');}
  try{
   const work={t10:h.t10,runId:h.runId,arena:structuredClone(h.arena||[])};
@@ -179,6 +188,7 @@ function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.ge
  try{require('./four.cjs').append(h,db,now,clock,labFit,labPick)}catch(e){console.error('Four isolated:',e.message)}
  try{require('./theory127.cjs').append(h,now,clock)}catch(e){console.error('Theory 12.7 isolated:',e.message)}
  try{require('./combo128.cjs').append(h,db,now,clock)}catch(e){console.error('Combo 12.8 isolated',e.message)}
+ try{require('./cross129.cjs').append(h,db,now,clock,inputContinuity,resultVerification,traces)}catch(e){console.error('Cross 12.9 isolated',e.message)}
  return h;}
 function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date());fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 if(require.main===module)main();

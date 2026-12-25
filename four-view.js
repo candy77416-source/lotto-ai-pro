@@ -232,6 +232,7 @@ function theory(h,launch,pilot,issuerRecords){
   b.setAttribute('aria-pressed',String(theoryGame===id));
   b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords)};
  }
+ if(typeof window!=='undefined')try{window.cross129?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups,comboRow})}catch{add(root,'p','V12.9 資料待核對')}
  if(theoryGame!=='lotto649'){
   try{showCombo(root,h,theoryGame)}catch{add(root,'p','新實驗資料待核對')}
   if(h.combo128?.some(x=>x.id===theoryGame)){
