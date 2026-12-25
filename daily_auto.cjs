@@ -19,7 +19,7 @@ for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set(
  v=sum(a.map(n=>o.labScore[n]))+(v-(o.allowCrossGroupRepeat?0:cov*.38)-sum(a.map(score)))+
  (o.allowCrossGroupRepeat?-.35*overlap:
   (.065*(g.k-o.goal)+.025)*novel+.018*t.filter(x=>!ts.has(x)).length-.09*repeat-1.5*overlap);
- }if(o.trace)for(const n of a){const q=o.trace[n];q.tried++;q.best[i]=Math.max(q.best[i]??-Infinity,v);}if(v>high){best=a;high=v;}if(o.mode==='random')break;}if(!best)throw Error(`只找到 ${out.length} 組；請放寬條件或減少組數（有限搜尋並非無解證明）`);if(o.trace)o.trace[0].push(high);seen.add(best.join(','));best.forEach(n=>used.add(n));combos(best,2).forEach(n=>ps.add(n));combos(best,3).forEach(n=>ts.add(n));let second=null;if(id==='super638'){const a=shuffle(range(8),rng);if(o.second==='balance')a.sort((x,y)=>secondUsed[x]-secondUsed[y]);if(o.second==='freq')a.sort((x,y)=>f.s[y]-f.s[x]);second=a[0];secondUsed[second]++;}out.push({n:best,second});}return{groups:out,coverage:used.size,pairs:ps.size,triples:ts.size,unused:range(g.max).filter(n=>!used.has(n)),core};}
+ }if(o.candidates)o.candidates[i].push([a,v,sum(a.map(n=>o.labScore[n])),.35*sum(out.map(x=>Math.max(0,intersection(x.n,a)-o.goal+1)**2))]);if(o.trace)for(const n of a){const q=o.trace[n];q.tried++;q.best[i]=Math.max(q.best[i]??-Infinity,v);}if(v>high){best=a;high=v;}if(o.mode==='random')break;}if(!best)throw Error(`只找到 ${out.length} 組；請放寬條件或減少組數（有限搜尋並非無解證明）`);if(o.trace)o.trace[0].push(high);seen.add(best.join(','));best.forEach(n=>used.add(n));combos(best,2).forEach(n=>ps.add(n));combos(best,3).forEach(n=>ts.add(n));let second=null;if(id==='super638'){const a=shuffle(range(8),rng);if(o.second==='balance')a.sort((x,y)=>secondUsed[x]-secondUsed[y]);if(o.second==='freq')a.sort((x,y)=>f.s[y]-f.s[x]);second=a[0];secondUsed[second]++;}out.push({n:best,second});}return{groups:out,coverage:used.size,pairs:ps.size,triples:ts.size,unused:range(g.max).filter(n=>!used.has(n)),core};}
 // V12 experimental ranking. Every historical feature is cut at its own draw date.
 function labSeed(s){return [...s].reduce((v,c)=>Math.imul(v^c.charCodeAt(0),16777619)>>>0,2166136261)}
 function labFeatures(id,day,cross,source=db){
@@ -163,14 +163,15 @@ function updateT10(now,db,h,clock){
  }
 }
 
-function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const traces={},h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
+function run(now,db,old,clock=()=>now,save=null){const candidates={};const today=day(now),hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const traces={},h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
 
  for(const id of Object.keys(G)){const d=db[id];const key=id+'-'+today;const existing=h.records.find(r=>r.id===key);if(existing){const timing=morningTiming(today,existing.generatedAt??existing.created);h.status[id]=timing==='after_deadline'?'已保存當日模擬（08:00 後）':'已保存當日模擬'+(timing==='before_deadline'?(existing.generatedAt?'（08:00 前完成運算）':'（08:00 前建立；舊紀錄未記運算完成時間）'):'');continue;}if(!scheduled(id,today)){h.status[id]='非一般開獎日';continue;}if(hour<6||hour>=19){h.status[id]='非模擬時段（06:00–18:59）';continue;}if(d.error){h.status[id]='資料讀取失敗：'+d.error;continue;}if(d.rows.some(r=>r.date>=today)){h.status[id]='已有當日或更晚資料，不產生事後紀錄';continue;}const rows=d.rows.filter(r=>r.date<today);if(rows.length<100||rows.at(-1)?.date!==prior(id,today)||!validActual(id,rows.at(-1))){h.status[id]='前一期資料不足或過期，暫停模擬；預期 '+prior(id,today);continue;}if(Array.isArray(d.gaps)&&d.gaps.length){h.status[id]='資料回報期別缺漏，暫停模擬';continue;}const extraPeriod=special(id,today,today);if(extraPeriod!==null&&nextPeriod(today,rows.at(-1).period)!==extraPeriod){h.status[id]='加開期別與前期不符，暫停模擬';continue;}const opts={count:8,mode:'lab12',goal:4,allowCrossGroupRepeat:true,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};const issue=inputContinuity(rows,opts.window);if(issue){h.status[id]=issue;continue;}
  const inputs=Object.values(db);
  if(rows.length<140||inputs.some(x=>x.error||!x.rows?.some(r=>r.date<today)||x.gaps?.length||inputContinuity(x.rows.filter(r=>r.date<today),x.rows.length))){
  h.status[id]='跨彩或歷史資料不足或不連續，暫停模擬';continue;}
  const trace=[[],...range(G[id].max).map(n=>({n,blocked:0,tried:0,best:[]}))];
- const {result:sim,fit}=labPick(id,today,{...opts,trace},0,db);
+ if(save&&today>='2026-12-26')candidates[id]=Array.from({length:8},()=>[]);
+ const {result:sim,fit}=labPick(id,today,{...opts,trace,candidates:candidates[id]},0,db);
  try{
   const rank=range(G[id].max).sort((a,b)=>fit.score[b]-fit.score[a]||a-b);
   traces[id]=trace.slice(1).map(({n,blocked,tried,best})=>{
@@ -189,7 +190,8 @@ function run(now,db,old,clock=()=>now){const today=day(now),hour=new Date(now.ge
  try{require('./theory127.cjs').append(h,now,clock)}catch(e){console.error('Theory 12.7 isolated:',e.message)}
  try{require('./combo128.cjs').append(h,db,now,clock)}catch(e){console.error('Combo 12.8 isolated',e.message)}
  try{require('./cross129.cjs').append(h,db,now,clock,inputContinuity,resultVerification,traces)}catch(e){console.error('Cross 12.9 isolated',e.message)}
+ if(save)try{require('./rank130.cjs').append(h,now,clock,candidates,save)}catch(e){console.error('V13 isolated',e.message)}
  return h;}
-function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date());fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
+function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date(),(id,data)=>require('./rank130.cjs').archive(id,data));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 if(require.main===module)main();
 module.exports={run,loadDb,prior,checkSaved,resultVerification,labPick,generate,seeded};
