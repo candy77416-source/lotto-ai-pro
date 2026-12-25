@@ -5152,7 +5152,84 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-25",
+          "period": "115000117",
+          "n": [
+            7,
+            9,
+            13,
+            20,
+            32,
+            43
+          ],
+          "second": 37,
+          "first": 20
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-26T03:57:03.161878+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              13
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              43
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              13
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-25T20:53:35.059Z"
     },
     {
       "id": "daily539-2026-12-25",
@@ -5263,14 +5340,88 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-25",
+          "period": "115000311",
+          "n": [
+            4,
+            6,
+            19,
+            34,
+            36
+          ],
+          "second": null,
+          "first": 36
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-26T03:57:03.161878+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              34
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              34
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-25T20:53:35.059Z"
     }
   ],
-  "updated": "2026-12-24T23:45:05.567Z",
-  "runId": "51688509875",
+  "updated": "2026-12-25T20:53:35.059Z",
+  "runId": "51846468860",
   "status": {
-    "lotto649": "已保存當日模擬（08:00 前完成運算）",
-    "daily539": "已保存當日模擬（08:00 前完成運算）",
+    "lotto649": "非一般開獎日",
+    "daily539": "非模擬時段（06:00–18:59）",
     "super638": "非一般開獎日"
   },
   "review": {
@@ -9481,7 +9632,129 @@
       ],
       "savedAt": "2026-12-24T22:58:24.108Z",
       "runId": "51682352732",
-      "sourceHash": "532259a9b4b1147fb27c9f6166e64c0258e3d88a69ef6e4124c7c9324b7c8fe9"
+      "sourceHash": "532259a9b4b1147fb27c9f6166e64c0258e3d88a69ef6e4124c7c9324b7c8fe9",
+      "result": {
+        "actual": {
+          "date": "2026-12-25",
+          "period": "115000117",
+          "n": [
+            7,
+            9,
+            13,
+            20,
+            32,
+            43
+          ],
+          "second": 37,
+          "first": 20
+        },
+        "checkedAt": "2026-12-25T20:53:35.059Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": true
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": true
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "daily539",
@@ -9737,7 +10010,128 @@
       ],
       "savedAt": "2026-12-24T22:58:24.180Z",
       "runId": "51682352732",
-      "sourceHash": "2f83ebefc6a489e0e540421a0dda5ce92b6db3e9701549ba8d962424c58e9d08"
+      "sourceHash": "2f83ebefc6a489e0e540421a0dda5ce92b6db3e9701549ba8d962424c58e9d08",
+      "result": {
+        "actual": {
+          "date": "2026-12-25",
+          "period": "115000311",
+          "n": [
+            4,
+            6,
+            19,
+            34,
+            36
+          ],
+          "second": null,
+          "first": 36
+        },
+        "checkedAt": "2026-12-25T20:53:35.059Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ]
+        ]
+      }
     }
   ],
   "verificationLog": [
@@ -9958,6 +10352,26 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2026-12-24T15:06:17.742Z"
+        }
+      }
+    },
+    {
+      "id": "04cf5378100781be28faf1a32dbaeda68869d6b4c4bec87947c910f680145fde",
+      "recordId": "super638-2026-12-24",
+      "period": "115000103",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-25T20:53:35.059Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-25T19:57:03.161Z"
         }
       }
     }
@@ -19046,7 +19460,22 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-25",
+        "period": "115000311",
+        "n": [
+          4,
+          6,
+          19,
+          34,
+          36
+        ],
+        "second": null,
+        "first": 36
+      },
+      "checkedAt": "2026-12-25T20:53:35.059Z",
+      "source": "中信"
     },
     {
       "version": 1,
@@ -20233,7 +20662,23 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-25",
+        "period": "115000117",
+        "n": [
+          7,
+          9,
+          13,
+          20,
+          32,
+          43
+        ],
+        "second": 37,
+        "first": 20
+      },
+      "checkedAt": "2026-12-25T20:53:35.059Z",
+      "source": "中信"
     }
   ],
   "arenaStatus": {},
