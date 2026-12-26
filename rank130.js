@@ -135,6 +135,6 @@ function show(root,h,id,u){
   };
  }
 }
-if(typeof window!=='undefined')window.rank130=show;
+if(typeof window!=='undefined')window.rank130=Object.assign(show,{inspect,audit});
 if(typeof module!=='undefined')module.exports={show,inspect,audit,template,bands,quotas,limits};
 })();

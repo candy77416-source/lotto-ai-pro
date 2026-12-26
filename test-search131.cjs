@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict'),u=require('./four-view.js'),rank=require('./rank130.js');
+const {append}=require('./rank130.cjs'),{coverage}=require('./search131.cjs');
+global.window={rank130:rank};
+const ui=require('./search131.js');
+assert.equal(coverage([[1,2,3,4,5]],39),171);
+assert.equal(coverage([[1,2,3,4,5,6]],49),1+6*43+15*43*42/2);
+for(const [id,m] of Object.entries(rank.limits)){
+ const k=m===39?5:6,day='2030-01-01',now=new Date(day+'T00:00:00Z'),time=now.toISOString(),runId='test',sourceHash='a'.repeat(64);
+ const order=Array.from({length:m},(_,i)=>i+1),base={id,day,version:1,inputs:[sourceHash],savedAt:time,periods:order.slice(0,10)};
+ const rounds=Array.from({length:8},(_,i)=>order.map((n,j)=>[Array.from({length:k},(_,a)=>(i+j+a)%m+1).sort((a,b)=>a-b),m-j,j,0]));
+ const groups=rounds.map((a,i)=>({n:a[0][0],second:m===38?i+1:null}));
+ const b={id:id+'-'+day,game:id,targetDate:day,runId,sourceHash,generatedAt:time,groups};
+ const h={runId,records:[b],arena:[{...base}],cross129:[{...base,order,trace:order.map(n=>({n,rank:n,tried:1}))}]};
+ const before=JSON.stringify(h.records);
+ let archive;
+ const run=()=>append(h,now,()=>now,{[id]:rounds},(_,s)=>{assert(!archive);archive=s});
+ const early=structuredClone(h);
+ append(early,now,()=>new Date(day+'T11:00Z'),{[id]:rounds},()=>assert.fail());
+ assert(!early.search131);
+ run();run();
+ assert.equal(h.search131.length,1);assert.equal(JSON.stringify(h.records),before);
+ const x=h.search131[0],i=ui.inspect(h,x,u);assert(i&&!i.item.actual);
+ assert(x.counts.I>=x.counts.original);assert.equal(x.counts.J,x.counts.G);
+ const actual={date:day,period:'test',n:groups[0].n,second:m===38?1:m===49?10:null};
+ b.result={actual};h.arena[0].source='台彩';h.arena[0].actual=actual;
+ const result=ui.inspect(h,x,u);assert(result.item.actual);
+ assert(rank.audit(result.item,JSON.parse(archive)).hits.length);
+ const labels=[],add=(_,tag,s)=>{labels.push(s);return {dataset:{}}};
+ global.fetch=async()=>({ok:true,arrayBuffer:async()=>Buffer.from(archive)});
+ ui.show({},h,id,{...u,add});assert(labels.some(s=>s.includes('J 隨機換號')));
+ assert(!ui.inspect(h,{...x,digest:'bad'},u));b.review=true;assert(!ui.inspect(h,x,u));
+ console.log(id,'OK',x.counts);
+}

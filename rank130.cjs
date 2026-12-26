@@ -36,6 +36,11 @@ function append(h,now,clock,candidates,save){
    if(!save)throw Error('未提供候選儲存位置');
    save(recordId,data);
    h.rank130=rank130;
+   if(day>="2026-12-27"&&!h.search131?.some(match)){
+    try{const row=require("./search131.cjs").build(h,r,rounds,clock);
+     h.search131=[...(h.search131||[]),row];
+    }catch(e){console.warn("V13.1 isolated",id,e.message);(h.search131Status??={})[id]={day,error:true}}
+   }
   }catch(e){h.rank130Status[id]=e.message;console.warn('V13',id,e.message)}
  }
 }
