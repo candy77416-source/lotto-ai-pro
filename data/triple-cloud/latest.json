@@ -1,8 +1,8 @@
 {
   "version": "9.3",
-  "created": "2026-12-26T21:56:43.914Z",
-  "runId": "52014487884",
-  "commit": "c815f6e8fee82ceadb2c5275786e7562d4598226",
+  "created": "2026-12-27T22:22:46.738Z",
+  "runId": "52180582285",
+  "commit": "67b551ee2e28753954d74532147c9577ad803cc3",
   "periods": 50,
   "repeats": 3,
   "count": 8,
@@ -15,7 +15,7 @@
       "name": "大樂透",
       "latest": "2026-12-25",
       "sourceCount": 362,
-      "sourceHash": "54b967419499a0f021d01551879065ac0ed53874a7d1320ff3029d916e01061e",
+      "sourceHash": "d3f19f81e495a4e7c2419adcc65a08c796c4ed1b035ffdb5ee88927e153745e8",
       "failedMonths": [
         "2026-12"
       ],
@@ -215,7 +215,7 @@
       "name": "今彩539",
       "latest": "2026-12-26",
       "sourceCount": 968,
-      "sourceHash": "86b7a4043f3e1397d4e34b578b54a96a44508f99730872d98c0592661115ea39",
+      "sourceHash": "6a1bf95098046bf8d5103a98f48fdd4e83876e771ff3de6265b1cea0338000b2",
       "failedMonths": [
         "2026-12"
       ],
@@ -415,7 +415,7 @@
       "name": "威力彩",
       "latest": "2026-12-24",
       "sourceCount": 320,
-      "sourceHash": "7c45685f29a75501eae33e5f8f3181255bb39047669c424f21b23dfa9aa0c3eb",
+      "sourceHash": "0ab68018972551ddae7c98e0338f80c8791f5fd0c6a55524daed232c5f20d9cf",
       "failedMonths": [
         "2026-12"
       ],
@@ -612,5 +612,5 @@
       "selected": "core"
     }
   },
-  "finished": "2026-12-26T21:56:49.499Z"
+  "finished": "2026-12-27T22:22:50.909Z"
 }
