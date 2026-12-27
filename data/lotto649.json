@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-27T02:56:36.419067+08:00",
+  "updated_at": "2026-12-28T02:56:55.842086+08:00",
   "count": 362,
   "completed_months": [
     "2023-12",
@@ -27368,7 +27368,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-27T02:56:36.419067+08:00"
+        "checked_at": "2026-12-28T02:56:55.842086+08:00"
       }
     }
   ],

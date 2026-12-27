@@ -1,7 +1,7 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-27T02:56:36.419067+08:00",
+  "updated_at": "2026-12-28T02:56:55.842086+08:00",
   "count": 968,
   "completed_months": [
     "2023-12",
@@ -38391,14 +38391,14 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-27T02:56:36.419067+08:00"
+        "checked_at": "2026-12-28T02:56:55.842086+08:00"
       }
     }
   ],
   "update_status": {
     "status": "partial",
     "latest_draw": "2026-12-26",
-    "new_records": 1,
+    "new_records": 0,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -38421,7 +38421,7 @@
       "mode": "online",
       "monthly_api": "unavailable",
       "annual_archive": "verified",
-      "issuer_page": "added",
+      "issuer_page": "matched",
       "freshness": "current_for_regular_schedule"
     },
     "integrity": {
