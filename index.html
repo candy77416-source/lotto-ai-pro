@@ -23,7 +23,7 @@
 .zoneTwo.fourHit:after,.ticket24>span:nth-child(8).bonus24:after{content:'✓';position:absolute;top:-6px;right:-4px;font-size:10px;color:white;background:#14704c;border-radius:50%;width:14px;line-height:14px}
 </style></head><body><main>
 <header><div class="row"><div><div class="eyebrow muted">LOTTERY ANALYSIS STUDIO</div><h1>Lotto AI Pro.</h1><small>V13.1.0</small></div><button class="secondary" id="reload" aria-label="重新讀取資料">↻ 更新</button></div><p class="muted" id="status" role="status">正在讀取三彩資料…</p></header>
-<section id="home"><section class="card"><h2 id="amDay">今日模擬</h2><div id="amRows" style="white-space:pre-line;line-height:1.9;font-size:14px"></div><p class="fine" id="amTime"></p><button type="button" onclick="amJump('am24')">看 24 組</button> <button type="button" onclick="amJump('theoryBody')">選號與分組</button> <button class="secondary" type="button" onclick="loadDaily();load()">同步</button></section><style>
+<section id="home"><section class="card"><h2 id="amDay">今日模擬</h2><div id="amRows" style="white-space:pre-line;line-height:1.9;font-size:14px"></div><p class="fine" id="amTime"></p><div id="amLines"></div><button type="button" onclick="amJump('am24')">看 24 組</button> <button type="button" onclick="amJump('theoryBody')">選號與分組</button> <button class="secondary" type="button" onclick="loadDaily();load()">同步</button></section><style>
 #ring{background:linear-gradient(145deg,#f0f2ff,#fff 65%);color:#303659;overflow-wrap:anywhere}
 #ring summary{padding:12px 0;cursor:pointer;font-weight:700}
 #ring details{margin:7px 0;border-top:1px solid #dae0f3}
@@ -61,7 +61,7 @@
 <section id="test" class="card" hidden><h2>歷史回測</h2><p class="muted">每次只使用目標期之前的開獎資料，與相同組數的隨機基準比較。不套用自訂限制。</p><label>測試期數<select id="testCount"><option>20</option><option selected>50</option><option>100</option></select></label><label>每期組數<select id="testGroups"><option>4</option><option selected>8</option></select></label><label>比較策略<select id="testStrategy"><option value="combined">智慧綜合分析</option><option value="coverage">最大覆蓋（選用）</option><option value="core">核心集中</option></select></label><button class="primary" id="testRun">執行歷史回測</button><p id="testStatus" class="muted" role="status"></p><div id="testResult"></div><p class="fine">回測為本機研究，切換 APP 或關閉螢幕可能暫停；三彩雲端研究可從首頁開啟。</p></section></section>
 <section id="cross" hidden><button class="back" data-view="home">‹ 首頁</button><div class="card"><h2>跨彩種分析</h2><p class="muted">比較目標彩券每一期與另一彩券最近一個較早開獎日的主號重疊。排除同日以避免順序不明。</p><label>目標彩券<select id="crossTarget"></select></label><label>參考彩券<select id="crossSource"></select></label><label>目標期數<select id="crossWindow"><option>50</option><option selected>100</option><option value="99999">全部</option></select></label><div id="crossResult"></div></div></section>
 <section id="cloud" hidden><button class="back" data-view="home">‹ 首頁</button><div class="card"><h2>三彩雲端研究 V9.9</h2><p>雲端研究在 GitHub 執行，送出任務後可關閉手機。每日台灣時間 02:20 排程（可能延遲）。</p><a class="link" href="https://github.com/candy77416-source/lotto-ai-pro/actions/workflows/triple-cloud.yml" target="_blank" rel="noopener">啟動研究／查看執行進度 ↗</a><button id="cloudRefresh" class="secondary wide">更新研究報告</button><p id="cloudStatus" class="muted" role="status"></p><div id="cloudReport"></div><details><summary>歷史雲端研究報告</summary><button id="historyRefresh" class="secondary wide">讀取歷史報告清單</button><p id="historyStatus" class="muted" role="status"></p><label>選擇報告<select id="historySelect"><option value="">請先讀取清單</option></select></label><button id="historyOpen" class="secondary wide">查看選定報告</button><div id="historyReport"></div><h3>歷史策略趨勢（驗證段）</h3><label>彩券<select id="trendGame"><option value="lotto649">大樂透</option><option value="daily539">今彩539</option><option value="super638">威力彩</option></select></label><label>比較設定<select id="trendConfig"><option value="">請先讀取清單</option></select></label><div id="trendResult" class="muted">讀取歷史清單後顯示。</div><p class="fine">重疊的回測期間並非獨立驗證；報告只比較歷史模擬，不會自動調整選號策略。</p></details><a class="link" href="https://github.com/candy77416-source/lotto-ai-pro/blob/main/data/triple-cloud/latest.json" target="_blank" rel="noopener">查看 GitHub 原始報告 ↗</a><p class="fine">每期只用此前資料；末段保留作時間序列驗證。多次模擬不是獨立開獎。回測不代表預測能力。研究不會自動修改選號策略。</p></div></section><section id="records" hidden><section class="card"><div class="eyebrow">T10 · 3 × 8</div><h2>每彩 24 組｜自動紀錄與對獎</h2><p class="fine">三種模式各 8 組，整組不重複。539 五碼與全中門檻相同。威力彩頭獎另須同組中第二區。僅供模擬。</p><button class="secondary wide" type="button" onclick="loadDaily();load()">更新 24 組與開獎資料</button><div data-t10="all">讀取雲端紀錄中…</div></section><div class="card"><h2>本機手動紀錄與對獎</h2><p class="muted">開啟紀錄或更新資料時，自動比對指定開獎日。資料保存在目前瀏覽器；清除網站資料可能遺失。</p><button id="checkRecords" class="secondary wide">更新資料並對獎</button><div id="recordMetrics"></div><p class="fine">僅統計事前儲存的模擬組合；同一期多筆紀錄不是獨立開獎。未指定目標日的舊紀錄仍保留，不列入績效。</p><button id="export" class="secondary wide">匯出新版紀錄 JSON</button><label>匯入新版紀錄 JSON<input type="file" id="import" accept=".json,application/json"></label><p id="recordStatus" class="muted" role="status"></p><div id="recordList"></div></div></section>
-<section id="dailyAuto" hidden><button class="back" data-view="home">‹ 首頁</button><section class="card"><div class="eyebrow">T10 · 3 × 8</div><h2>每彩 24 組｜自動紀錄與對獎</h2><p class="fine">三種模式各 8 組，整組不重複。539 五碼與全中門檻相同。威力彩頭獎另須同組中第二區。僅供模擬。</p><button class="secondary wide" type="button" onclick="loadDaily();load()">更新 24 組與開獎資料</button><div data-t10="daily">讀取雲端紀錄中…</div></section><div class="card"><h2>原八組基準對獎</h2><p>V12.6.2 起新建的八組採跨組可重複規則，不強制全號覆蓋；跨彩與四主號目標保留。手機自訂條件只套用於手動選號。已存紀錄不重算。</p><p>台灣時間依 GitHub Actions 排程自動模擬與對獎（目標 08:00 前完成；實際排程及網站部署可能延遲）；前期資料不足時不產生模擬。依一般開獎日及已核對的加開日運作。</p><a class="link" href="https://github.com/candy77416-source/lotto-ai-pro/actions/workflows/daily-auto.yml" target="_blank" rel="noopener">查看／手動執行雲端任務 ↗</a><button class="secondary wide" id="dailyRefresh">更新自動紀錄</button><p id="dailyStatus" class="muted" role="status"></p><div id="dailySummary"></div><div style="margin:18px 0;padding:14px;border:1px solid #dce2ec;border-radius:14px"><h2>V10.1 三彩績效診斷</h2><p class="fine">只分析雲端事前保存的8組模擬；不重新產生號碼、不更改原紀錄。理論基準為公平獨立開獎下的單組機率。基本獎不含加碼活動，未計獎金、回收率或實際投注。</p><label>每彩最近已對獎期數<select id="diagWindow"><option value="10">10期</option><option value="30" selected>30期</option><option value="50">50期</option><option value="100">100期</option><option value="999999">全部</option></select></label><label class="check"><input type="checkbox" id="diagVerified">只納入官方已核實的結果</label><p class="fine">未勾選時，雙來源一致及未核實紀錄亦納入；來源衝突一律排除。依每彩符合條件的已對獎期數計算，不以日曆天數計算。</p><div id="diagResults" aria-live="polite"></div></div><label>彩券<select id="dailyFilter"><option value="all">全部</option><option value="lotto649">大樂透</option><option value="daily539">今彩539</option><option value="super638">威力彩</option></select></label><div id="dailyList"></div><p class="fine">雲端固定每彩券8組、智慧綜合、100期；不讀取或上傳手機個人設定。模擬紀錄與個人紀錄分開；如專案公開，雲端模擬結果亦公開。資料未核實時，對獎僅供參考；不代表預測能力。</p></div></section><section id="settings" hidden><div class="card"><h2>設定與舊版研究</h2><p>目前版本 V13.1.0</p><button id="versionCheck" class="secondary wide">檢查新版 APP</button><p id="versionStatus" class="muted" role="status"></p><button id="versionReload" class="secondary wide" hidden>重新載入新版 APP</button><details><summary>個人設定與紀錄備份／轉移</summary><p class="fine">匯出至 iPhone 檔案，再從另一個瀏覽器或主畫面 APP 匯入。紀錄依 ID 合併；匯入的個人設定須確認才會取代同彩券設定。非自動雲端同步，不上傳私人資料。</p><button id="backupAll" class="secondary wide">匯出完整個人備份 JSON</button><label>匯入完整個人備份<input id="restoreAll" type="file" accept=".json,application/json"></label><p id="backupStatus" class="muted" role="status"></p></details><a class="link" href="legacy.html">原有完整研究系統 V8.1（包含原紀錄）</a><a class="link" href="v82.html">V8.2 獨立驗證</a><a class="link" href="v821.html">V8.2.1 本機研究</a><a class="link" href="v83.html">V8.3 大樂透雲端研究</a><p class="fine">三種彩券的選號條件分別自動儲存於目前瀏覽器，不含目標開獎日期。清除網站資料可能遺失設定；紀錄頁的 JSON 僅含模擬紀錄；上方完整備份另包含三彩個人設定。</p><p class="fine">原有自動更新及舊版工作流程未變更。三彩雲端研究使用獨立工作流程；舊紀錄不會被新版覆蓋。</p><p id="settingsData"></p></div></section>
+<section id="dailyAuto" hidden><button class="back" data-view="home">‹ 首頁</button><section class="card"><div class="eyebrow">T10 · 3 × 8</div><h2>每彩 24 組｜自動紀錄與對獎</h2><p class="fine">三種模式各 8 組，整組不重複。539 五碼與全中門檻相同。威力彩頭獎另須同組中第二區。僅供模擬。</p><button class="secondary wide" type="button" onclick="loadDaily();load()">更新 24 組與開獎資料</button><div data-t10="daily">讀取雲端紀錄中…</div></section><div class="card"><h2>原八組基準對獎</h2><p>V12.6.2 起新建的八組採跨組可重複規則，不強制全號覆蓋；跨彩與四主號目標保留。手機自訂條件只套用於手動選號。已存紀錄不重算。</p><p>台灣時間依 GitHub Actions 排程自動模擬與對獎（目標 07:40 前在首頁顯示，實際排程及網站部署可能延遲）；前期資料不足時不產生模擬。依一般開獎日及已核對的加開日運作。</p><a class="link" href="https://github.com/candy77416-source/lotto-ai-pro/actions/workflows/daily-auto.yml" target="_blank" rel="noopener">查看／手動執行雲端任務 ↗</a><button class="secondary wide" id="dailyRefresh">更新自動紀錄</button><p id="dailyStatus" class="muted" role="status"></p><div id="dailySummary"></div><div style="margin:18px 0;padding:14px;border:1px solid #dce2ec;border-radius:14px"><h2>V10.1 三彩績效診斷</h2><p class="fine">只分析雲端事前保存的8組模擬；不重新產生號碼、不更改原紀錄。理論基準為公平獨立開獎下的單組機率。基本獎不含加碼活動，未計獎金、回收率或實際投注。</p><label>每彩最近已對獎期數<select id="diagWindow"><option value="10">10期</option><option value="30" selected>30期</option><option value="50">50期</option><option value="100">100期</option><option value="999999">全部</option></select></label><label class="check"><input type="checkbox" id="diagVerified">只納入官方已核實的結果</label><p class="fine">未勾選時，雙來源一致及未核實紀錄亦納入；來源衝突一律排除。依每彩符合條件的已對獎期數計算，不以日曆天數計算。</p><div id="diagResults" aria-live="polite"></div></div><label>彩券<select id="dailyFilter"><option value="all">全部</option><option value="lotto649">大樂透</option><option value="daily539">今彩539</option><option value="super638">威力彩</option></select></label><div id="dailyList"></div><p class="fine">雲端固定每彩券8組、智慧綜合、100期；不讀取或上傳手機個人設定。模擬紀錄與個人紀錄分開；如專案公開，雲端模擬結果亦公開。資料未核實時，對獎僅供參考；不代表預測能力。</p></div></section><section id="settings" hidden><div class="card"><h2>設定與舊版研究</h2><p>目前版本 V13.1.0</p><button id="versionCheck" class="secondary wide">檢查新版 APP</button><p id="versionStatus" class="muted" role="status"></p><button id="versionReload" class="secondary wide" hidden>重新載入新版 APP</button><details><summary>個人設定與紀錄備份／轉移</summary><p class="fine">匯出至 iPhone 檔案，再從另一個瀏覽器或主畫面 APP 匯入。紀錄依 ID 合併；匯入的個人設定須確認才會取代同彩券設定。非自動雲端同步，不上傳私人資料。</p><button id="backupAll" class="secondary wide">匯出完整個人備份 JSON</button><label>匯入完整個人備份<input id="restoreAll" type="file" accept=".json,application/json"></label><p id="backupStatus" class="muted" role="status"></p></details><a class="link" href="legacy.html">原有完整研究系統 V8.1（包含原紀錄）</a><a class="link" href="v82.html">V8.2 獨立驗證</a><a class="link" href="v821.html">V8.2.1 本機研究</a><a class="link" href="v83.html">V8.3 大樂透雲端研究</a><p class="fine">三種彩券的選號條件分別自動儲存於目前瀏覽器，不含目標開獎日期。清除網站資料可能遺失設定；紀錄頁的 JSON 僅含模擬紀錄；上方完整備份另包含三彩個人設定。</p><p class="fine">原有自動更新及舊版工作流程未變更。三彩雲端研究使用獨立工作流程；舊紀錄不會被新版覆蓋。</p><p id="settingsData"></p></div></section>
 </main><nav class="nav" aria-label="主要導覽"><button data-view="home" aria-current="page">首頁</button><button data-view="workspace">分析</button><button data-view="records">紀錄</button><button data-view="settings">設定</button></nav>
 <script src="cross129-view.js?v=1290"></script><script src="rank130.js?v=1310"></script><script src="search131.js?v=1310"></script><script src="power132.js?v=1"></script><script src="four-view.js?v=132lab"></script><script src="arena-view.js"></script><script src="t10-view.js?v=ef735fcd"></script><script>
 'use strict';
@@ -341,7 +341,7 @@ function scorePanel(){
  if(!list.length){root.textContent='尚無通過核對的模擬紀錄';return}
  const r=list.find(x=>x.targetDate===reviewDate)||list[0],a=r.result.actual;
  const m=diagGrade(id,r.groups,a),cover=a.n.filter(n=>r.groups.some(t=>t.n.includes(n))).length;
- const early=Date.parse(r.created)<Date.parse(r.targetDate+'T08:00:00+08:00');
+ const limit=r.targetDate>='2026-12-29'?'07:40':'08:00',early=Date.parse(r.generatedAt||r.created)<Date.parse(r.targetDate+'T'+limit+':00+08:00');
  const good=list.filter(x=>diagGrade(id,x.groups,x.result.actual).wins>0).length;
  const sorted=list.map(x=>'<option '+(x===r?'selected':'')+'>'+esc(x.targetDate)+'</option>').join('');
  const parts=r.groups.map((t,i)=>{
@@ -353,7 +353,7 @@ function scorePanel(){
  '<div class="revTile"><small>每日模擬 ・ 第 '+esc(String(a.period))+' 期</small><h2>'+(m.wins?m.wins+' 組符合基本獎條件':'8 組均未達獎項門檻')+'</h2><div class="revStats"><span>單組最佳<b>'+m.max+' 碼</b></span><span>合計涵蓋<b>'+cover+' / '+g.k+'</b></span><span>符合獎項<b>'+m.wins+' / 8</b></span></div></div>'+
  '<div class="revDate"><b>開獎號碼</b><small>'+(id==='daily539'?'主號':id==='lotto649'?'末球為特別號':'末球為第二區')+'</small></div>'+balls(a.n,a.second)+
  '<details open><summary>逐組對獎 <small>底色標示命中主號'+(id==='super638'?'及第二區':'')+'</small></summary>'+parts+'</details>'+
- '<p class="fine">合計涵蓋只算不同主號，獎項按單組判定。'+(early?'紀錄時間早於當天 08:00。':'紀錄時間未早於當天 08:00。')+'時間未經獨立認證。</p>'+
+ '<p class="fine">合計涵蓋只算不同主號，獎項按單組判定。'+(early?'紀錄時間早於當天 '+limit+'。':'紀錄時間未早於當天 '+limit+'。')+'時間未經獨立認證。</p>'+
  '<div class="revHistory">已核對 '+list.length+' 期中，'+good+' 期至少一組符合基本獎條件。<br>只計雙來源一致或官方核實的舊模擬，並非實際收益。</div>';
  $('revDate').onchange=e=>{reviewDate=e.target.value;scorePanel()};
 }
@@ -364,7 +364,9 @@ $('labAudit').onclick=labAudit;
 $('labBox').onclick=()=>text('labBoxInfo',G[game].max+' 顆球 · 240 步 · 碰撞 '+labPhysics(G[game].max,Date.now())+' 次');
 function morningPanel(){
  const day=taipeiDay(new Date()),h=dailyHistory;
- const rows=[];
+ const rows=[],panel=$('amLines');
+ const expanded=new Map(Array.from(panel.querySelectorAll('details'),d=>[d.dataset.key,d.open]));
+ panel.replaceChildren();
  for(const [id,g] of Object.entries(G)){
   const match=x=>x.id===id&&x.day===day;
   const rec=h?.records?.find(x=>x.game===id&&x.targetDate===day);
@@ -373,9 +375,28 @@ function morningPanel(){
   if(!box&&!rec&&!cross&&h?.status?.[id]==='非一般開獎日'&&taipeiDay(new Date(h.updated))===day)continue;
   const t=rec?.generatedAt||rec?.created;
   const when=t?new Date(t).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,hour:'2-digit',minute:'2-digit'}):'待同步';
-  rows.push(g.name+' ｜ 原版 '+when+' · 24 組'+(box?(box.textContent.includes('待核對')?'待核對':box.textContent.includes('開獎前備份')?'備份':'已載入'):'待同步')+' · 12.9 '+(cross?(cross.review?'待核對':'已載入'):'待同步'));
+  const valid=rec&&!rec.review&&!h.review?.[rec.id]&&rec.result?.verificationStatus!=='conflict'&&
+   Array.isArray(rec.groups)&&rec.groups.length===8&&rec.groups.every(x=>Array.isArray(x?.n)&&x.n.length===g.k&&new Set(x.n).size===g.k&&x.n.every(n=>Number.isInteger(n)&&n>=1&&n<=g.max)&&(id!=='super638'||Number.isInteger(x.second)&&x.second>=1&&x.second<=8));
+  if(valid){
+   const card=document.createElement('details'),key=id+day;
+   card.dataset.key=key;card.open=expanded.get(key)??true;card.className='cloud24';
+   const title=document.createElement('summary');
+   title.textContent=g.name+' · 原版 8 組'+(id==='super638'?' · 橘球為第二區':'');
+   card.append(title);
+   rec.groups.forEach((x,i)=>{
+    const line=document.createElement('div');line.className='ticket24';
+    const num=document.createElement('small');num.textContent=i+1;line.append(num);
+    for(const n of x.n){const el=document.createElement('span');el.textContent=pad(n);line.append(el)}
+    if(id==='super638'){const ball=document.createElement('span');ball.textContent=pad(x.second);ball.setAttribute('aria-label','第二區 '+pad(x.second));line.append(ball)}
+    card.append(line);
+   });
+   panel.append(card);
+  }
+  const late=valid&&Date.parse(t)>=Date.parse(day+(day>='2026-12-29'?'T07:40:00+08:00':'T08:00:00+08:00'));
+  rows.push(g.name+' ｜ 原版 '+(rec&&!valid?'待核對':when)+(late?' 補跑':'')+' · 24 組'+(box?(box.textContent.includes('待核對')?'待核對':box.textContent.includes('開獎前備份')?'備份':'已載入'):'待同步')+' · 12.9 '+(cross?(cross.review?'待核對':'已載入'):'待同步'));
  }
  text('amDay',day+' 今日模擬');
+ if(day>='2026-12-29'&&rows.some(x=>x.includes('待同步')))rows.push(Date.now()<Date.parse(day+'T07:40:00+08:00')?'目標 07:40 前顯示，正在等候雲端同步。':'已過 07:40，部分資料尚未同步。');
  text('amRows',rows.join('\n')||'今日無一般開獎，請留意加開公告');
  text('amTime',h?'雲端最後執行 '+new Date(h.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'雲端讀取中，先顯示可用備份');
 }
@@ -387,6 +408,6 @@ window.renderT10?.();morningPanel();
 setInterval(()=>{if(!document.hidden&&view==='home'){
  const now=new Date(),day=taipeiDay(now),hour=new Date(+now+28800000).getUTCHours();
  if(day!==$('amDay').textContent.slice(0,10)||(hour>=4&&hour<19&&$('amRows').textContent.includes('待同步'))) loadDaily();
-}},180000);
+}},60000);
 loadDaily();
 </script></body></html>
