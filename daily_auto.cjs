@@ -194,6 +194,7 @@ function run(now,db,old,clock=()=>now,save=null){const candidates={};const today
  try{require('./combo128.cjs').append(h,db,now,clock)}catch(e){console.error('Combo 12.8 isolated',e.message)}
  try{require('./cross129.cjs').append(h,db,now,clock,inputContinuity,resultVerification,traces)}catch(e){console.error('Cross 12.9 isolated',e.message)}
  if(save)try{require('./rank130.cjs').append(h,now,clock,candidates,save)}catch(e){console.error('V13 isolated',e.message)}
+ try{require('./power132.js').append(h,db.super638,now,clock,prior,inputContinuity,resultVerification)}catch(e){console.error('Power132 isolated',e.message)}
  return h;}
 function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date(),(id,data)=>require('./rank130.cjs').archive(id,data));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 if(require.main===module)main();
