@@ -279,6 +279,7 @@ function theory(h,launch,pilot,issuerRecords,draws){
   b.setAttribute('aria-pressed',String(theoryGame===id));
   b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords,draws)};
  }
+ if(theoryGame==='super638'&&typeof window!=='undefined')try{window.power132?.(root,h,draws,add,trustedActual)}catch{add(root,'p','第二區實驗待核對')}
  if(theoryGame==='super638')try{powerPanel(root,h,draws)}catch{add(root,'p','第二區統計待核對')}
  if(typeof window!=="undefined")try{window.search131?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups})}catch{add(root,"p","V13.1 資料待核對")}
  if(typeof window!=='undefined')try{window.rank130?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups})}catch{add(root,'p','V13.0 資料待核對')}
