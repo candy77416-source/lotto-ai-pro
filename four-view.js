@@ -270,6 +270,53 @@ function powerPanel(root,h,draws){
  add(details,'p','只計 12/18 起原版與擂台獎號一致且來源通過核驗的期別。頭獎須同組六碼及第二區全中。','fine');
  for(const x of stats)add(details,'p',x.day+' 第二區 '+pads(x.second)+' ｜ '+(x.hits.map(t=>'第 '+t.i+' 組同中 '+t.n+' 個主號').join('、')||'未中'));
 }
+function pairedPanel(root,h,id){
+ const box=add(root,'section','','fourCard');
+ add(box,'h3','V13.3｜原版 100 期 vs 近 10 期');
+ add(box,'p','只改二碼、三碼共同出現的統計期數。兩版共用長期單號評分與隨機種子，各 8 組。'+(id==='super638'?'每組第二區固定，另計命中。':''),'fine');
+ const rows=(h.window133||[]).filter(r=>r.id===id&&r.day>='2026-12-29').sort((a,b)=>b.day.localeCompare(a.day));
+ const done=[];
+ if(!rows.length)add(box,'p','等待首批開獎前對照，不補算舊期。');
+ for(const day of new Set(rows.map(r=>r.day))){
+  const match=rows.filter(r=>r.day===day),r=match[0],bases=h.records.filter(b=>b.game===id&&b.targetDate===day),b=bases[0];
+  const saved=Date.parse(r.savedAt),start=Date.parse(day+'T00:00:00+08:00');
+  if(match.length!==1||bases.length!==1||r.version!==1||r.window!==10||r.review||b.window!==100||
+     b.id!==r.recordId||!r.sourceHash||b.sourceHash!==r.sourceHash||r.runId!==b.runId||
+     !(start<=Date.parse(b.generatedAt)&&Date.parse(b.generatedAt)<=saved&&saved<start+19*3600000)||
+     r.periods?.length!==10||new Set(r.periods).size!==10||r.periods.at(-1)!==b.asOfPeriod||
+     !validGroups(b.groups,id)||!validGroups(r.groups,id)||r.groups.some((t,i)=>t.second!==b.groups[i].second)){
+   add(box,'p',day+' · 紀錄待核對，暫不計分');continue;
+  }
+  const arenas=(h.arena||[]).filter(a=>a.id===id&&a.day===day);
+  const actual=arenas.length===1&&(b.result?.issuerVerified||b.result?.officialVerified)&&trustedActual(h,r,b,arenas[0]);
+  const pair=[b.groups,r.groups],stats=actual&&pair.map(g=>diagnose(g,actual));
+  if(stats)done.push(stats);
+  const panel=add(box,'details','');panel.open=day===rows[0].day;
+  add(panel,'summary',day+' · '+(actual?'第 '+actual.period+' 期':b.result||b.review||h.review?.[b.id]||arenas[0]?.actual?'待核對':'等待開獎'));
+  const shared=r.groups.filter(t=>b.groups.some(u=>sameGroup([t],[u]))).length;
+  add(panel,'p','原版 '+stamp(b.generatedAt)+' ／ 對照 '+stamp(r.savedAt)+' · 重合 '+shared+' 組，不合併計獎','fine');
+  if(stats){
+   const diff=stats[1].best-stats[0].best||stats[1].hits.reduce((a,n,i)=>a+n-stats[0].hits[i],0);
+   add(panel,'strong',diff===0?'本期並列':(diff>0?'近 10 期':'原版')+' 本期領先');
+   add(panel,'p','先比單組最高，再比平均。達標須同組中至少四個主號。','fine');
+  }
+  pair.forEach((g,i)=>{
+   const x=stats&&stats[i],det=add(panel,'details','');
+   add(det,'summary',(i?'近 10 期':'原版 100 期')+(x?' · 最高 '+x.best+' 碼 · 平均 '+(x.hits.reduce((a,n)=>a+n)/8).toFixed(3):' · 查看 8 組'));
+   if(x){
+    add(det,'p','第 1～8 組命中 '+x.hits.join('、')+'。合計選到 '+x.pool+' 碼，漏選 '+(x.missing.map(pads).join('、')||'無')+'。'+x.kind+'，達標 '+x.four+' 組。');
+    if(id==='super638')add(det,'p','第二區 '+pads(actual.second)+' 命中第 '+g.flatMap((t,j)=>t.second===actual.second?[j+1]:[]).join('、')+' 組');
+   }
+   g.forEach((t,j)=>{
+    const line=add(det,'div','','fourRow');add(line,'small',pads(j+1));
+    for(const n of t.n)add(line,'span',pads(n),actual&&actual.n.includes(n)?'fourHit':'');
+    if(id==='super638')add(line,'b','＋'+pads(t.second),actual&&actual.second===t.second?'fourHit':'');
+   });
+  });
+ }
+ const recent=done.slice(0,10);
+ if(recent.length)add(box,'p','最近 '+recent.length+' 個共同有效期，單組四碼以上達標期數　'+['原版','近 10 期'].map((name,i)=>name+' '+recent.filter(s=>s[i].four).length+'/'+recent.length).join(' ／ '));
+}
 function theory(h,launch,pilot,issuerRecords,draws){
  let root=document.getElementById('theoryBody');if(!root)return;
  root.replaceChildren();
@@ -279,6 +326,7 @@ function theory(h,launch,pilot,issuerRecords,draws){
   b.setAttribute('aria-pressed',String(theoryGame===id));
   b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords,draws)};
  }
+ try{pairedPanel(root,h,theoryGame)}catch{add(root,'p','V13.3 對照待核對')}
  if(theoryGame==='super638'&&typeof window!=='undefined')try{window.power132?.(root,h,draws,add,trustedActual)}catch{add(root,'p','第二區實驗待核對')}
  if(theoryGame==='super638')try{powerPanel(root,h,draws)}catch{add(root,'p','第二區統計待核對')}
  if(typeof window!=="undefined")try{window.search131?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups})}catch{add(root,"p","V13.1 資料待核對")}
