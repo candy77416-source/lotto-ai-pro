@@ -1,7 +1,13 @@
 name: Daily Automatic Simulation V10.5
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily-auto.yml', 'daily_auto.cjs']
   schedule:
+    - cron: '13,43 20,21 * * *'
+    - cron: '37 23 * * *'
+    - cron: '23 0,2,5,8 * * *'
     - cron: '17 22 * * *'
     - cron: '47 22 * * *'
     - cron: '17 23 * * *'
@@ -21,6 +27,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
