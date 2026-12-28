@@ -5,12 +5,11 @@ on:
     branches: [main]
     paths: ['.github/workflows/daily-auto.yml', 'daily_auto.cjs']
   schedule:
-    - cron: '13,43 20,21 * * *'
-    - cron: '37 23 * * *'
+    # Taipei 04:05 through 07:25, leaving time to publish before 07:40
+    - cron: '5,35 20,21,22 * * *'
+    - cron: '55 22 * * *'
+    - cron: '13,25 23 * * *'
     - cron: '23 0,2,5,8 * * *'
-    - cron: '17 22 * * *'
-    - cron: '47 22 * * *'
-    - cron: '17 23 * * *'
     - cron: '47 15 * * *'
 permissions: {}
 concurrency:
