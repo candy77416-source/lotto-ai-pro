@@ -37,7 +37,14 @@ function launchFor(launch,r,base){
  return saved>Date.parse(base.generatedAt??base.created)&&saved<cutoff?launch:null;
 }
 function add(p,tag,s,cls=''){
- const n=document.createElement(tag);n.textContent=s;n.className=cls;p.append(n);return n;
+ const n=document.createElement(tag);n.textContent=s;n.className=cls;
+ if(tag==='b'&&p.className==='fourRow'&&/^[+＋]0[1-8]$/.test(s)){
+  p.className+=' powerRow';
+  n.textContent=s.slice(1);
+  n.className+=' zoneTwo';
+  n.setAttribute('aria-label','第二區 '+n.textContent+(cls==='fourHit'?' 命中':''));
+ }
+ p.append(n);return n;
 }
 let active;
 function render(h,launch=null){
@@ -91,6 +98,7 @@ function render(h,launch=null){
    for(const [j,t] of extra.groups.entries()){
     const row=add(e,'div','','fourRow');add(row,'small',pads(j+1));
     for(const n of t.n)add(row,'span',pads(n),launchScore&&actual.n.includes(n)?'fourHit':'');
+    if(active==='super638')add(row,'b','＋'+pads(t.second),launchScore&&actual.second===t.second?'fourHit':'');
     if(launchScore)add(row,'small',launchScore.hits[j]+'中');
    }
   }
@@ -223,15 +231,55 @@ function showCombo(root,h,id){
   }
  }
 }
-function theory(h,launch,pilot,issuerRecords){
+function powerPanel(root,h,draws){
+ const id='super638',card=add(root,'section','','theoryCard');
+ add(card,'h3','威力彩｜第二區配對');
+ add(card,'p','藍色為第一區六碼，橘球為第二區。開獎後，命中的第二區會加上 ✓。','fine');
+ const list=(h.records||[]).filter(x=>x.game===id&&x.targetDate>='2026-12-18').sort((a,b)=>b.targetDate.localeCompare(a.targetDate));
+ const recent=list[0];
+ if(recent&&validGroups(recent.groups,id)){
+  add(card,'strong',recent.targetDate+' 原版第 1～8 組');
+  const line=add(card,'div','','powerStrip');
+  recent.groups.forEach(t=>add(line,'span',pads(t.second),'zoneTwo'));
+  add(card,'p','原版優先分配使用次數最少的號碼，同次數隨機排序。A／B／C 按日期和模式輪排。各套涵蓋 01～08 時，八組一定有一組對到第二區。','fine');
+ }
+ const details=add(card,'details','');add(details,'summary','近 10 期分布與原版同組命中');
+ const rows=draws?.rows||[],prev=rows.filter(x=>x.date<recent?.targetDate).slice(-10);
+ if(prev.length===10&&prev.every(x=>Number.isInteger(x.second)&&x.second>=1&&x.second<=8&&!draws.t10Conflict?.includes(x.date))){
+  add(details,'p','截至 '+prev.at(-1).date+' 的前 10 期第二區開出次數');
+  add(details,'div',Array.from({length:8},(_,i)=>pads(i+1)+' × '+prev.filter(x=>x.second===i+1).length).join('　'),'powerFreq');
+  add(details,'p','次數只描述過去的結果，不調整已封存號碼。','fine');
+ }else add(details,'p','前 10 期資料待核對。');
+ let stats=[];
+ for(const r of list){
+  const day=r.targetDate, arena=h.arena?.find(x=>x.day===day&&x.id===id);
+  if(!arena||!validGroups(r.groups,id)||!((r.result?.issuerVerified||r.result?.officialVerified))||
+    !(Date.parse(r.generatedAt||r.created)<Date.parse(day+'T19:00:00+08:00'))||
+    list.filter(x=>x.targetDate===day).length!==1||draws?.t10Conflict?.includes(day))continue;
+  const a=trustedActual(h,{day,id},r,arena);
+  if(!a)continue;
+  const matches=rows.filter(x=>x.date===day);
+  if(matches.length>1||matches.some(x=>String(x.period)!==String(a.period)||x.second!==a.second||!a.n.every(n=>x.n.includes(n))))continue;
+  const hits=r.groups.map((t,i)=>({i:i+1,n:t.n.filter(n=>a.n.includes(n)).length,second:t.second})).filter(t=>t.second===a.second);
+  stats.push({day,hits,second:a.second});
+  if(stats.length===10)break;
+ }
+ if(!stats.length){add(details,'p','尚無共同核對完成的期別。');return}
+ const all=stats.flatMap(x=>x.hits);
+ add(card,'p','原版近 '+stats.length+' 個有效期 · 第二區命中 '+all.length+'／'+8*stats.length+' 組 · 同組第一區中 4 碼以上且中第二區 '+all.filter(x=>x.n>=4).length+' 組 · 頭獎條件 '+all.filter(x=>x.n===6).length+' 組');
+ add(details,'p','只計 12/18 起原版與擂台獎號一致且來源通過核驗的期別。頭獎須同組六碼及第二區全中。','fine');
+ for(const x of stats)add(details,'p',x.day+' 第二區 '+pads(x.second)+' ｜ '+(x.hits.map(t=>'第 '+t.i+' 組同中 '+t.n+' 個主號').join('、')||'未中'));
+}
+function theory(h,launch,pilot,issuerRecords,draws){
  let root=document.getElementById('theoryBody');if(!root)return;
  root.replaceChildren();
  const tabs=add(root,'div','','ringTabs');
  for(const [id,label] of Object.entries(labels)){
   const b=add(tabs,'button',label,theoryGame===id?'':'secondary');b.type='button';
   b.setAttribute('aria-pressed',String(theoryGame===id));
-  b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords)};
+  b.onclick=()=>{theoryGame=id;theory(h,launch,pilot,issuerRecords,draws)};
  }
+ if(theoryGame==='super638')try{powerPanel(root,h,draws)}catch{add(root,'p','第二區統計待核對')}
  if(typeof window!=="undefined")try{window.search131?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups})}catch{add(root,"p","V13.1 資料待核對")}
  if(typeof window!=='undefined')try{window.rank130?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups})}catch{add(root,'p','V13.0 資料待核對')}
  if(typeof window!=='undefined')try{window.cross129?.(root,h,theoryGame,{add,diagnose,trustedActual,validGroups,comboRow})}catch{add(root,'p','V12.9 資料待核對')}
