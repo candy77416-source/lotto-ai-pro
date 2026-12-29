@@ -6116,7 +6116,82 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-29",
+          "period": "115000118",
+          "n": [
+            6,
+            11,
+            14,
+            37,
+            47,
+            48
+          ],
+          "second": 4,
+          "first": 47
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-30T05:19:57.648372+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              47
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              6
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": false,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-29T21:55:42.474Z"
     },
     {
       "id": "daily539-2026-12-29",
@@ -6227,14 +6302,199 @@
           "second": null
         }
       ],
+      "result": {
+        "actual": {
+          "date": "2026-12-29",
+          "period": "115000314",
+          "n": [
+            10,
+            11,
+            14,
+            16,
+            27
+          ],
+          "second": null,
+          "first": 27
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-30T05:19:57.648372+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              11
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              11
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-29T21:55:42.474Z"
+    },
+    {
+      "id": "daily539-2026-12-30",
+      "game": "daily539",
+      "targetDate": "2026-12-30",
+      "created": "2026-12-29T21:55:42.474Z",
+      "generatedAt": "2026-12-29T21:55:42.815Z",
+      "morningDeadline": "before_deadline",
+      "runId": "52622154722",
+      "asOf": "2026-12-29",
+      "asOfPeriod": "115000314",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2026-12"
+      ],
+      "sourceHash": "c87a36de39a7d634b00b6f3ed5776ff04ba291d3e2821496c561867535dac5e1",
+      "strategy": "lab12",
+      "engineVersion": "12.6.2",
+      "repeatPolicy": "allow-cross-group-v1",
+      "goal": 4,
+      "cross": true,
+      "inputHashes": {
+        "lotto649": "da234bc24b7eac3f7b9362be25bb50b21ab93ce4447a55cb13319af32c014ec7",
+        "daily539": "c87a36de39a7d634b00b6f3ed5776ff04ba291d3e2821496c561867535dac5e1",
+        "super638": "c1c3c63841c565bac28a7dd490b10d4cfac8dba56b0ccfe9780bbc9eb8992483"
+      },
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            6,
+            12,
+            30,
+            32,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            6,
+            12,
+            17,
+            28,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            12,
+            13,
+            28,
+            29,
+            35
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            21,
+            28,
+            32,
+            35,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            13,
+            28,
+            30,
+            35,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            8,
+            28,
+            35,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            28,
+            30,
+            34,
+            35,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            6,
+            28,
+            29,
+            33
+          ],
+          "second": null
+        }
+      ],
       "result": null
     }
   ],
-  "updated": "2026-12-29T16:37:59.613Z",
-  "runId": "52565659979",
+  "updated": "2026-12-29T21:55:42.474Z",
+  "runId": "52622154722",
   "status": {
     "lotto649": "非一般開獎日",
-    "daily539": "非模擬時段（04:00–18:59）",
+    "daily539": "已新增 8 組零元模擬（07:40 前完成運算）",
     "super638": "非一般開獎日"
   },
   "review": {
@@ -12384,7 +12644,129 @@
       ],
       "savedAt": "2026-12-29T00:18:16.543Z",
       "runId": "52415672526",
-      "sourceHash": "0312ffa31092550eeba24c5e8bcd0a5861d99fd70b59b3a541c72e5c54e62690"
+      "sourceHash": "0312ffa31092550eeba24c5e8bcd0a5861d99fd70b59b3a541c72e5c54e62690",
+      "result": {
+        "actual": {
+          "date": "2026-12-29",
+          "period": "115000118",
+          "n": [
+            6,
+            11,
+            14,
+            37,
+            47,
+            48
+          ],
+          "second": 4,
+          "first": 47
+        },
+        "checkedAt": "2026-12-29T21:55:42.474Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": true
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": true
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": true
+            },
+            {
+              "main": 1,
+              "extra": true
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "daily539",
@@ -12640,7 +13022,384 @@
       ],
       "savedAt": "2026-12-29T00:18:16.617Z",
       "runId": "52415672526",
-      "sourceHash": "d4f7eb1772ed247db9c044d6544ff0a7cda1f815270a0aa01390665c6d51a2b9"
+      "sourceHash": "d4f7eb1772ed247db9c044d6544ff0a7cda1f815270a0aa01390665c6d51a2b9",
+      "result": {
+        "actual": {
+          "date": "2026-12-29",
+          "period": "115000314",
+          "n": [
+            10,
+            11,
+            14,
+            16,
+            27
+          ],
+          "second": null,
+          "first": 27
+        },
+        "checkedAt": "2026-12-29T21:55:42.474Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "daily539",
+      "day": "2026-12-30",
+      "asOf": "2026-12-29",
+      "groups": [
+        [
+          {
+            "n": [
+              6,
+              7,
+              10,
+              24,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              14,
+              16,
+              19,
+              27
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              22,
+              25,
+              26,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              20,
+              30,
+              31,
+              32,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              9,
+              29,
+              33,
+              35,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              12,
+              18,
+              23,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              2,
+              5,
+              13,
+              17
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              6,
+              8,
+              15,
+              28
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              6,
+              14,
+              16,
+              22,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              10,
+              19,
+              24,
+              26
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              25,
+              27,
+              30,
+              31
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              23,
+              28,
+              35,
+              38,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              20,
+              29,
+              33,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              9,
+              11,
+              16,
+              21
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              14,
+              15,
+              17,
+              32,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              12,
+              13,
+              18,
+              26
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              14,
+              16,
+              27,
+              30,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              7,
+              24,
+              25,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              10,
+              11,
+              12,
+              19
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              10,
+              14,
+              34,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              20,
+              22,
+              23,
+              27
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              16,
+              24,
+              26,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              12,
+              15,
+              22,
+              36,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              20,
+              26,
+              33,
+              39
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "savedAt": "2026-12-29T21:55:42.577Z",
+      "runId": "52622154722",
+      "sourceHash": "c87a36de39a7d634b00b6f3ed5776ff04ba291d3e2821496c561867535dac5e1"
     }
   ],
   "verificationLog": [
@@ -13001,6 +13760,26 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2026-12-28T23:51:45.475Z"
+        }
+      }
+    },
+    {
+      "id": "5ccae06db7b3b416488e673548d1cabab27d5628f066dcae572b028e0840ba5f",
+      "recordId": "super638-2026-12-28",
+      "period": "115000104",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-29T21:55:42.474Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-29T21:19:57.648Z"
         }
       }
     }
@@ -27789,7 +28568,22 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-29",
+        "period": "115000314",
+        "n": [
+          10,
+          11,
+          14,
+          16,
+          27
+        ],
+        "second": null,
+        "first": 27
+      },
+      "checkedAt": "2026-12-29T21:55:42.474Z",
+      "source": "中信"
     },
     {
       "version": 1,
@@ -28976,7 +29770,23 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-29",
+        "period": "115000118",
+        "n": [
+          6,
+          11,
+          14,
+          37,
+          47,
+          48
+        ],
+        "second": 4,
+        "first": 47
+      },
+      "checkedAt": "2026-12-29T21:55:42.474Z",
+      "source": "中信"
     }
   ],
   "arenaStatus": {},
@@ -57800,6 +58610,522 @@
           "second": null
         }
       ]
+    },
+    {
+      "version": 1,
+      "id": "daily539",
+      "day": "2026-12-30",
+      "recordId": "daily539-2026-12-30",
+      "window": 10,
+      "savedAt": "2026-12-29T21:55:42.995Z",
+      "runId": "52622154722",
+      "sourceHash": "c87a36de39a7d634b00b6f3ed5776ff04ba291d3e2821496c561867535dac5e1",
+      "periods": [
+        "115000305",
+        "115000306",
+        "115000307",
+        "115000308",
+        "115000309",
+        "115000310",
+        "115000311",
+        "115000312",
+        "115000313",
+        "115000314"
+      ],
+      "groups": [
+        {
+          "n": [
+            4,
+            19,
+            26,
+            34,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            12,
+            20,
+            28,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            20,
+            26,
+            28,
+            35
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            14,
+            16,
+            28,
+            32
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            14,
+            16,
+            26,
+            27
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            19,
+            20,
+            23,
+            24,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            10,
+            11,
+            14,
+            16
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            12,
+            28,
+            30,
+            35,
+            39
+          ],
+          "second": null
+        }
+      ]
+    }
+  ],
+  "v14": [
+    {
+      "version": "14.0.2",
+      "day": "2026-12-30",
+      "id": "daily539-2026-12-30",
+      "game": "daily539",
+      "second": null,
+      "savedAt": "2026-12-29T21:55:42.916Z",
+      "runId": "52622154722",
+      "sourceHash": "c87a36de39a7d634b00b6f3ed5776ff04ba291d3e2821496c561867535dac5e1",
+      "sets": {
+        "A": [
+          [
+            6,
+            12,
+            30,
+            32,
+            34
+          ],
+          [
+            6,
+            12,
+            17,
+            28,
+            34
+          ],
+          [
+            12,
+            13,
+            28,
+            29,
+            35
+          ],
+          [
+            21,
+            28,
+            32,
+            35,
+            39
+          ],
+          [
+            13,
+            28,
+            30,
+            35,
+            39
+          ],
+          [
+            5,
+            8,
+            28,
+            35,
+            39
+          ],
+          [
+            28,
+            30,
+            34,
+            35,
+            38
+          ],
+          [
+            5,
+            6,
+            28,
+            29,
+            33
+          ]
+        ],
+        "B": [
+          [
+            6,
+            12,
+            30,
+            32,
+            34
+          ],
+          [
+            6,
+            12,
+            17,
+            28,
+            34
+          ],
+          [
+            12,
+            13,
+            28,
+            29,
+            35
+          ],
+          [
+            12,
+            17,
+            28,
+            34,
+            39
+          ],
+          [
+            13,
+            28,
+            30,
+            35,
+            39
+          ],
+          [
+            5,
+            8,
+            28,
+            35,
+            39
+          ],
+          [
+            28,
+            30,
+            34,
+            35,
+            38
+          ],
+          [
+            5,
+            6,
+            28,
+            29,
+            33
+          ]
+        ],
+        "C": [
+          [
+            6,
+            12,
+            30,
+            32,
+            34
+          ],
+          [
+            2,
+            14,
+            17,
+            28,
+            32
+          ],
+          [
+            12,
+            13,
+            28,
+            29,
+            35
+          ],
+          [
+            12,
+            17,
+            28,
+            34,
+            39
+          ],
+          [
+            16,
+            28,
+            29,
+            32,
+            34
+          ],
+          [
+            5,
+            8,
+            28,
+            35,
+            39
+          ],
+          [
+            28,
+            30,
+            34,
+            35,
+            38
+          ],
+          [
+            5,
+            6,
+            28,
+            29,
+            33
+          ]
+        ],
+        "D": [
+          [
+            6,
+            12,
+            30,
+            32,
+            34
+          ],
+          [
+            17,
+            28,
+            29,
+            30,
+            37
+          ],
+          [
+            12,
+            13,
+            28,
+            29,
+            35
+          ],
+          [
+            12,
+            17,
+            28,
+            34,
+            39
+          ],
+          [
+            16,
+            28,
+            29,
+            32,
+            34
+          ],
+          [
+            5,
+            8,
+            28,
+            35,
+            39
+          ],
+          [
+            28,
+            30,
+            34,
+            35,
+            38
+          ],
+          [
+            5,
+            6,
+            28,
+            29,
+            33
+          ]
+        ],
+        "E": [
+          [
+            1,
+            5,
+            15,
+            27,
+            30
+          ],
+          [
+            13,
+            18,
+            22,
+            29,
+            32
+          ],
+          [
+            7,
+            25,
+            26,
+            34,
+            37
+          ],
+          [
+            6,
+            15,
+            17,
+            26,
+            36
+          ],
+          [
+            1,
+            17,
+            18,
+            20,
+            31
+          ],
+          [
+            4,
+            11,
+            17,
+            29,
+            32
+          ],
+          [
+            1,
+            6,
+            15,
+            18,
+            22
+          ],
+          [
+            6,
+            21,
+            26,
+            36,
+            37
+          ]
+        ],
+        "F": [
+          [
+            10,
+            20,
+            22,
+            29,
+            32
+          ],
+          [
+            8,
+            20,
+            27,
+            29,
+            32
+          ],
+          [
+            8,
+            19,
+            29,
+            31,
+            33
+          ],
+          [
+            8,
+            10,
+            12,
+            28,
+            31
+          ],
+          [
+            8,
+            19,
+            22,
+            28,
+            31
+          ],
+          [
+            6,
+            8,
+            13,
+            28,
+            31
+          ],
+          [
+            8,
+            21,
+            22,
+            31,
+            32
+          ],
+          [
+            6,
+            8,
+            20,
+            25,
+            33
+          ]
+        ]
+      },
+      "counts": {
+        "A": 1344,
+        "B": 1313,
+        "C": 1368,
+        "D": 1368,
+        "E": 1364,
+        "F": 1344
+      },
+      "ranks": [
+        21,
+        16,
+        34,
+        25,
+        8,
+        12,
+        38,
+        13,
+        29,
+        22,
+        24,
+        5,
+        9,
+        17,
+        39,
+        30,
+        2,
+        27,
+        14,
+        19,
+        20,
+        35,
+        31,
+        32,
+        26,
+        37,
+        15,
+        1,
+        3,
+        10,
+        33,
+        4,
+        23,
+        6,
+        7,
+        36,
+        28,
+        18,
+        11
+      ],
+      "digest": "5dcf3c94efdcf5ac16f880c2c4c9cabc748eb164dca3cca7c8b953ea20b468e6"
     }
   ]
 }
