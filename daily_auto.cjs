@@ -11,7 +11,7 @@ function shuffle(a,rng){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(
 function generate(id,rows,o,refs=[],rng=Math.random,attempts=420){const g=G[id],pool=range(g.max).filter(n=>!o.exclude.includes(n)),f=features(rows.slice(-o.window),g),seen=new Set(),used=new Set(),ps=new Set(),ts=new Set(),out=[],secondUsed=Array(9).fill(0);if(o.must.some(n=>!pool.includes(n))||o.must.length>g.k||pool.length<g.k)throw Error('必選與排除條件衝突，或可用號碼不足');const score=n=>f.f[n]/Math.max(1,f.N)*2+Math.min(f.gap[n],30)/150+(o.cross&&refs.includes(n)?.12:0);let core=o.mode==='lab'?o.core:o.mode==='core'?(o.core.length?o.core:pool.filter(n=>!o.must.includes(n)).sort((a,b)=>score(b)-score(a)).slice(0,Math.min(2,g.k-o.must.length))):[];if(core.some(n=>!pool.includes(n))||new Set([...o.must,...core]).size>g.k)throw Error('核心號碼與限制衝突');
 if(g.k===6&&o.odd.length&&!o.odd.some(n=>n>0&&n<6))throw Error('六碼組合須同時有奇數與偶數，請選擇 1 至 5 個奇數。');
 function valid(a){const n=a.filter(x=>x%2).length,z=[...new Set(a.map(x=>Math.floor(x/10)))],s=sum(a);return (g.k!==6||(n>0&&n<6))&&(!o.odd.length||o.odd.includes(n))&&(!o.zones.length||(z.length===o.zones.length&&z.every(x=>o.zones.includes(x))))&&(o.min===null||s>=o.min)&&(o.max===null||s<=o.max)&&(!o.tail||new Set(a.map(x=>x%10)).size<a.length)&&(!o.consecutive||a.some((x,i)=>i&&x-a[i-1]===1));}
-for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set([...o.must,...(i<Math.ceil(o.count/2)?core:[])])],rest=pool.filter(n=>!fixed.includes(n));for(let j=0;j<attempts;j++){const a=sorted([...fixed,...shuffle(rest,rng).slice(0,g.k-fixed.length)]),key=a.join(',');if(seen.has(key)||!valid(a)){if(o.trace)for(const n of a)o.trace[n].blocked++;continue;}const p=combos(a,2),t=combos(a,3),cov=a.filter(n=>!used.has(n)).length*2+p.filter(x=>!ps.has(x)).length*.15+t.filter(x=>!ts.has(x)).length*.12;let v=o.mode==='random'?0:o.mode==='coverage'?cov:(o.allowCrossGroupRepeat?0:cov*.38)+sum(a.map(score))+sum(p.map(x=>(f.p.get(x)||0)/Math.max(1,f.N)))*2+sum(t.map(x=>(f.t.get(x)||0)/Math.max(1,f.N)))*3;if(o.mode==='lab'){
+for(let i=0;i<o.count;i++){let best=null,high=-Infinity;const fixed=[...new Set([...o.must,...(i<Math.ceil(o.count/2)?core:[])])],rest=pool.filter(n=>!fixed.includes(n));for(let j=0;j<attempts;j++){const a=sorted([...fixed,...shuffle(rest,rng).slice(0,g.k-fixed.length)]),key=a.join(',');if(o.pool14&&valid(a))o.pool14[i].push(a);if(seen.has(key)||!valid(a)){if(o.trace)for(const n of a)o.trace[n].blocked++;continue;}const p=combos(a,2),t=combos(a,3),cov=a.filter(n=>!used.has(n)).length*2+p.filter(x=>!ps.has(x)).length*.15+t.filter(x=>!ts.has(x)).length*.12;let v=o.mode==='random'?0:o.mode==='coverage'?cov:(o.allowCrossGroupRepeat?0:cov*.38)+sum(a.map(score))+sum(p.map(x=>(f.p.get(x)||0)/Math.max(1,f.N)))*2+sum(t.map(x=>(f.t.get(x)||0)/Math.max(1,f.N)))*3;if(o.mode==='lab'){
  const novel=sum(a.map(n=>Number(!used.has(n)))),repeat=sum(a.map(n=>out.filter(x=>x.n.includes(n)).length**2));
  const overlap=sum(out.map(x=>Math.max(0,intersection(x.n,a)-o.goal+1)**2));
  // Cross-group repeats are allowed. The relaxed rule does not award new numbers
@@ -86,7 +86,7 @@ function labFit(id,day,cross,source=db){
  let gain=sum(quality)/quality.length,w=gain>0&&sum(quality.slice(-10))>0?.25:0;
  F['邏輯迴歸']=ml;models.push({key:'邏輯迴歸',w,avg:gain,tail:sum(quality.slice(-10)),count:quality.length});models.sort((a,b)=>b.w-a.w);
  for(let n of ns)score[n]=(score[n]*(1+W)+ml[n]*w)/(1+W+w);
- return {models,errors,score,F}
+ return {models,errors,score,F,firstBeta:beta[keys.indexOf('首球轉移')]||0}
 }
 function labPick(id,day,o,seed=0,source=db,fit=null){
  const h=source[id].rows.filter(x=>x.date<day),f=fit||labFit(id,day,o.cross,source),goal=+o.goal;
@@ -109,7 +109,8 @@ function validActual(id,r){return r && (id==='daily539'||r.second!==null);}
 const CROSS_URLS=['https://lotto.novice.tw/api/latest.php','https://lotto.ctbcbank.com/result_all.htm'];
 function verification(raw){const c=raw?.cross_verification;return {officialVerified:Array.isArray(raw?.official_verification)&&raw.official_verification.length>0,issuerVerified:Array.isArray(raw?.issuer_verification)&&raw.issuer_verification.length>0,crossVerification:c?.status==='matched'&&Array.isArray(c.sources)&&CROSS_URLS.every(u=>c.sources.includes(u))&&Number.isFinite(Date.parse(c.checked_at))?{status:'matched',sources:[...CROSS_URLS],checkedAt:c.checked_at}:null};}
 function resultVerification(d,a){const v=d.verifications?.get(a.period)||{officialVerified:false,crossVerification:null};const u=d.updateStatus||{};const conflict=(u.cross_verification_status==='conflict'||u.verification?.latest==='conflict')&&(u.latest_draw===a.date||u.cross_verification_expected===a.date||u.public_latest_date===a.date);return {...v,verificationStatus:conflict?'conflict':v.officialVerified?'official':v.crossVerification?'matched':v.issuerVerified?'issuer':'unverified'};}
-function loadDb(){return Object.fromEntries(Object.keys(G).map(id=>{try{const raw=fs.readFileSync('data/'+id+'.json'),j=JSON.parse(raw),d=normalize(j,id);if(d.rejected||!d.rows.length)throw Error('invalid or duplicate records');const sources=new Map((j.records||[]).map(r=>[String(r.period),String(r.record_source||j.source||'unknown')]));const verifications=new Map((j.records||[]).map(r=>[String(r.period),verification(r)]));return [id,{...d,sources,verifications,updateStatus:j.update_status||{},hash:crypto.createHash('sha256').update(raw).digest('hex'),status:j.update_status?.status||'unknown',gaps:j.update_status?.period_gaps??null}];}catch(e){return [id,{error:e.message}];}}));}
+function loadDb(){return Object.fromEntries(Object.keys(G).map(id=>{try{const raw=fs.readFileSync('data/'+id+'.json'),j=JSON.parse(raw),d=normalize(j,id);if(d.rejected||!d.rows.length)throw Error('invalid or duplicate records');const sources=new Map((j.records||[]).map(r=>[String(r.period),String(r.record_source||j.source||'unknown')]));const verifications=new Map((j.records||[]).map(r=>[String(r.period),verification(r)]));const verifiedOrders=new Set(j.records.filter(r=>r.drawNumberAppear?.length&&Array.isArray(r.draw_order_verification)&&r.draw_order_verification.some(e=>e?.observed_at&&e.sha256&&JSON.stringify(e.values)===JSON.stringify(r.drawNumberAppear))).map(r=>String(r.period)));
+return [id,{...d,verifiedOrders,sources,verifications,updateStatus:j.update_status||{},hash:crypto.createHash('sha256').update(raw).digest('hex'),status:j.update_status?.status||'unknown',gaps:j.update_status?.period_gaps??null}];}catch(e){return [id,{error:e.message}];}}));}
 const morningTiming=(date,stamp)=>{const n=Date.parse(stamp);return !Number.isFinite(n)?'unknown':n<Date.parse(date+(date>='2026-12-29'?'T07:40:00+08:00':'T08:00:00+08:00'))?'before_deadline':'after_deadline';};
 // Check the 100 model rows plus their incoming boundary when available.
 function inputContinuity(rows,window){
@@ -174,7 +175,8 @@ function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],can
  h.status[id]='跨彩或歷史資料不足或不連續，暫停模擬';continue;}
  const trace=[[],...range(G[id].max).map(n=>({n,blocked:0,tried:0,best:[]}))];
  if((save||save14)&&today>='2026-12-26')candidates[id]=Array.from({length:8},()=>[]);
- const {result:sim,fit}=labPick(id,today,{...opts,trace,candidates:candidates[id]},0,db);
+ const pool14=save14&&today>='2026-12-30'?Array.from({length:8},()=>[]):null;
+ const {result:sim,fit}=labPick(id,today,{...opts,pool14,trace,candidates:candidates[id]},0,db);
  try{
   const rank=range(G[id].max).sort((a,b)=>fit.score[b]-fit.score[a]||a-b);
   traces[id]=trace.slice(1).map(({n,blocked,tried,best})=>{
@@ -184,7 +186,7 @@ function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],can
   });
  }catch(e){console.warn('trace unavailable',e.message)}
  const generatedAt=new Date(Math.max(+now,+clock())).toISOString();if(Date.parse(generatedAt)>=Date.parse(today+'T19:00:00+08:00')){h.status[id]='已超過模擬時段，不保存事後模擬';continue;}const morningDeadline=morningTiming(today,generatedAt);h.records.push({id:key,game:id,targetDate:today,created,generatedAt,morningDeadline,runId:h.runId,asOf:rows.at(-1).date,asOfPeriod:rows.at(-1).period,sourceStatus:d.status,failedMonths:d.failed,sourceHash:d.hash,strategy:'lab12',engineVersion:'12.6.2',repeatPolicy:'allow-cross-group-v1',goal:4,cross:true,inputHashes:Object.fromEntries(Object.keys(G).map(s=>[s,db[s].hash])),count:8,window:100,groups:sim.groups,result:null});
- if(today>="2026-12-29")paired.push({id,opts,fit,base:h.records.at(-1)});
+ if(today>="2026-12-29")paired.push({id,opts,fit,pool14,base:h.records.at(-1)});
  h.status[id]='已新增 8 組零元模擬'+(morningDeadline==='before_deadline'?'（'+deadline+' 前完成運算）':'（'+deadline+' 後補跑）');}
  try{
   const work={t10:h.t10,runId:h.runId,arena:structuredClone(h.arena||[])};

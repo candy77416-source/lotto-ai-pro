@@ -34,3 +34,57 @@ for(const [i,a] of saved.sets.A.entries()){
  assert.deepEqual(a.map(n=>saved.perm[n-1]).sort((x,y)=>x-y),saved.sets.F[i]);
 }
 console.log('V14 passed',x.counts);
+
+// Consecutive fixtures, including a year boundary. Never write to data/.
+function sample(id,date,period,n,second=null){
+ db[id].rows.push({date,period:String(period),n,second,first:n[0]});
+}
+sample('daily539',day,115000315,[7,8,10,22,33]);
+function checkDay(date,game,limit){
+ const stamp=new Date(date+'T06:21:00+08:00'),files=new Map();
+ const expected=engine.run(stamp,db,old);
+ const history=engine.run(stamp,db,old,()=>stamp,()=>{},(id,data)=>files.set(id,JSON.parse(data)));
+ assert.deepEqual(history.records,expected.records);
+ assert.equal(files.size,2);
+ assert.equal(history.v14.length,2);
+ const row=files.get(game+'-'+date),base=history.records.find(t=>t.game===game);
+ assert.deepEqual(row.sets.A,base.groups.map(t=>t.n));
+ assert.equal(row.counts.A,row.counts.F);
+ assert.equal(row.counts.C,limit);assert.equal(row.counts.D,limit);
+ assert.equal(row.ranks.length,game==='super638'?38:49);
+ if(game==='super638')assert.deepEqual(row.second,base.groups.map(t=>t.second));
+ else assert.equal(row.second,null);
+ for(const k of ['A','B','C','D']){
+  const list=row.sets[k];
+  assert.equal(list.length,8);
+  assert.equal(new Set(list.map(a=>a.join())).size,8);
+  for(const [j,a] of list.entries()){
+   assert(row.rounds[j].some(t=>t[0].join()===a.join())||row.restored[j].some(t=>t[1].join()===a.join()));
+   if(k==='C'||k==='D')assert(list.slice(0,j).every(b=>b.filter(n=>a.includes(n)).length<2));
+  }
+ }
+ console.log(date,game,row.counts,row.support);
+ return {history,files};
+}
+checkDay('2026-12-31','super638',61064);
+sample('daily539','2026-12-31',115000316,[4,6,7,11,30]);
+sample('super638','2026-12-31',115000105,[1,5,7,21,25,29],3);
+checkDay('2027-01-01','lotto649',110432);
+
+// Replay a sparse, original (non-holdout) baseline and simulate a repeat
+// of the first winning ticket in a later round. A must skip that ticket.
+const date='2026-12-25';
+const archive=require('./data/daily-auto/history.json');
+const base=archive.records.find(r=>r.id==='daily539-'+date);
+const make=()=>Array.from({length:8},()=>[]);
+const candidates=make(),pool=make();
+const opts={goal:4,allowCrossGroupRepeat:true,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance',candidates,pool14:pool};
+const replay=engine.labPick('daily539',date,opts,0,db);
+assert.deepEqual(replay.result.groups,base.groups);
+pool[1].unshift(base.groups[0].n);
+const test=v.build(base,replay.fit,candidates,db.daily539.rows,pool,db.daily539.verifiedOrders);
+assert.equal(test.detail.n,2);
+assert(test.detail.delta[35]>0);
+assert.deepEqual(test.detail.restored[1][0],[0,base.groups[0].n]);
+assert.deepEqual(test.sets.A,base.groups.map(t=>t.n));
+console.log('Verified sparse score change and recovered duplicate.');
