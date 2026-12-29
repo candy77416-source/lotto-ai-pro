@@ -4607,7 +4607,41 @@
             "lotto649": "2026-12-25",
             "super638": "2026-12-28",
             "daily539": "2026-12-28"
-          }
+          },
+          "hits": [
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": true
+            },
+            {
+              "main": 2,
+              "special": true
+            },
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": false
+            },
+            {
+              "main": 2,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            }
+          ]
         },
         {
           "id": "I",
@@ -4761,7 +4795,41 @@
             "lotto649": "2026-12-25",
             "super638": "2026-12-28",
             "daily539": "2026-12-28"
-          }
+          },
+          "hits": [
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": true
+            },
+            {
+              "main": 2,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": false
+            },
+            {
+              "main": 2,
+              "special": false
+            }
+          ]
         },
         {
           "id": "I7",
@@ -4908,9 +4976,56 @@
             "lotto649": "2026-12-25",
             "super638": "2026-12-28",
             "daily539": "2026-12-28"
-          }
+          },
+          "hits": [
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            },
+            {
+              "main": 1,
+              "special": true
+            },
+            {
+              "main": 0,
+              "special": true
+            },
+            {
+              "main": 2,
+              "special": false
+            },
+            {
+              "main": 2,
+              "special": false
+            },
+            {
+              "main": 0,
+              "special": false
+            }
+          ]
         }
-      ]
+      ],
+      "draw": {
+        "date": "2026-12-29",
+        "period": "115000118",
+        "nums": [
+          6,
+          11,
+          14,
+          37,
+          47,
+          48
+        ],
+        "special": 4
+      }
     }
   ]
 }
