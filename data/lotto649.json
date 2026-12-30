@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-30T05:19:57.648372+08:00",
+  "updated_at": "2026-12-31T04:49:20.725363+08:00",
   "count": 363,
   "completed_months": [
     "2023-12",
@@ -27426,6 +27426,13 @@
           "sha256": "acbab8cedb97f86f2e8df45e9ce0627f01cf87d1acff038c451a0fb23d9e1088",
           "observed_at": "2026-12-30T05:20:30.198179+08:00",
           "first_public_at": null
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "010ed96161381f42235e8f34e82134493b76a0016063561a5b2cc0906737bf84",
+          "observed_at": "2026-12-31T04:49:54.780462+08:00",
+          "first_public_at": null
         }
       ],
       "draw_order_verification": [
@@ -27444,6 +27451,22 @@
             37,
             4
           ]
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "010ed96161381f42235e8f34e82134493b76a0016063561a5b2cc0906737bf84",
+          "observed_at": "2026-12-31T04:49:54.780462+08:00",
+          "first_public_at": null,
+          "values": [
+            47,
+            6,
+            48,
+            14,
+            11,
+            37,
+            4
+          ]
         }
       ],
       "cross_verification": {
@@ -27452,14 +27475,14 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-30T05:19:57.648372+08:00"
+        "checked_at": "2026-12-31T04:49:20.725363+08:00"
       }
     }
   ],
   "update_status": {
     "status": "partial",
     "latest_draw": "2026-12-29",
-    "new_records": 1,
+    "new_records": 0,
     "api_months": [],
     "api_errors": {
       "2026-12": "HTTP Error 403: Forbidden",
@@ -27482,7 +27505,7 @@
       "mode": "online",
       "monthly_api": "unavailable",
       "annual_archive": "verified",
-      "issuer_page": "added",
+      "issuer_page": "matched",
       "freshness": "current_for_regular_schedule"
     },
     "integrity": {
