@@ -220,5 +220,5 @@ function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],can
 function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date(),(id,data)=>require('./rank130.cjs').archive(id,data),(id,data)=>require('./v14.cjs').saveFile(id,data));
 try{require('./w01.cjs').append(h,db,()=>new Date())}catch(e){console.error('W01 isolated',e.message)}
 fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
-if(require.main===module)main();
 module.exports={run,loadDb,prior,checkSaved,resultVerification,labPick,generate,seeded};
+if(require.main===module)main();
