@@ -6677,7 +6677,96 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000316",
+          "n": [
+            13,
+            14,
+            20,
+            30,
+            36
+          ],
+          "second": null,
+          "first": 20
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-01T04:57:31.704428+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              14,
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              13
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              14,
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              14
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              30
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              13,
+              20
+            ],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2026-12-31T21:32:55.134Z"
     },
     {
       "id": "super638-2026-12-31",
@@ -6796,14 +6885,333 @@
           "second": 1
         }
       ],
+      "result": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000105",
+          "n": [
+            2,
+            21,
+            30,
+            32,
+            33,
+            34
+          ],
+          "second": 8,
+          "first": 30
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-01T04:57:31.704428+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              2
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              33
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              32,
+              34
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": true
+          },
+          {
+            "main": [
+              30
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              2,
+              32
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              33
+            ],
+            "special": null,
+            "second": false
+          },
+          {
+            "main": [
+              33
+            ],
+            "special": null,
+            "second": false
+          }
+        ]
+      },
+      "checkedAt": "2026-12-31T21:32:55.134Z"
+    },
+    {
+      "id": "lotto649-2027-01-01",
+      "game": "lotto649",
+      "targetDate": "2027-01-01",
+      "created": "2026-12-31T21:32:55.134Z",
+      "generatedAt": "2026-12-31T21:32:55.571Z",
+      "morningDeadline": "before_deadline",
+      "runId": "53041735511",
+      "asOf": "2026-12-29",
+      "asOfPeriod": "115000118",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2027-01",
+        "2026-12"
+      ],
+      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+      "strategy": "lab12",
+      "engineVersion": "12.6.2",
+      "repeatPolicy": "allow-cross-group-v1",
+      "goal": 4,
+      "cross": true,
+      "inputHashes": {
+        "lotto649": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+        "daily539": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+        "super638": "304f1d9d14276ae2c4ba7ba1cfe933451e04486fad6012a1e6531ecd1dd2ce71"
+      },
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            16,
+            20,
+            23,
+            29,
+            34,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ],
+          "second": null
+        }
+      ],
+      "result": null
+    },
+    {
+      "id": "daily539-2027-01-01",
+      "game": "daily539",
+      "targetDate": "2027-01-01",
+      "created": "2026-12-31T21:32:55.134Z",
+      "generatedAt": "2026-12-31T21:32:55.796Z",
+      "morningDeadline": "before_deadline",
+      "runId": "53041735511",
+      "asOf": "2026-12-31",
+      "asOfPeriod": "115000316",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2027-01",
+        "2026-12"
+      ],
+      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+      "strategy": "lab12",
+      "engineVersion": "12.6.2",
+      "repeatPolicy": "allow-cross-group-v1",
+      "goal": 4,
+      "cross": true,
+      "inputHashes": {
+        "lotto649": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+        "daily539": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+        "super638": "304f1d9d14276ae2c4ba7ba1cfe933451e04486fad6012a1e6531ecd1dd2ce71"
+      },
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            8,
+            29,
+            32,
+            34,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            3,
+            8,
+            30,
+            32,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            8,
+            28,
+            29,
+            31,
+            33
+          ],
+          "second": null
+        }
+      ],
       "result": null
     }
   ],
-  "updated": "2026-12-31T16:32:12.490Z",
-  "runId": "53000197253",
+  "updated": "2026-12-31T21:32:55.134Z",
+  "runId": "53041735511",
   "status": {
-    "lotto649": "非模擬時段（04:00–18:59）",
-    "daily539": "非模擬時段（04:00–18:59）",
+    "lotto649": "已新增 8 組零元模擬（07:40 前完成運算）",
+    "daily539": "已新增 8 組零元模擬（07:40 前完成運算）",
     "super638": "非一般開獎日"
   },
   "review": {
@@ -14085,7 +14493,128 @@
       ],
       "savedAt": "2026-12-30T21:40:46.388Z",
       "runId": "52845571733",
-      "sourceHash": "09145d8334177ee2fa2f0a3ee7963e5c5b9ded9546df762290a0055f07e86243"
+      "sourceHash": "09145d8334177ee2fa2f0a3ee7963e5c5b9ded9546df762290a0055f07e86243",
+      "result": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000316",
+          "n": [
+            13,
+            14,
+            20,
+            30,
+            36
+          ],
+          "second": null,
+          "first": 20
+        },
+        "checkedAt": "2026-12-31T21:32:55.134Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "super638",
@@ -14365,7 +14894,665 @@
       ],
       "savedAt": "2026-12-30T21:40:46.478Z",
       "runId": "52845571733",
-      "sourceHash": "81d2cd6fb3ef97e0ef41bbe1ba73e643995b414372b4d00ec606836e29023454"
+      "sourceHash": "81d2cd6fb3ef97e0ef41bbe1ba73e643995b414372b4d00ec606836e29023454",
+      "result": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000105",
+          "n": [
+            2,
+            21,
+            30,
+            32,
+            33,
+            34
+          ],
+          "second": 8,
+          "first": 30
+        },
+        "checkedAt": "2026-12-31T21:32:55.134Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 0,
+              "extra": true
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": true
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": true
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 3,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lotto649",
+      "day": "2027-01-01",
+      "asOf": "2026-12-29",
+      "groups": [
+        [
+          {
+            "n": [
+              8,
+              28,
+              37,
+              40,
+              43,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              20,
+              32,
+              34,
+              35,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              6,
+              7,
+              9,
+              13,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              17,
+              31,
+              33,
+              36,
+              42
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              19,
+              25,
+              26,
+              27,
+              44,
+              45
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              3,
+              22,
+              24,
+              38,
+              49
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              9,
+              14,
+              18,
+              21,
+              30,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              12,
+              29,
+              32,
+              42,
+              46
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              8,
+              27,
+              35,
+              37,
+              40,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              12,
+              13,
+              28,
+              43,
+              44,
+              45
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              11,
+              19,
+              20,
+              32,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              21,
+              26,
+              39,
+              44,
+              48,
+              49
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              15,
+              17,
+              33,
+              38,
+              41
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              7,
+              9,
+              20,
+              31,
+              46
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              5,
+              14,
+              16,
+              18,
+              28,
+              30
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              24,
+              29,
+              32,
+              36,
+              37
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              11,
+              28,
+              32,
+              37,
+              39,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              13,
+              33,
+              42,
+              45,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              20,
+              30,
+              32,
+              40,
+              43
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              8,
+              13,
+              17,
+              27,
+              28,
+              31
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              10,
+              14,
+              25,
+              46,
+              47
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              8,
+              9,
+              10,
+              29,
+              48
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              11,
+              26,
+              30,
+              35,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              14,
+              20,
+              26,
+              41,
+              45,
+              49
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "savedAt": "2026-12-31T21:32:55.252Z",
+      "runId": "53041735511",
+      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df"
+    },
+    {
+      "id": "daily539",
+      "day": "2027-01-01",
+      "asOf": "2026-12-31",
+      "groups": [
+        [
+          {
+            "n": [
+              10,
+              14,
+              19,
+              26,
+              27
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              12,
+              16,
+              23,
+              25,
+              30
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              7,
+              22,
+              36,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              15,
+              21,
+              24,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              11,
+              17,
+              18,
+              20
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              9,
+              29,
+              31,
+              32
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              8,
+              16,
+              34,
+              35
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              5,
+              21,
+              33,
+              36
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              17,
+              19,
+              21,
+              23,
+              26
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              10,
+              11,
+              14,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              25,
+              27,
+              30,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              12,
+              20,
+              22,
+              24,
+              32
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              16,
+              34,
+              37,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              8,
+              13,
+              15,
+              35
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              5,
+              18,
+              26,
+              33
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              14,
+              27,
+              28,
+              29,
+              34
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              10,
+              14,
+              23,
+              26,
+              30
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              14,
+              24,
+              27,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              16,
+              20,
+              36,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              12,
+              27,
+              30,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              7,
+              16,
+              21,
+              25
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              12,
+              15,
+              17,
+              22
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              18,
+              20,
+              23,
+              24
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              19,
+              22,
+              26,
+              34
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "savedAt": "2026-12-31T21:32:55.343Z",
+      "runId": "53041735511",
+      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371"
     }
   ],
   "verificationLog": [
@@ -14786,6 +15973,26 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2026-12-30T20:49:20.725Z"
+        }
+      }
+    },
+    {
+      "id": "0ce4c38b64d5fc5a456d634b28130ba1010125e0b0779bf02183b5a7438c1e68",
+      "recordId": "lotto649-2026-12-29",
+      "period": "115000118",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-31T21:32:55.134Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2026-12-31T20:57:31.704Z"
         }
       }
     }
@@ -32973,7 +34180,22 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-31",
+        "period": "115000316",
+        "n": [
+          13,
+          14,
+          20,
+          30,
+          36
+        ],
+        "second": null,
+        "first": 20
+      },
+      "checkedAt": "2026-12-31T21:32:55.134Z",
+      "source": "中信"
     },
     {
       "version": 1,
@@ -34160,7 +35382,23 @@
             "second": 1
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2026-12-31",
+        "period": "115000105",
+        "n": [
+          2,
+          21,
+          30,
+          32,
+          33,
+          34
+        ],
+        "second": 8,
+        "first": 30
+      },
+      "checkedAt": "2026-12-31T21:32:55.134Z",
+      "source": "中信"
     }
   ],
   "arenaStatus": {},
@@ -66210,6 +67448,222 @@
           "second": 1
         }
       ]
+    },
+    {
+      "version": 1,
+      "id": "lotto649",
+      "day": "2027-01-01",
+      "recordId": "lotto649-2027-01-01",
+      "window": 10,
+      "savedAt": "2026-12-31T21:32:56.410Z",
+      "runId": "53041735511",
+      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+      "periods": [
+        "115000109",
+        "115000110",
+        "115000111",
+        "115000112",
+        "115000113",
+        "115000114",
+        "115000115",
+        "115000116",
+        "115000117",
+        "115000118"
+      ],
+      "groups": [
+        {
+          "n": [
+            13,
+            15,
+            20,
+            27,
+            32,
+            47
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            10,
+            11,
+            32,
+            37,
+            47
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            14,
+            27,
+            32,
+            33,
+            47
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            20,
+            22,
+            27,
+            32,
+            35,
+            43
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            19,
+            31,
+            32,
+            37,
+            47
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            8,
+            13,
+            25,
+            39,
+            40,
+            49
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            8,
+            12,
+            20,
+            27,
+            32,
+            40
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            11,
+            22,
+            24,
+            27,
+            32,
+            47
+          ],
+          "second": null
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "daily539",
+      "day": "2027-01-01",
+      "recordId": "daily539-2027-01-01",
+      "window": 10,
+      "savedAt": "2026-12-31T21:32:56.477Z",
+      "runId": "53041735511",
+      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+      "periods": [
+        "115000307",
+        "115000308",
+        "115000309",
+        "115000310",
+        "115000311",
+        "115000312",
+        "115000313",
+        "115000314",
+        "115000315",
+        "115000316"
+      ],
+      "groups": [
+        {
+          "n": [
+            2,
+            7,
+            25,
+            27,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            10,
+            22,
+            24,
+            36,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            16,
+            28,
+            32,
+            36,
+            37
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            14,
+            15,
+            16,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            15,
+            16,
+            26,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            6,
+            7,
+            14,
+            22,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            5,
+            19,
+            20,
+            23,
+            26
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            19,
+            21,
+            23,
+            24,
+            26
+          ],
+          "second": null
+        }
+      ]
     }
   ],
   "v14": [
@@ -67498,6 +68952,884 @@
         14
       ],
       "digest": "9bb5079ef477c0e2858f27a24799aa1640eb6891abc50f3b1bbbf17bfdd0299a"
+    },
+    {
+      "version": "14.0.2",
+      "day": "2027-01-01",
+      "id": "lotto649-2027-01-01",
+      "game": "lotto649",
+      "second": null,
+      "savedAt": "2026-12-31T21:32:56.262Z",
+      "runId": "53041735511",
+      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+      "sets": {
+        "A": [
+          [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            16,
+            20,
+            23,
+            29,
+            34,
+            36
+          ],
+          [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ]
+        ],
+        "B": [
+          [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            16,
+            20,
+            23,
+            29,
+            34,
+            36
+          ],
+          [
+            2,
+            4,
+            16,
+            19,
+            22,
+            29
+          ]
+        ],
+        "C": [
+          [
+            1,
+            2,
+            6,
+            10,
+            22,
+            45
+          ],
+          [
+            1,
+            5,
+            12,
+            25,
+            41,
+            48
+          ],
+          [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          [
+            12,
+            16,
+            18,
+            22,
+            29,
+            43
+          ],
+          [
+            4,
+            20,
+            24,
+            26,
+            29,
+            31
+          ],
+          [
+            16,
+            23,
+            35,
+            36,
+            37,
+            39
+          ],
+          [
+            5,
+            19,
+            22,
+            24,
+            39,
+            47
+          ]
+        ],
+        "D": [
+          [
+            1,
+            2,
+            6,
+            10,
+            22,
+            45
+          ],
+          [
+            1,
+            5,
+            12,
+            25,
+            41,
+            48
+          ],
+          [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          [
+            12,
+            16,
+            18,
+            22,
+            29,
+            43
+          ],
+          [
+            10,
+            11,
+            23,
+            24,
+            29,
+            46
+          ],
+          [
+            16,
+            23,
+            35,
+            36,
+            37,
+            39
+          ],
+          [
+            5,
+            19,
+            22,
+            24,
+            39,
+            47
+          ]
+        ],
+        "E": [
+          [
+            7,
+            12,
+            24,
+            38,
+            45,
+            46
+          ],
+          [
+            26,
+            29,
+            31,
+            38,
+            39,
+            47
+          ],
+          [
+            2,
+            14,
+            24,
+            43,
+            46,
+            49
+          ],
+          [
+            9,
+            15,
+            29,
+            30,
+            42,
+            44
+          ],
+          [
+            8,
+            15,
+            25,
+            34,
+            40,
+            46
+          ],
+          [
+            5,
+            14,
+            24,
+            33,
+            38,
+            49
+          ],
+          [
+            24,
+            35,
+            36,
+            40,
+            43,
+            48
+          ],
+          [
+            1,
+            9,
+            10,
+            20,
+            27,
+            28
+          ]
+        ],
+        "F": [
+          [
+            10,
+            17,
+            22,
+            23,
+            41,
+            45
+          ],
+          [
+            5,
+            17,
+            29,
+            38,
+            40,
+            41
+          ],
+          [
+            10,
+            18,
+            23,
+            37,
+            38,
+            41
+          ],
+          [
+            4,
+            16,
+            20,
+            39,
+            41,
+            49
+          ],
+          [
+            2,
+            10,
+            16,
+            20,
+            41,
+            45
+          ],
+          [
+            3,
+            10,
+            17,
+            37,
+            40,
+            41
+          ],
+          [
+            5,
+            7,
+            13,
+            16,
+            43,
+            49
+          ],
+          [
+            2,
+            8,
+            23,
+            31,
+            41,
+            45
+          ]
+        ]
+      },
+      "counts": {
+        "A": 107135,
+        "B": 107809,
+        "C": 110432,
+        "D": 110432,
+        "E": 109922,
+        "F": 107135
+      },
+      "ranks": [
+        10,
+        7,
+        28,
+        38,
+        11,
+        47,
+        37,
+        44,
+        49,
+        35,
+        32,
+        6,
+        39,
+        45,
+        26,
+        15,
+        33,
+        23,
+        3,
+        14,
+        31,
+        1,
+        18,
+        16,
+        25,
+        17,
+        29,
+        27,
+        2,
+        36,
+        8,
+        21,
+        9,
+        4,
+        19,
+        5,
+        43,
+        20,
+        22,
+        46,
+        12,
+        24,
+        41,
+        34,
+        42,
+        13,
+        40,
+        48,
+        30
+      ],
+      "digest": "ea1440ee0b6e258546258af8f23452de6dd43ec39a5b86737a3fa3d0a4c05979"
+    },
+    {
+      "version": "14.0.2",
+      "day": "2027-01-01",
+      "id": "daily539-2027-01-01",
+      "game": "daily539",
+      "second": null,
+      "savedAt": "2026-12-31T21:32:56.321Z",
+      "runId": "53041735511",
+      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+      "sets": {
+        "A": [
+          [
+            8,
+            29,
+            32,
+            34,
+            39
+          ],
+          [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            3,
+            8,
+            30,
+            32,
+            38
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            8,
+            28,
+            29,
+            31,
+            33
+          ]
+        ],
+        "B": [
+          [
+            8,
+            29,
+            32,
+            34,
+            39
+          ],
+          [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            3,
+            8,
+            30,
+            32,
+            38
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            8,
+            28,
+            29,
+            31,
+            33
+          ]
+        ],
+        "C": [
+          [
+            8,
+            28,
+            32,
+            37,
+            38
+          ],
+          [
+            6,
+            8,
+            29,
+            31,
+            32
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            2,
+            8,
+            11,
+            32,
+            34
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            3,
+            6,
+            28,
+            29,
+            30
+          ]
+        ],
+        "D": [
+          [
+            8,
+            28,
+            32,
+            37,
+            38
+          ],
+          [
+            6,
+            8,
+            29,
+            31,
+            32
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            2,
+            8,
+            11,
+            32,
+            34
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            3,
+            6,
+            28,
+            29,
+            30
+          ]
+        ],
+        "E": [
+          [
+            2,
+            5,
+            14,
+            18,
+            20
+          ],
+          [
+            1,
+            8,
+            23,
+            24,
+            28
+          ],
+          [
+            9,
+            11,
+            13,
+            14,
+            29
+          ],
+          [
+            13,
+            23,
+            27,
+            29,
+            37
+          ],
+          [
+            10,
+            18,
+            25,
+            26,
+            34
+          ],
+          [
+            11,
+            28,
+            33,
+            34,
+            39
+          ],
+          [
+            6,
+            7,
+            15,
+            17,
+            21
+          ],
+          [
+            1,
+            5,
+            27,
+            28,
+            31
+          ]
+        ],
+        "F": [
+          [
+            5,
+            11,
+            14,
+            24,
+            26
+          ],
+          [
+            11,
+            14,
+            24,
+            37,
+            39
+          ],
+          [
+            9,
+            11,
+            14,
+            24,
+            36
+          ],
+          [
+            14,
+            21,
+            25,
+            26,
+            36
+          ],
+          [
+            2,
+            26,
+            30,
+            36,
+            37
+          ],
+          [
+            21,
+            22,
+            24,
+            26,
+            36
+          ],
+          [
+            5,
+            21,
+            24,
+            28,
+            36
+          ],
+          [
+            2,
+            11,
+            26,
+            32,
+            33
+          ]
+        ]
+      },
+      "counts": {
+        "A": 1348,
+        "B": 1348,
+        "C": 1368,
+        "D": 1368,
+        "E": 1368,
+        "F": 1348
+      },
+      "ranks": [
+        9,
+        11,
+        14,
+        30,
+        12,
+        6,
+        17,
+        3,
+        21,
+        35,
+        24,
+        5,
+        38,
+        33,
+        28,
+        22,
+        27,
+        19,
+        10,
+        37,
+        18,
+        32,
+        16,
+        39,
+        31,
+        34,
+        25,
+        2,
+        7,
+        13,
+        8,
+        1,
+        29,
+        4,
+        26,
+        36,
+        20,
+        15,
+        23
+      ],
+      "digest": "1e5ebc9cea33a86fc9c12b00c35cb48875cac7bed1b1369718586b8ad0c989ee"
     }
   ],
   "w01": [
@@ -67891,6 +70223,440 @@
           "100"
         ],
         "second": "same eight assignments, descriptive only"
+      },
+      "report": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000316",
+          "n": [
+            13,
+            14,
+            20,
+            30,
+            36
+          ],
+          "second": null,
+          "first": 20
+        },
+        "shape": {
+          "odd": 1,
+          "repeat": 0,
+          "distances": [
+            1,
+            2,
+            1,
+            4,
+            10
+          ],
+          "intervals": [
+            [
+              13,
+              14
+            ],
+            [
+              20
+            ],
+            [],
+            []
+          ],
+          "outside": [
+            30,
+            36
+          ]
+        },
+        "arms": {
+          "100": {
+            "matches": [
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              2
+            ],
+            "miss": [
+              {
+                "n": 36,
+                "generated": 1224,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      2,
+                      5,
+                      8,
+                      18,
+                      30
+                    ],
+                    "single": 0.3939113743894599,
+                    "pair": 0.49999999999999994,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 1.0739113743894597
+                  },
+                  "best": {
+                    "rank": 13,
+                    "a": [
+                      14,
+                      30,
+                      31,
+                      32,
+                      36
+                    ],
+                    "single": 0.3323102675531022,
+                    "pair": 0.44,
+                    "triple": 0.09,
+                    "penalty": 0,
+                    "total": 0.862310267553102
+                  },
+                  "gap": 0.2116011068363577
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "075": {
+            "matches": [
+              2,
+              1,
+              1,
+              1,
+              2,
+              2,
+              1,
+              2
+            ],
+            "miss": [
+              {
+                "n": 36,
+                "generated": 1224,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      2,
+                      5,
+                      8,
+                      18,
+                      30
+                    ],
+                    "single": 0.2954335307920949,
+                    "pair": 0.49999999999999994,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.9754335307920948
+                  },
+                  "best": {
+                    "rank": 11,
+                    "a": [
+                      14,
+                      30,
+                      31,
+                      32,
+                      36
+                    ],
+                    "single": 0.24923270066482667,
+                    "pair": 0.44,
+                    "triple": 0.09,
+                    "penalty": 0,
+                    "total": 0.7792327006648267
+                  },
+                  "gap": 0.19620083012726808
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "050": {
+            "matches": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "miss": [
+              {
+                "n": 20,
+                "generated": 1150,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      1,
+                      14,
+                      30,
+                      32,
+                      38
+                    ],
+                    "single": 0.17424104000076895,
+                    "pair": 0.56,
+                    "triple": 0.12,
+                    "penalty": 0,
+                    "total": 0.854241040000769
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      8,
+                      13,
+                      19,
+                      20,
+                      35
+                    ],
+                    "single": 0.27292618301576355,
+                    "pair": 0.44,
+                    "triple": 0.12,
+                    "penalty": 0,
+                    "total": 0.8329261830157636
+                  },
+                  "gap": 0.021314856985005348
+                }
+              },
+              {
+                "n": 36,
+                "generated": 1224,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      8,
+                      30,
+                      35,
+                      38,
+                      39
+                    ],
+                    "single": 0.15267780943812853,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 0.8826778094381287
+                  },
+                  "best": {
+                    "rank": 15,
+                    "a": [
+                      14,
+                      30,
+                      31,
+                      32,
+                      36
+                    ],
+                    "single": 0.1661551337765511,
+                    "pair": 0.44,
+                    "triple": 0.09,
+                    "penalty": 0,
+                    "total": 0.6961551337765511
+                  },
+                  "gap": 0.18652267566157754
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "025": {
+            "matches": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 20,
+                "generated": 1150,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      25,
+                      27,
+                      30,
+                      34,
+                      38
+                    ],
+                    "single": -0.01115917363555365,
+                    "pair": 0.54,
+                    "triple": 0.27,
+                    "penalty": 0,
+                    "total": 0.7988408263644464
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      4,
+                      20,
+                      30,
+                      32,
+                      38
+                    ],
+                    "single": 0.005450106849838893,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.7854501068498391
+                  },
+                  "gap": 0.013390719514607352
+                }
+              },
+              {
+                "n": 36,
+                "generated": 1224,
+                "closest": {
+                  "round": 3,
+                  "top": {
+                    "a": [
+                      13,
+                      19,
+                      28,
+                      29,
+                      35
+                    ],
+                    "single": 0.12937341813796924,
+                    "pair": 0.52,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.8293734181379693
+                  },
+                  "best": {
+                    "rank": 18,
+                    "a": [
+                      3,
+                      7,
+                      25,
+                      30,
+                      36
+                    ],
+                    "single": 0.03473037762535454,
+                    "pair": 0.42000000000000004,
+                    "triple": 0.18,
+                    "penalty": 0,
+                    "total": 0.6347303776253547
+                  },
+                  "gap": 0.1946430405126146
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "000": {
+            "matches": [
+              0,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 13,
+                "generated": 1136,
+                "closest": {
+                  "round": 3,
+                  "top": {
+                    "a": [
+                      3,
+                      6,
+                      20,
+                      28,
+                      30
+                    ],
+                    "single": 0,
+                    "pair": 0.58,
+                    "triple": 0.18,
+                    "penalty": 0,
+                    "total": 0.76
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      13,
+                      19,
+                      28,
+                      29,
+                      35
+                    ],
+                    "single": 0,
+                    "pair": 0.52,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.7000000000000001
+                  },
+                  "gap": 0.05999999999999994
+                }
+              },
+              {
+                "n": 36,
+                "generated": 1224,
+                "closest": {
+                  "round": 1,
+                  "top": {
+                    "a": [
+                      6,
+                      8,
+                      17,
+                      28,
+                      29
+                    ],
+                    "single": 0,
+                    "pair": 0.5599999999999999,
+                    "triple": 0.27,
+                    "penalty": 0,
+                    "total": 0.83
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      15,
+                      29,
+                      32,
+                      34,
+                      36
+                    ],
+                    "single": 0,
+                    "pair": 0.5,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.71
+                  },
+                  "gap": 0.12
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "RND": {
+            "matches": [
+              1,
+              0,
+              1,
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "miss": [],
+            "hit": false,
+            "special": null
+          }
+        }
       }
     },
     {
@@ -68318,6 +71084,1382 @@
         3,
         1
       ],
+      "rules": {
+        "version": "W01.1",
+        "start": "2026-12-31",
+        "cutoff": "07:40",
+        "weights": [
+          100,
+          75,
+          50,
+          25,
+          0
+        ],
+        "random": "uniform distinct legal candidates per round",
+        "tie": "first generated",
+        "penalty": 0.35,
+        "metric": "any of eight hits >=4 main numbers per draw",
+        "horizon": 1000,
+        "alpha": 0.05,
+        "tests": 27,
+        "controls": [
+          "RND",
+          "100"
+        ],
+        "second": "same eight assignments, descriptive only"
+      },
+      "report": {
+        "actual": {
+          "date": "2026-12-31",
+          "period": "115000105",
+          "n": [
+            2,
+            21,
+            30,
+            32,
+            33,
+            34
+          ],
+          "second": 8,
+          "first": 30
+        },
+        "shape": {
+          "odd": 2,
+          "repeat": 0,
+          "distances": [
+            4,
+            2,
+            2,
+            4,
+            3,
+            2
+          ],
+          "intervals": [
+            [],
+            [],
+            [
+              21
+            ],
+            [],
+            [
+              30,
+              32,
+              33,
+              34
+            ]
+          ],
+          "outside": [
+            2
+          ]
+        },
+        "arms": {
+          "100": {
+            "matches": [
+              1,
+              1,
+              2,
+              0,
+              1,
+              2,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 21,
+                "generated": 1385,
+                "closest": {
+                  "round": 5,
+                  "top": {
+                    "a": [
+                      4,
+                      9,
+                      11,
+                      22,
+                      30,
+                      35
+                    ],
+                    "single": 0.8012357349999832,
+                    "pair": 0.7600000000000001,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 1.7712357349999834
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      6,
+                      11,
+                      13,
+                      21,
+                      29,
+                      35
+                    ],
+                    "single": 0.3454520859777255,
+                    "pair": 0.9799999999999998,
+                    "triple": 0.36,
+                    "penalty": 0,
+                    "total": 1.685452085977725
+                  },
+                  "gap": 0.08578364902225855
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "075": {
+            "matches": [
+              1,
+              1,
+              2,
+              0,
+              1,
+              2,
+              1,
+              0
+            ],
+            "miss": [
+              {
+                "n": 21,
+                "generated": 1385,
+                "closest": {
+                  "round": 5,
+                  "top": {
+                    "a": [
+                      7,
+                      11,
+                      12,
+                      29,
+                      32,
+                      38
+                    ],
+                    "single": 0.4351505513550902,
+                    "pair": 0.8200000000000001,
+                    "triple": 0.36,
+                    "penalty": 0,
+                    "total": 1.6151505513550903
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      6,
+                      11,
+                      13,
+                      21,
+                      29,
+                      35
+                    ],
+                    "single": 0.2590890644832941,
+                    "pair": 0.9799999999999998,
+                    "triple": 0.36,
+                    "penalty": 0,
+                    "total": 1.599089064483294
+                  },
+                  "gap": 0.016061486871796316
+                }
+              },
+              {
+                "n": 30,
+                "generated": 1329,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      7,
+                      11,
+                      22,
+                      29,
+                      33,
+                      35
+                    ],
+                    "single": 0.4956311344220812,
+                    "pair": 0.98,
+                    "triple": 0.36,
+                    "penalty": 0,
+                    "total": 1.835631134422081
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      1,
+                      4,
+                      13,
+                      27,
+                      29,
+                      30
+                    ],
+                    "single": 0.42911819463082723,
+                    "pair": 0.8600000000000001,
+                    "triple": 0.54,
+                    "penalty": 0,
+                    "total": 1.8291181946308273
+                  },
+                  "gap": 0.00651293979125378
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "050": {
+            "matches": [
+              1,
+              1,
+              2,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "miss": [
+              {
+                "n": 30,
+                "generated": 1329,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      2,
+                      7,
+                      11,
+                      14,
+                      29,
+                      38
+                    ],
+                    "single": 0.12476897374345076,
+                    "pair": 1.1400000000000001,
+                    "triple": 0.45000000000000007,
+                    "penalty": 0,
+                    "total": 1.714768973743451
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      1,
+                      4,
+                      13,
+                      27,
+                      29,
+                      30
+                    ],
+                    "single": 0.2860787964205515,
+                    "pair": 0.8600000000000001,
+                    "triple": 0.54,
+                    "penalty": 0,
+                    "total": 1.6860787964205517
+                  },
+                  "gap": 0.028690177322899357
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "025": {
+            "matches": [
+              1,
+              1,
+              0,
+              0,
+              2,
+              1,
+              1,
+              0
+            ],
+            "miss": [
+              {
+                "n": 30,
+                "generated": 1329,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      2,
+                      7,
+                      11,
+                      14,
+                      29,
+                      38
+                    ],
+                    "single": 0.06238448687172538,
+                    "pair": 1.1400000000000001,
+                    "triple": 0.45000000000000007,
+                    "penalty": 0,
+                    "total": 1.6523844868717257
+                  },
+                  "best": {
+                    "rank": 3,
+                    "a": [
+                      1,
+                      4,
+                      13,
+                      27,
+                      29,
+                      30
+                    ],
+                    "single": 0.14303939821027575,
+                    "pair": 0.8600000000000001,
+                    "triple": 0.54,
+                    "penalty": 0,
+                    "total": 1.543039398210276
+                  },
+                  "gap": 0.10934508866144976
+                }
+              },
+              {
+                "n": 32,
+                "generated": 1398,
+                "closest": {
+                  "round": 3,
+                  "top": {
+                    "a": [
+                      15,
+                      17,
+                      23,
+                      24,
+                      25,
+                      29
+                    ],
+                    "single": -0.08834861884928448,
+                    "pair": 1.1600000000000001,
+                    "triple": 0.51,
+                    "penalty": 0,
+                    "total": 1.5816513811507156
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      13,
+                      14,
+                      22,
+                      32,
+                      34,
+                      35
+                    ],
+                    "single": 0.1202758964905156,
+                    "pair": 1,
+                    "triple": 0.39,
+                    "penalty": 0,
+                    "total": 1.5102758964905156
+                  },
+                  "gap": 0.07137548466019994
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "000": {
+            "matches": [
+              1,
+              1,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "miss": [
+              {
+                "n": 30,
+                "generated": 1329,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      2,
+                      7,
+                      11,
+                      14,
+                      29,
+                      38
+                    ],
+                    "single": 0,
+                    "pair": 1.1400000000000001,
+                    "triple": 0.45000000000000007,
+                    "penalty": 0,
+                    "total": 1.5900000000000003
+                  },
+                  "best": {
+                    "rank": 6,
+                    "a": [
+                      1,
+                      4,
+                      13,
+                      27,
+                      29,
+                      30
+                    ],
+                    "single": 0,
+                    "pair": 0.8600000000000001,
+                    "triple": 0.54,
+                    "penalty": 0,
+                    "total": 1.4000000000000001
+                  },
+                  "gap": 0.19000000000000017
+                }
+              },
+              {
+                "n": 32,
+                "generated": 1398,
+                "closest": {
+                  "round": 5,
+                  "top": {
+                    "a": [
+                      2,
+                      13,
+                      21,
+                      22,
+                      28,
+                      35
+                    ],
+                    "single": 0,
+                    "pair": 0.9,
+                    "triple": 0.6000000000000001,
+                    "penalty": 0,
+                    "total": 1.5
+                  },
+                  "best": {
+                    "rank": 8,
+                    "a": [
+                      6,
+                      9,
+                      14,
+                      17,
+                      29,
+                      32
+                    ],
+                    "single": 0,
+                    "pair": 0.96,
+                    "triple": 0.32999999999999996,
+                    "penalty": 0,
+                    "total": 1.29
+                  },
+                  "gap": 0.20999999999999996
+                }
+              },
+              {
+                "n": 33,
+                "generated": 1405,
+                "closest": {
+                  "round": 5,
+                  "top": {
+                    "a": [
+                      2,
+                      13,
+                      21,
+                      22,
+                      28,
+                      35
+                    ],
+                    "single": 0,
+                    "pair": 0.9,
+                    "triple": 0.6000000000000001,
+                    "penalty": 0,
+                    "total": 1.5
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      2,
+                      8,
+                      14,
+                      26,
+                      33,
+                      38
+                    ],
+                    "single": 0,
+                    "pair": 0.9800000000000001,
+                    "triple": 0.39,
+                    "penalty": 0,
+                    "total": 1.37
+                  },
+                  "gap": 0.1299999999999999
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "RND": {
+            "matches": [
+              2,
+              0,
+              0,
+              1,
+              3,
+              0,
+              1,
+              0
+            ],
+            "miss": [
+              {
+                "n": 30,
+                "generated": 1329,
+                "closest": {
+                  "round": 3,
+                  "top": {
+                    "a": [
+                      11,
+                      14,
+                      19,
+                      24,
+                      25,
+                      36
+                    ],
+                    "single": null,
+                    "pair": 0.7200000000000002,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.9999794914489364
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      12,
+                      17,
+                      22,
+                      25,
+                      30,
+                      38
+                    ],
+                    "single": null,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.09,
+                    "penalty": 0,
+                    "total": 0.9999622441836529
+                  },
+                  "gap": 0.00001724726528351539
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          }
+        },
+        "second": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "lotto649-2027-01-01",
+      "game": "lotto649",
+      "day": "2027-01-01",
+      "version": "W01.1",
+      "code": "6dd420f835d0a2677185b680e796d78d8f99d468354059c5ef32a8bf13b6d2b0",
+      "savedAt": "2026-12-31T21:32:56.617Z",
+      "source": "ea1440ee0b6e258546258af8f23452de6dd43ec39a5b86737a3fa3d0a4c05979",
+      "digest": "f63151f93f7a9fb7059b7a09f81c5cf81b07b3c0cc58a97a30d4a55405167637",
+      "sets": {
+        "100": [
+          [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            12,
+            15,
+            19,
+            27,
+            32,
+            35
+          ],
+          [
+            2,
+            19,
+            21,
+            25,
+            34,
+            36
+          ],
+          [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            16,
+            20,
+            23,
+            29,
+            34,
+            36
+          ],
+          [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ]
+        ],
+        "075": [
+          [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            5,
+            12,
+            17,
+            25,
+            28,
+            33
+          ],
+          [
+            12,
+            15,
+            19,
+            23,
+            32,
+            36
+          ],
+          [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            16,
+            20,
+            23,
+            29,
+            34,
+            36
+          ],
+          [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ]
+        ],
+        "050": [
+          [
+            12,
+            19,
+            26,
+            27,
+            28,
+            31
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            5,
+            12,
+            17,
+            25,
+            28,
+            33
+          ],
+          [
+            1,
+            4,
+            20,
+            26,
+            32,
+            47
+          ],
+          [
+            2,
+            12,
+            18,
+            19,
+            28,
+            34
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            12,
+            16,
+            22,
+            29,
+            31,
+            48
+          ],
+          [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ]
+        ],
+        "025": [
+          [
+            14,
+            26,
+            27,
+            29,
+            37,
+            47
+          ],
+          [
+            11,
+            19,
+            23,
+            24,
+            26,
+            32
+          ],
+          [
+            5,
+            12,
+            17,
+            25,
+            28,
+            33
+          ],
+          [
+            1,
+            4,
+            20,
+            26,
+            32,
+            47
+          ],
+          [
+            5,
+            7,
+            13,
+            24,
+            25,
+            47
+          ],
+          [
+            12,
+            19,
+            24,
+            26,
+            35,
+            48
+          ],
+          [
+            16,
+            23,
+            35,
+            36,
+            37,
+            39
+          ],
+          [
+            13,
+            18,
+            19,
+            22,
+            27,
+            28
+          ]
+        ],
+        "000": [
+          [
+            14,
+            26,
+            27,
+            29,
+            37,
+            47
+          ],
+          [
+            1,
+            16,
+            24,
+            26,
+            47,
+            48
+          ],
+          [
+            5,
+            12,
+            17,
+            25,
+            28,
+            33
+          ],
+          [
+            8,
+            11,
+            23,
+            24,
+            26,
+            49
+          ],
+          [
+            5,
+            7,
+            13,
+            24,
+            25,
+            47
+          ],
+          [
+            11,
+            23,
+            25,
+            27,
+            40,
+            47
+          ],
+          [
+            4,
+            12,
+            13,
+            17,
+            48,
+            49
+          ],
+          [
+            3,
+            8,
+            13,
+            15,
+            18,
+            25
+          ]
+        ],
+        "RND": [
+          [
+            4,
+            17,
+            30,
+            40,
+            43,
+            49
+          ],
+          [
+            2,
+            20,
+            22,
+            26,
+            35,
+            42
+          ],
+          [
+            1,
+            10,
+            11,
+            18,
+            34,
+            45
+          ],
+          [
+            2,
+            23,
+            38,
+            39,
+            48,
+            49
+          ],
+          [
+            1,
+            2,
+            5,
+            12,
+            15,
+            45
+          ],
+          [
+            17,
+            24,
+            31,
+            32,
+            34,
+            39
+          ],
+          [
+            17,
+            18,
+            22,
+            35,
+            38,
+            41
+          ],
+          [
+            15,
+            22,
+            25,
+            28,
+            38,
+            46
+          ]
+        ]
+      },
+      "previous": [
+        6,
+        11,
+        14,
+        37,
+        47,
+        48
+      ],
+      "second": null,
+      "rules": {
+        "version": "W01.1",
+        "start": "2026-12-31",
+        "cutoff": "07:40",
+        "weights": [
+          100,
+          75,
+          50,
+          25,
+          0
+        ],
+        "random": "uniform distinct legal candidates per round",
+        "tie": "first generated",
+        "penalty": 0.35,
+        "metric": "any of eight hits >=4 main numbers per draw",
+        "horizon": 1000,
+        "alpha": 0.05,
+        "tests": 27,
+        "controls": [
+          "RND",
+          "100"
+        ],
+        "second": "same eight assignments, descriptive only"
+      }
+    },
+    {
+      "id": "daily539-2027-01-01",
+      "game": "daily539",
+      "day": "2027-01-01",
+      "version": "W01.1",
+      "code": "6dd420f835d0a2677185b680e796d78d8f99d468354059c5ef32a8bf13b6d2b0",
+      "savedAt": "2026-12-31T21:32:56.703Z",
+      "source": "1e5ebc9cea33a86fc9c12b00c35cb48875cac7bed1b1369718586b8ad0c989ee",
+      "digest": "86b8ce05d9ccb6550d1aaa23414360031be1c4b802c790a84c8c33805b974ffe",
+      "sets": {
+        "100": [
+          [
+            8,
+            29,
+            32,
+            34,
+            39
+          ],
+          [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            3,
+            8,
+            30,
+            32,
+            38
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            8,
+            28,
+            29,
+            31,
+            33
+          ]
+        ],
+        "075": [
+          [
+            8,
+            29,
+            32,
+            34,
+            39
+          ],
+          [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            3,
+            8,
+            30,
+            32,
+            38
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            6,
+            15,
+            29,
+            30,
+            32
+          ]
+        ],
+        "050": [
+          [
+            8,
+            17,
+            32,
+            38,
+            39
+          ],
+          [
+            5,
+            12,
+            29,
+            32,
+            34
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            2,
+            27,
+            30,
+            38,
+            39
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            25,
+            30,
+            34,
+            38,
+            39
+          ]
+        ],
+        "025": [
+          [
+            17,
+            20,
+            30,
+            32,
+            39
+          ],
+          [
+            5,
+            20,
+            28,
+            30,
+            32
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            7,
+            8,
+            30,
+            34,
+            38
+          ],
+          [
+            2,
+            5,
+            8,
+            28,
+            30
+          ],
+          [
+            8,
+            11,
+            17,
+            38,
+            39
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            25,
+            30,
+            34,
+            38,
+            39
+          ]
+        ],
+        "000": [
+          [
+            17,
+            20,
+            30,
+            32,
+            39
+          ],
+          [
+            14,
+            23,
+            26,
+            29,
+            33
+          ],
+          [
+            21,
+            29,
+            30,
+            32,
+            34
+          ],
+          [
+            14,
+            21,
+            23,
+            25,
+            32
+          ],
+          [
+            13,
+            14,
+            21,
+            30,
+            38
+          ],
+          [
+            8,
+            11,
+            17,
+            38,
+            39
+          ],
+          [
+            19,
+            30,
+            32,
+            38,
+            39
+          ],
+          [
+            14,
+            15,
+            26,
+            30,
+            32
+          ]
+        ],
+        "RND": [
+          [
+            13,
+            20,
+            21,
+            24,
+            37
+          ],
+          [
+            8,
+            17,
+            24,
+            29,
+            35
+          ],
+          [
+            4,
+            11,
+            16,
+            17,
+            24
+          ],
+          [
+            2,
+            6,
+            20,
+            25,
+            35
+          ],
+          [
+            1,
+            5,
+            6,
+            25,
+            32
+          ],
+          [
+            27,
+            28,
+            31,
+            32,
+            35
+          ],
+          [
+            11,
+            17,
+            18,
+            38,
+            39
+          ],
+          [
+            4,
+            10,
+            14,
+            21,
+            33
+          ]
+        ]
+      },
+      "previous": [
+        13,
+        14,
+        20,
+        30,
+        36
+      ],
+      "second": null,
       "rules": {
         "version": "W01.1",
         "start": "2026-12-31",
