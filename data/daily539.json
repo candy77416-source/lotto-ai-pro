@@ -1,8 +1,8 @@
 {
   "game": "daily539",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updated_at": "2026-12-31T04:49:20.725363+08:00",
-  "count": 971,
+  "updated_at": "2027-01-01T04:57:31.704428+08:00",
+  "count": 972,
   "completed_months": [
     "2023-12",
     "2024-01",
@@ -42,6 +42,7 @@
     "2026-11"
   ],
   "failed_months": [
+    "2027-01",
     "2026-12"
   ],
   "records": [
@@ -38558,56 +38559,112 @@
         ],
         "checked_at": "2026-12-31T04:49:20.725363+08:00"
       }
+    },
+    {
+      "period": 115000316,
+      "lotteryDate": "2026-12-31T00:00:00",
+      "drawNumberSize": [
+        13,
+        14,
+        20,
+        30,
+        36
+      ],
+      "record_source": "CTBC published results",
+      "source_urls": [
+        "https://lotto.ctbcbank.com/result_all.htm"
+      ],
+      "drawNumberAppear": [
+        20,
+        36,
+        30,
+        14,
+        13
+      ],
+      "issuer_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "88792c04a0ee0614a770b6ae8b063db5fcaf7d346ef594a9eeccdd5669ab62ed",
+          "observed_at": "2027-01-01T04:58:07.043548+08:00",
+          "first_public_at": null
+        }
+      ],
+      "draw_order_verification": [
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "88792c04a0ee0614a770b6ae8b063db5fcaf7d346ef594a9eeccdd5669ab62ed",
+          "observed_at": "2027-01-01T04:58:07.043548+08:00",
+          "first_public_at": null,
+          "values": [
+            20,
+            36,
+            30,
+            14,
+            13
+          ]
+        }
+      ],
+      "cross_verification": {
+        "status": "matched",
+        "sources": [
+          "https://lotto.novice.tw/api/latest.php",
+          "https://lotto.ctbcbank.com/result_all.htm"
+        ],
+        "checked_at": "2027-01-01T04:57:31.704428+08:00"
+      }
     }
   ],
   "update_status": {
     "status": "partial",
-    "latest_draw": "2026-12-30",
+    "latest_draw": "2026-12-31",
     "new_records": 1,
     "api_months": [],
     "api_errors": {
-      "2026-12": "HTTP Error 403: Forbidden",
-      "2026-11": "API returned 403; not retrying this game"
+      "2027-01": "HTTP Error 403: Forbidden",
+      "2026-12": "API returned 403; not retrying this game"
     },
-    "annual_verified": 289,
-    "annual_through": "2026-11-30",
+    "annual_verified": 0,
+    "annual_through": null,
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
     "cross_verification_status": "matched",
     "cross_verification_error": null,
-    "cross_verification_expected": "2026-12-30",
+    "cross_verification_expected": "2026-12-31",
     "public_latest_status": "matched",
     "public_latest_error": null,
-    "public_latest_date": "2026-12-30",
+    "public_latest_date": "2026-12-31",
     "public_added": 0,
     "verified_backfill_added": 0,
     "refresh": {
       "mode": "online",
       "monthly_api": "unavailable",
-      "annual_archive": "verified",
+      "annual_archive": "unavailable",
       "issuer_page": "added",
       "freshness": "current_for_regular_schedule"
     },
     "integrity": {
       "period_coverage": "no_internal_period_gaps",
       "months_pending_official_coverage": [
-        "2026-12"
+        "2026-12",
+        "2027-01"
       ],
       "latest_official_verified": false,
       "official_verified_count": 289,
       "duplicate_dates": [],
       "future_dates": [],
       "conflicts": [],
-      "checked_through": "2026-12-30"
+      "checked_through": "2026-12-31"
     },
     "verification": {
       "latest": "issuer_verified",
       "operator_rows": 289,
-      "issuer_rows": 12
+      "issuer_rows": 13
     },
     "draw_order": {
-      "source_verified": 12,
+      "source_verified": 13,
       "consistent_unverified": 945,
       "missing": 14,
       "invalid": 0,

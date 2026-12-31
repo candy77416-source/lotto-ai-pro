@@ -1,7 +1,7 @@
 {
   "game": "lotto649",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Lotto649Result",
-  "updated_at": "2026-12-31T04:49:20.725363+08:00",
+  "updated_at": "2027-01-01T04:57:31.704428+08:00",
   "count": 363,
   "completed_months": [
     "2023-12",
@@ -42,6 +42,7 @@
     "2026-11"
   ],
   "failed_months": [
+    "2027-01",
     "2026-12"
   ],
   "records": [
@@ -27433,6 +27434,13 @@
           "sha256": "010ed96161381f42235e8f34e82134493b76a0016063561a5b2cc0906737bf84",
           "observed_at": "2026-12-31T04:49:54.780462+08:00",
           "first_public_at": null
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "88792c04a0ee0614a770b6ae8b063db5fcaf7d346ef594a9eeccdd5669ab62ed",
+          "observed_at": "2027-01-01T04:58:07.043548+08:00",
+          "first_public_at": null
         }
       ],
       "draw_order_verification": [
@@ -27467,6 +27475,22 @@
             37,
             4
           ]
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "88792c04a0ee0614a770b6ae8b063db5fcaf7d346ef594a9eeccdd5669ab62ed",
+          "observed_at": "2027-01-01T04:58:07.043548+08:00",
+          "first_public_at": null,
+          "values": [
+            47,
+            6,
+            48,
+            14,
+            11,
+            37,
+            4
+          ]
         }
       ],
       "cross_verification": {
@@ -27475,7 +27499,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2026-12-31T04:49:20.725363+08:00"
+        "checked_at": "2027-01-01T04:57:31.704428+08:00"
       }
     }
   ],
@@ -27485,11 +27509,11 @@
     "new_records": 0,
     "api_months": [],
     "api_errors": {
-      "2026-12": "HTTP Error 403: Forbidden",
-      "2026-11": "API returned 403; not retrying this game"
+      "2027-01": "HTTP Error 403: Forbidden",
+      "2026-12": "API returned 403; not retrying this game"
     },
-    "annual_verified": 109,
-    "annual_through": "2026-11-27",
+    "annual_verified": 0,
+    "annual_through": null,
     "annual_error": "<urlopen error [Errno 101] Network is unreachable>",
     "period_gaps": [],
     "offline": false,
@@ -27504,14 +27528,15 @@
     "refresh": {
       "mode": "online",
       "monthly_api": "unavailable",
-      "annual_archive": "verified",
+      "annual_archive": "unavailable",
       "issuer_page": "matched",
       "freshness": "current_for_regular_schedule"
     },
     "integrity": {
       "period_coverage": "no_internal_period_gaps",
       "months_pending_official_coverage": [
-        "2026-12"
+        "2026-12",
+        "2027-01"
       ],
       "latest_official_verified": false,
       "official_verified_count": 109,
