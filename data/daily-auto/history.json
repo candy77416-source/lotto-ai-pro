@@ -7092,7 +7092,99 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            4,
+            19,
+            34,
+            36,
+            42,
+            48
+          ],
+          "second": 23,
+          "first": 42
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-02T05:23:19.436337+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              19
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              19
+            ],
+            "special": true,
+            "second": null
+          },
+          {
+            "main": [
+              19
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              19,
+              34,
+              36
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              19,
+              34
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              19,
+              48
+            ],
+            "special": false,
+            "second": null
+          },
+          {
+            "main": [
+              34,
+              36
+            ],
+            "special": true,
+            "second": null
+          },
+          {
+            "main": [
+              19
+            ],
+            "special": false,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2027-01-01T21:50:16.255Z"
     },
     {
       "id": "daily539-2027-01-01",
@@ -7204,14 +7296,208 @@
           "second": null
         }
       ],
+      "result": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            3,
+            5,
+            14,
+            19,
+            38
+          ],
+          "second": null,
+          "first": 38
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-02T05:23:19.436337+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              5
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              38
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              5
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              3,
+              38
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              19,
+              38
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2027-01-01T21:50:16.255Z"
+    },
+    {
+      "id": "daily539-2027-01-02",
+      "game": "daily539",
+      "targetDate": "2027-01-02",
+      "created": "2027-01-01T21:50:16.255Z",
+      "generatedAt": "2027-01-01T21:50:16.510Z",
+      "morningDeadline": "before_deadline",
+      "runId": "53204902456",
+      "asOf": "2027-01-01",
+      "asOfPeriod": "116000001",
+      "sourceStatus": "partial",
+      "failedMonths": [
+        "2027-01",
+        "2026-12"
+      ],
+      "sourceHash": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935",
+      "strategy": "lab12",
+      "engineVersion": "12.6.2",
+      "repeatPolicy": "allow-cross-group-v1",
+      "goal": 4,
+      "cross": true,
+      "inputHashes": {
+        "lotto649": "e9744791f87ac58108b9bb6fe9c1150f1cabf5ec243e963ae9dfe6f227911e4e",
+        "daily539": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935",
+        "super638": "54d94b3196ed83795b8b3c74f5ac6423290e30a970239b20fc627168e5a74fef"
+      },
+      "count": 8,
+      "window": 100,
+      "groups": [
+        {
+          "n": [
+            17,
+            19,
+            28,
+            30,
+            32
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            14,
+            30,
+            32,
+            35,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            6,
+            17,
+            28,
+            30
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            28,
+            30,
+            32,
+            33
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            2,
+            19,
+            30,
+            32,
+            34
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            24,
+            30,
+            32,
+            34,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            19,
+            21,
+            30,
+            32,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            6,
+            14,
+            17,
+            19,
+            28
+          ],
+          "second": null
+        }
+      ],
       "result": null
     }
   ],
-  "updated": "2027-01-01T16:49:16.449Z",
-  "runId": "53168517934",
+  "updated": "2027-01-01T21:50:16.255Z",
+  "runId": "53204902456",
   "status": {
     "lotto649": "非一般開獎日",
-    "daily539": "非模擬時段（04:00–18:59）",
+    "daily539": "已新增 8 組零元模擬（07:40 前完成運算）",
     "super638": "非一般開獎日"
   },
   "review": {
@@ -15296,7 +15582,129 @@
       ],
       "savedAt": "2026-12-31T21:32:55.252Z",
       "runId": "53041735511",
-      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df"
+      "sourceHash": "1fabcd9b49ffe65206a2122c53ab922c324d8908919966287a416c63b6e2a0df",
+      "result": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            4,
+            19,
+            34,
+            36,
+            42,
+            48
+          ],
+          "second": 23,
+          "first": 42
+        },
+        "checkedAt": "2027-01-01T21:50:16.255Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "daily539",
@@ -15552,7 +15960,384 @@
       ],
       "savedAt": "2026-12-31T21:32:55.343Z",
       "runId": "53041735511",
-      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371"
+      "sourceHash": "ea2d1dc7c7884b86bfe2f0e3b75b9e7088486c09b9fbbb4bf47e5035dd0d8371",
+      "result": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            3,
+            5,
+            14,
+            19,
+            38
+          ],
+          "second": null,
+          "first": 38
+        },
+        "checkedAt": "2027-01-01T21:50:16.255Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "daily539",
+      "day": "2027-01-02",
+      "asOf": "2027-01-01",
+      "groups": [
+        [
+          {
+            "n": [
+              5,
+              12,
+              14,
+              19,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              16,
+              25,
+              30,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              20,
+              23,
+              24,
+              26
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              11,
+              21,
+              22,
+              27,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              4,
+              13,
+              17,
+              28,
+              29
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              3,
+              8,
+              15,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              33,
+              35,
+              38,
+              39
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              18,
+              19,
+              31,
+              32
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              4,
+              12,
+              14,
+              36,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              13,
+              20,
+              27,
+              30,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              11,
+              16,
+              22,
+              24
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              17,
+              19,
+              21,
+              23,
+              26
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              6,
+              7,
+              25,
+              33,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              5,
+              8,
+              14,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              2,
+              15,
+              18,
+              28,
+              37
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              1,
+              31,
+              32,
+              35,
+              37
+            ],
+            "second": null
+          }
+        ],
+        [
+          {
+            "n": [
+              4,
+              12,
+              14,
+              16,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              14,
+              22,
+              26,
+              32,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              17,
+              19,
+              20,
+              36
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              7,
+              21,
+              24,
+              30,
+              38
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              16,
+              23,
+              27,
+              30
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              5,
+              7,
+              13,
+              19,
+              34
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              10,
+              11,
+              12,
+              13,
+              22
+            ],
+            "second": null
+          },
+          {
+            "n": [
+              3,
+              4,
+              5,
+              6,
+              15
+            ],
+            "second": null
+          }
+        ]
+      ],
+      "savedAt": "2027-01-01T21:50:16.338Z",
+      "runId": "53204902456",
+      "sourceHash": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935"
     }
   ],
   "verificationLog": [
@@ -15993,6 +16778,26 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2026-12-31T20:57:31.704Z"
+        }
+      }
+    },
+    {
+      "id": "f9393390a737994f8e2a755d20efe71f4780f8ed9a9f2798ded09ba5730f0d1d",
+      "recordId": "super638-2026-12-31",
+      "period": "115000105",
+      "date": "2026-12-31",
+      "observedAt": "2027-01-01T21:50:16.255Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-01T21:23:19.436Z"
         }
       }
     }
@@ -36481,7 +37286,22 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2027-01-01",
+        "period": "116000001",
+        "n": [
+          3,
+          5,
+          14,
+          19,
+          38
+        ],
+        "second": null,
+        "first": 38
+      },
+      "checkedAt": "2027-01-01T21:50:16.255Z",
+      "source": "中信"
     },
     {
       "version": 1,
@@ -37668,7 +38488,23 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2027-01-01",
+        "period": "116000001",
+        "n": [
+          4,
+          19,
+          34,
+          36,
+          42,
+          48
+        ],
+        "second": 23,
+        "first": 42
+      },
+      "checkedAt": "2027-01-01T21:50:16.255Z",
+      "source": "中信"
     }
   ],
   "arenaStatus": {},
@@ -71301,6 +72137,110 @@
           "second": null
         }
       ]
+    },
+    {
+      "version": 1,
+      "id": "daily539",
+      "day": "2027-01-02",
+      "recordId": "daily539-2027-01-02",
+      "window": 10,
+      "savedAt": "2027-01-01T21:50:16.982Z",
+      "runId": "53204902456",
+      "sourceHash": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935",
+      "periods": [
+        "115000308",
+        "115000309",
+        "115000310",
+        "115000311",
+        "115000312",
+        "115000313",
+        "115000314",
+        "115000315",
+        "115000316",
+        "116000001"
+      ],
+      "groups": [
+        {
+          "n": [
+            14,
+            20,
+            30,
+            34,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            22,
+            24,
+            32,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            12,
+            32,
+            35,
+            36,
+            37
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            7,
+            14,
+            15,
+            16,
+            38
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            6,
+            28,
+            34,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            6,
+            19,
+            32,
+            36
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            6,
+            19,
+            34,
+            39
+          ],
+          "second": null
+        },
+        {
+          "n": [
+            4,
+            19,
+            34,
+            36,
+            38
+          ],
+          "second": null
+        }
+      ]
     }
   ],
   "v14": [
@@ -75728,6 +76668,748 @@
           "100"
         ],
         "second": "same eight assignments, descriptive only"
+      },
+      "report": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            4,
+            19,
+            34,
+            36,
+            42,
+            48
+          ],
+          "second": 23,
+          "first": 42
+        },
+        "shape": {
+          "odd": 1,
+          "repeat": 1,
+          "distances": [
+            2,
+            5,
+            3,
+            1,
+            5,
+            0
+          ],
+          "intervals": [
+            [],
+            [],
+            [
+              19,
+              34,
+              36
+            ],
+            [
+              42
+            ],
+            []
+          ],
+          "outside": [
+            4
+          ]
+        },
+        "arms": {
+          "100": {
+            "matches": [
+              1,
+              1,
+              1,
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "miss": [
+              {
+                "n": 4,
+                "generated": 1054,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      13,
+                      18,
+                      19,
+                      22,
+                      27,
+                      28
+                    ],
+                    "single": 0.3293166566954483,
+                    "pair": 0.6400000000000001,
+                    "triple": 0.33,
+                    "penalty": 0,
+                    "total": 1.2993166566954484
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      4,
+                      12,
+                      19,
+                      22,
+                      27,
+                      36
+                    ],
+                    "single": 0.6166902891457693,
+                    "pair": 0.5,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 1.2966902891457694
+                  },
+                  "gap": 0.002626367549678932
+                }
+              },
+              {
+                "n": 42,
+                "generated": 1102,
+                "closest": {
+                  "round": 4,
+                  "top": {
+                    "a": [
+                      2,
+                      19,
+                      21,
+                      25,
+                      34,
+                      36
+                    ],
+                    "single": 0.5485110340557235,
+                    "pair": 0.42,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.1185110340557236
+                  },
+                  "best": {
+                    "rank": 9,
+                    "a": [
+                      12,
+                      20,
+                      22,
+                      26,
+                      29,
+                      42
+                    ],
+                    "single": 0.6168893677219425,
+                    "pair": 0.36,
+                    "triple": 0.06,
+                    "penalty": 0,
+                    "total": 1.0368893677219424
+                  },
+                  "gap": 0.0816216663337812
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              true,
+              false,
+              false,
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "075": {
+            "matches": [
+              1,
+              1,
+              0,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "miss": [
+              {
+                "n": 4,
+                "generated": 1054,
+                "closest": {
+                  "round": 4,
+                  "top": {
+                    "a": [
+                      12,
+                      15,
+                      19,
+                      23,
+                      32,
+                      36
+                    ],
+                    "single": 0.37029105814259977,
+                    "pair": 0.5,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.0202910581426
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      1,
+                      4,
+                      20,
+                      26,
+                      32,
+                      47
+                    ],
+                    "single": -0.00005767648033155881,
+                    "pair": 0.72,
+                    "triple": 0.30000000000000004,
+                    "penalty": 0,
+                    "total": 1.0199423235196685
+                  },
+                  "gap": 0.00034873462293139035
+                }
+              },
+              {
+                "n": 42,
+                "generated": 1102,
+                "closest": {
+                  "round": 4,
+                  "top": {
+                    "a": [
+                      12,
+                      15,
+                      19,
+                      23,
+                      32,
+                      36
+                    ],
+                    "single": 0.37029105814259977,
+                    "pair": 0.5,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.0202910581426
+                  },
+                  "best": {
+                    "rank": 18,
+                    "a": [
+                      12,
+                      20,
+                      22,
+                      26,
+                      29,
+                      42
+                    ],
+                    "single": 0.46266702579145685,
+                    "pair": 0.36,
+                    "triple": 0.06,
+                    "penalty": 0,
+                    "total": 0.8826670257914568
+                  },
+                  "gap": 0.13762403235114307
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              true,
+              false,
+              true,
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "050": {
+            "matches": [
+              1,
+              1,
+              0,
+              1,
+              2,
+              2,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 36,
+                "generated": 1020,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      12,
+                      16,
+                      22,
+                      29,
+                      31,
+                      48
+                    ],
+                    "single": 0.2566537241788323,
+                    "pair": 0.6200000000000001,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 1.0566537241788325
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      16,
+                      20,
+                      23,
+                      29,
+                      34,
+                      36
+                    ],
+                    "single": 0.30757473923802114,
+                    "pair": 0.58,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.0375747392380212
+                  },
+                  "gap": 0.019078984940811283
+                }
+              },
+              {
+                "n": 42,
+                "generated": 1102,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      12,
+                      16,
+                      22,
+                      29,
+                      31,
+                      48
+                    ],
+                    "single": 0.2566537241788323,
+                    "pair": 0.6200000000000001,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 1.0566537241788325
+                  },
+                  "best": {
+                    "rank": 6,
+                    "a": [
+                      12,
+                      18,
+                      29,
+                      35,
+                      39,
+                      42
+                    ],
+                    "single": 0.17367291783207728,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.9636729178320773
+                  },
+                  "gap": 0.09298080634675521
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "025": {
+            "matches": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 34,
+                "generated": 1082,
+                "closest": {
+                  "round": 5,
+                  "top": {
+                    "a": [
+                      5,
+                      7,
+                      13,
+                      24,
+                      25,
+                      47
+                    ],
+                    "single": -0.032318200945183104,
+                    "pair": 0.6800000000000002,
+                    "triple": 0.35999999999999993,
+                    "penalty": 0,
+                    "total": 1.007681799054817
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      3,
+                      15,
+                      33,
+                      34,
+                      35,
+                      47
+                    ],
+                    "single": 0.03686360117629815,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.3,
+                    "penalty": 0,
+                    "total": 0.9368636011762983
+                  },
+                  "gap": 0.07081819787851873
+                }
+              },
+              {
+                "n": 42,
+                "generated": 1102,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      16,
+                      23,
+                      35,
+                      36,
+                      37,
+                      39
+                    ],
+                    "single": 0.03544632870982312,
+                    "pair": 0.56,
+                    "triple": 0.3899999999999999,
+                    "penalty": 0,
+                    "total": 0.9854463287098231
+                  },
+                  "best": {
+                    "rank": 9,
+                    "a": [
+                      12,
+                      18,
+                      29,
+                      35,
+                      39,
+                      42
+                    ],
+                    "single": 0.08683645891603864,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.8768364589160387
+                  },
+                  "gap": 0.1086098697937844
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              true,
+              false,
+              false,
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "000": {
+            "matches": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "miss": [
+              {
+                "n": 19,
+                "generated": 1089,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      1,
+                      16,
+                      24,
+                      26,
+                      47,
+                      48
+                    ],
+                    "single": 0,
+                    "pair": 0.7600000000000001,
+                    "triple": 0.3899999999999999,
+                    "penalty": 0,
+                    "total": 1.15
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      11,
+                      19,
+                      23,
+                      24,
+                      26,
+                      32
+                    ],
+                    "single": 0,
+                    "pair": 0.7600000000000001,
+                    "triple": 0.3899999999999999,
+                    "penalty": 0,
+                    "total": 1.15
+                  },
+                  "gap": 0
+                }
+              },
+              {
+                "n": 34,
+                "generated": 1082,
+                "closest": {
+                  "round": 6,
+                  "top": {
+                    "a": [
+                      11,
+                      23,
+                      25,
+                      27,
+                      40,
+                      47
+                    ],
+                    "single": 0,
+                    "pair": 0.7200000000000002,
+                    "triple": 0.27,
+                    "penalty": 0,
+                    "total": 0.9900000000000002
+                  },
+                  "best": {
+                    "rank": 10,
+                    "a": [
+                      6,
+                      12,
+                      25,
+                      34,
+                      35,
+                      48
+                    ],
+                    "single": 0,
+                    "pair": 0.7000000000000002,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.8800000000000002
+                  },
+                  "gap": 0.10999999999999999
+                }
+              },
+              {
+                "n": 36,
+                "generated": 1020,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      4,
+                      12,
+                      13,
+                      17,
+                      48,
+                      49
+                    ],
+                    "single": 0,
+                    "pair": 0.7000000000000001,
+                    "triple": 0.27,
+                    "penalty": 0,
+                    "total": 0.9700000000000001
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      16,
+                      23,
+                      35,
+                      36,
+                      37,
+                      39
+                    ],
+                    "single": 0,
+                    "pair": 0.56,
+                    "triple": 0.3899999999999999,
+                    "penalty": 0,
+                    "total": 0.95
+                  },
+                  "gap": 0.02000000000000013
+                }
+              },
+              {
+                "n": 42,
+                "generated": 1102,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      4,
+                      12,
+                      13,
+                      17,
+                      48,
+                      49
+                    ],
+                    "single": 0,
+                    "pair": 0.7000000000000001,
+                    "triple": 0.27,
+                    "penalty": 0,
+                    "total": 0.9700000000000001
+                  },
+                  "best": {
+                    "rank": 29,
+                    "a": [
+                      12,
+                      18,
+                      29,
+                      35,
+                      39,
+                      42
+                    ],
+                    "single": 0,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.79
+                  },
+                  "gap": 0.18000000000000005
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              false,
+              false,
+              true,
+              false,
+              true,
+              false,
+              false
+            ]
+          },
+          "RND": {
+            "matches": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "miss": [
+              {
+                "n": 19,
+                "generated": 1089,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      17,
+                      18,
+                      22,
+                      35,
+                      38,
+                      41
+                    ],
+                    "single": null,
+                    "pair": 0.24,
+                    "triple": 0,
+                    "penalty": 0,
+                    "total": 0.9991942511236935
+                  },
+                  "best": {
+                    "rank": 3,
+                    "a": [
+                      1,
+                      13,
+                      19,
+                      38,
+                      43,
+                      48
+                    ],
+                    "single": null,
+                    "pair": 0.48000000000000004,
+                    "triple": 0.09,
+                    "penalty": 0,
+                    "total": 0.998499218813496
+                  },
+                  "gap": 0.0006950323101975187
+                }
+              },
+              {
+                "n": 36,
+                "generated": 1020,
+                "closest": {
+                  "round": 1,
+                  "top": {
+                    "a": [
+                      4,
+                      17,
+                      30,
+                      40,
+                      43,
+                      49
+                    ],
+                    "single": null,
+                    "pair": 0.58,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.9998129184856666
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      4,
+                      8,
+                      10,
+                      28,
+                      36,
+                      47
+                    ],
+                    "single": null,
+                    "pair": 0.48000000000000004,
+                    "triple": 0.06,
+                    "penalty": 0,
+                    "total": 0.9994291084645006
+                  },
+                  "gap": 0.0003838100211659423
+                }
+              }
+            ],
+            "hit": false,
+            "special": [
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
       }
     },
     {
@@ -76120,6 +77802,513 @@
           "100"
         ],
         "second": "same eight assignments, descriptive only"
+      },
+      "report": {
+        "actual": {
+          "date": "2027-01-01",
+          "period": "116000001",
+          "n": [
+            3,
+            5,
+            14,
+            19,
+            38
+          ],
+          "second": null,
+          "first": 38
+        },
+        "shape": {
+          "odd": 3,
+          "repeat": 1,
+          "distances": [
+            10,
+            8,
+            0,
+            1,
+            2
+          ],
+          "intervals": [
+            [],
+            [
+              19
+            ],
+            [],
+            []
+          ],
+          "outside": [
+            3,
+            5,
+            38
+          ]
+        },
+        "arms": {
+          "100": {
+            "matches": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              2,
+              2,
+              0
+            ],
+            "miss": [
+              {
+                "n": 14,
+                "generated": 1172,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      8,
+                      28,
+                      29,
+                      31,
+                      33
+                    ],
+                    "single": 0.46706633091652444,
+                    "pair": 0.5,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.1170663309165245
+                  },
+                  "best": {
+                    "rank": 20,
+                    "a": [
+                      12,
+                      14,
+                      30,
+                      32,
+                      36
+                    ],
+                    "single": 0.14994953429231364,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.9299495342923139
+                  },
+                  "gap": 0.18711679662421066
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "075": {
+            "matches": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              2,
+              2,
+              0
+            ],
+            "miss": [
+              {
+                "n": 14,
+                "generated": 1172,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      6,
+                      15,
+                      29,
+                      30,
+                      32
+                    ],
+                    "single": 0.31081833049549046,
+                    "pair": 0.54,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 1.0008183304954905
+                  },
+                  "best": {
+                    "rank": 11,
+                    "a": [
+                      12,
+                      14,
+                      30,
+                      32,
+                      36
+                    ],
+                    "single": 0.11246215071923524,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.18000000000000002,
+                    "penalty": 0,
+                    "total": 0.8924621507192354
+                  },
+                  "gap": 0.10835617977625511
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "050": {
+            "matches": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              2,
+              1
+            ],
+            "miss": [
+              {
+                "n": 3,
+                "generated": 1119,
+                "closest": {
+                  "round": 6,
+                  "top": {
+                    "a": [
+                      2,
+                      27,
+                      30,
+                      38,
+                      39
+                    ],
+                    "single": 0.062000761561463835,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.8520007615614639
+                  },
+                  "best": {
+                    "rank": 3,
+                    "a": [
+                      3,
+                      8,
+                      30,
+                      32,
+                      38
+                    ],
+                    "single": 0.25738920995484116,
+                    "pair": 0.52,
+                    "triple": 0.06,
+                    "penalty": 0,
+                    "total": 0.8373892099548412
+                  },
+                  "gap": 0.014611551606622641
+                }
+              },
+              {
+                "n": 14,
+                "generated": 1172,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      25,
+                      30,
+                      34,
+                      38,
+                      39
+                    ],
+                    "single": 0.07584287553679084,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.24,
+                    "penalty": 0,
+                    "total": 0.9158428755367909
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      14,
+                      15,
+                      26,
+                      30,
+                      32
+                    ],
+                    "single": 0.011103648988887466,
+                    "pair": 0.6599999999999999,
+                    "triple": 0.20999999999999996,
+                    "penalty": 0,
+                    "total": 0.8811036489888874
+                  },
+                  "gap": 0.03473922654790351
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "025": {
+            "matches": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              2,
+              1
+            ],
+            "miss": [
+              {
+                "n": 3,
+                "generated": 1119,
+                "closest": {
+                  "round": 1,
+                  "top": {
+                    "a": [
+                      17,
+                      20,
+                      30,
+                      32,
+                      39
+                    ],
+                    "single": 0.005558384178113938,
+                    "pair": 0.6799999999999999,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 0.8355583841781139
+                  },
+                  "best": {
+                    "rank": 6,
+                    "a": [
+                      3,
+                      14,
+                      17,
+                      30,
+                      38
+                    ],
+                    "single": 0.008946207413610806,
+                    "pair": 0.62,
+                    "triple": 0.12,
+                    "penalty": 0,
+                    "total": 0.7489462074136108
+                  },
+                  "gap": 0.08661217676450306
+                }
+              },
+              {
+                "n": 14,
+                "generated": 1172,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      25,
+                      30,
+                      34,
+                      38,
+                      39
+                    ],
+                    "single": 0.03792143776839542,
+                    "pair": 0.6000000000000001,
+                    "triple": 0.24,
+                    "penalty": 0,
+                    "total": 0.8779214377683955
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      14,
+                      15,
+                      26,
+                      30,
+                      32
+                    ],
+                    "single": 0.005551824494443733,
+                    "pair": 0.6599999999999999,
+                    "triple": 0.20999999999999996,
+                    "penalty": 0,
+                    "total": 0.8755518244944436
+                  },
+                  "gap": 0.0023696132739519093
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "000": {
+            "matches": [
+              0,
+              1,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            "miss": [
+              {
+                "n": 3,
+                "generated": 1119,
+                "closest": {
+                  "round": 1,
+                  "top": {
+                    "a": [
+                      17,
+                      20,
+                      30,
+                      32,
+                      39
+                    ],
+                    "single": 0,
+                    "pair": 0.6799999999999999,
+                    "triple": 0.15000000000000002,
+                    "penalty": 0,
+                    "total": 0.83
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      3,
+                      14,
+                      17,
+                      30,
+                      38
+                    ],
+                    "single": 0,
+                    "pair": 0.62,
+                    "triple": 0.12,
+                    "penalty": 0,
+                    "total": 0.74
+                  },
+                  "gap": 0.08999999999999997
+                }
+              },
+              {
+                "n": 5,
+                "generated": 1151,
+                "closest": {
+                  "round": 2,
+                  "top": {
+                    "a": [
+                      14,
+                      23,
+                      26,
+                      29,
+                      33
+                    ],
+                    "single": 0,
+                    "pair": 0.52,
+                    "triple": 0.24,
+                    "penalty": 0,
+                    "total": 0.76
+                  },
+                  "best": {
+                    "rank": 4,
+                    "a": [
+                      5,
+                      20,
+                      28,
+                      30,
+                      32
+                    ],
+                    "single": 0,
+                    "pair": 0.5800000000000001,
+                    "triple": 0.12,
+                    "penalty": 0,
+                    "total": 0.7000000000000001
+                  },
+                  "gap": 0.05999999999999994
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          },
+          "RND": {
+            "matches": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "miss": [
+              {
+                "n": 3,
+                "generated": 1119,
+                "closest": {
+                  "round": 7,
+                  "top": {
+                    "a": [
+                      11,
+                      17,
+                      18,
+                      38,
+                      39
+                    ],
+                    "single": null,
+                    "pair": 0.4,
+                    "triple": 0.21000000000000002,
+                    "penalty": 0,
+                    "total": 0.9968703100338416
+                  },
+                  "best": {
+                    "rank": 3,
+                    "a": [
+                      3,
+                      16,
+                      25,
+                      28,
+                      29
+                    ],
+                    "single": null,
+                    "pair": 0.26,
+                    "triple": 0.06,
+                    "penalty": 0,
+                    "total": 0.9956730840289438
+                  },
+                  "gap": 0.0011972260048978
+                }
+              },
+              {
+                "n": 19,
+                "generated": 1106,
+                "closest": {
+                  "round": 8,
+                  "top": {
+                    "a": [
+                      4,
+                      10,
+                      14,
+                      21,
+                      33
+                    ],
+                    "single": null,
+                    "pair": 0.26,
+                    "triple": 0,
+                    "penalty": 0,
+                    "total": 0.9992788376827839
+                  },
+                  "best": {
+                    "rank": 2,
+                    "a": [
+                      2,
+                      10,
+                      19,
+                      26,
+                      34
+                    ],
+                    "single": null,
+                    "pair": 0.26,
+                    "triple": 0,
+                    "penalty": 0,
+                    "total": 0.9990303111818015
+                  },
+                  "gap": 0.00024852650098239337
+                }
+              }
+            ],
+            "hit": false,
+            "special": null
+          }
+        }
       }
     }
   ]
