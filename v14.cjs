@@ -69,6 +69,17 @@ function select(rounds,global,seed,max=39){
    if(total>best||c>area||(c===area&&k<tie)){winner=path;area=c;best=total;tie=k}
    return;
   }
+  // Tighten the optimistic bound using only exclusions already forced
+  // by this prefix. Keep equal-score paths for the original tie breaker.
+  if(global && best!==-Infinity){
+   let upper=total;
+   for(let j=i;j<8;j++){
+    const top=rounds[j].find(t=>path.every(b=>hits(t.a,b)<3));
+    if(!top)return;
+    upper+=top.v;
+    if(upper+cap[j+1]<best-1e-10)return;
+   }
+  }
   let high=-Infinity,choices=[];
   for(const {a,v} of rounds[i]){
    if(global&&total+v+cap[i+1]<best-1e-10)break;
@@ -175,6 +186,6 @@ function appendOne(h,item,candidates,db,clock,save){
 function append(h,paired,candidates,db,clock,save){
  if(!save)return;
  for(const item of paired)try{appendOne(h,item,candidates,db,clock,save)}
- catch(e){console.error('V14 isolated',item.id,e.message)}
+ catch(e){(h.researchErrors??={})[item.base.id]='V14 '+e.message; console.error('V14 isolated',item.id,e.message)}
 }
 module.exports={append,build,select,saveFile,coverage};

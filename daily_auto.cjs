@@ -167,7 +167,7 @@ function updateT10(now,db,h,clock){
  }
 }
 
-function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],candidates={};const today=day(now),deadline=today>='2026-12-29'?'07:40':'08:00',hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const traces={},h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
+function run(now,db,old,clock=()=>now,save=null,save14=null,save15=null){const paired=[],candidates={};const today=day(now),deadline=today>='2026-12-29'?'07:40':'08:00',hour=new Date(now.getTime()+8*3600000).getUTCHours(),created=now.toISOString();const traces={},h=structuredClone(old);h.updated=created;h.runId=process.env.GITHUB_RUN_ID||'local-test';h.status={};checkSaved(now,db,h);updateT10(now,db,h,clock);
 
  for(const id of Object.keys(G)){const d=db[id];const key=id+'-'+today;const existing=h.records.find(r=>r.id===key);if(existing){const timing=morningTiming(today,existing.generatedAt??existing.created);h.status[id]=timing==='after_deadline'?'已保存當日模擬（'+deadline+' 後）':'已保存當日模擬'+(timing==='before_deadline'?(existing.generatedAt?'（'+deadline+' 前完成運算）':'（'+deadline+' 前建立；舊紀錄未記運算完成時間）'):'');continue;}if(!scheduled(id,today)){h.status[id]='非一般開獎日';continue;}if(hour<4||hour>=19){h.status[id]='非模擬時段（04:00–18:59）';continue;}if(d.error){h.status[id]='資料讀取失敗：'+d.error;continue;}if(d.rows.some(r=>r.date>=today)){h.status[id]='已有當日或更晚資料，不產生事後紀錄';continue;}const rows=d.rows.filter(r=>r.date<today);if(rows.length<100||rows.at(-1)?.date!==prior(id,today)||!validActual(id,rows.at(-1))){h.status[id]='前一期資料不足或過期，暫停模擬；預期 '+prior(id,today);continue;}if(Array.isArray(d.gaps)&&d.gaps.length){h.status[id]='資料回報期別缺漏，暫停模擬';continue;}const extraPeriod=special(id,today,today);if(extraPeriod!==null&&nextPeriod(today,rows.at(-1).period)!==extraPeriod){h.status[id]='加開期別與前期不符，暫停模擬';continue;}const opts={count:8,mode:'lab12',goal:4,allowCrossGroupRepeat:true,window:100,must:[],exclude:[],core:[],odd:[],zones:[],min:null,max:null,tail:false,consecutive:false,cross:true,second:'balance'};const issue=inputContinuity(rows,opts.window);if(issue){h.status[id]=issue;continue;}
  const inputs=Object.values(db);
@@ -201,6 +201,9 @@ function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],can
  try{require('./power132.js').append(h,db.super638,now,clock,prior,inputContinuity,resultVerification)}catch(e){console.error('Power132 isolated',e.message)}
  if(save14)try{require('./v14.cjs').append(h,paired,candidates,db,clock,save14)}
  catch(e){console.error('V14 isolated',e.message)}
+ if(save15)for(const item of paired)try{
+  require('./v15.cjs').lock(h,item,db,clock,save15);
+ }catch(e){console.error('V15 isolated',item.id,e.message);(h.researchErrors??={})[item.base.id]='V15 '+e.message}
  // Run last. Only newly created baselines qualify, never replay historical records.
  for(const {id,opts,fit,base} of paired)try{
   if(h.window133?.some(r=>r.id===id&&r.day===today))continue;
@@ -217,8 +220,13 @@ function run(now,db,old,clock=()=>now,save=null,save14=null){const paired=[],can
     periods:db[id].rows.slice(-10).map(t=>t.period),groups});
  }catch(e){console.error('Window133 isolated',id,e.message)}
  return h;}
-function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date(),(id,data)=>require('./rank130.cjs').archive(id,data),(id,data)=>require('./v14.cjs').saveFile(id,data));
+function main(){const db=loadDb(),old=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{version:1,records:[]};if(old.version!==1||!Array.isArray(old.records)||new Set(old.records.map(r=>r.id)).size!==old.records.length)throw Error('Invalid history; refusing overwrite');const h=run(new Date(),db,old,()=>new Date(),(id,data)=>require('./rank130.cjs').archive(id,data),(id,data)=>require('./v14.cjs').saveFile(id,data),(id,data)=>require('./v15.cjs').saveFile(id,data));
 try{require('./w01.cjs').append(h,db,()=>new Date())}catch(e){console.error('W01 isolated',e.message)}
+try{require('./v15.cjs').review(h,db,resultVerification)}catch(e){console.error('V15 review',e.message)}
+for(const r of h.records.filter(x=>x.targetDate===day(new Date())&&x.targetDate>='2027-01-03')){
+ const missing=['v14','w01','v15'].filter(k=>!h[k]?.some(x=>x.id===r.id));
+ if(missing.length)console.warn('::warning::'+r.id+' 缺少事前封存 '+missing.join(',')+'，不補造');
+}
 fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log(JSON.stringify(h.status));console.log('Saved',h.records.length,'records; checked',h.records.filter(r=>r.result).length);}
 module.exports={run,loadDb,prior,checkSaved,resultVerification,labPick,generate,seeded};
 if(require.main===module)main();
