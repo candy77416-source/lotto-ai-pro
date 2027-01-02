@@ -7490,11 +7490,87 @@
           "second": null
         }
       ],
-      "result": null
+      "result": {
+        "actual": {
+          "date": "2027-01-02",
+          "period": "116000002",
+          "n": [
+            3,
+            10,
+            17,
+            20,
+            38
+          ],
+          "second": null,
+          "first": 10
+        },
+        "source": "CTBC published results",
+        "sourceStatus": "partial",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-03T03:30:28.896774+08:00"
+        },
+        "verificationStatus": "matched",
+        "groups": [
+          {
+            "main": [
+              17
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              17
+            ],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [],
+            "special": null,
+            "second": null
+          },
+          {
+            "main": [
+              17
+            ],
+            "special": null,
+            "second": null
+          }
+        ]
+      },
+      "checkedAt": "2027-01-02T20:17:12.265Z"
     }
   ],
-  "updated": "2027-01-02T16:02:57.214Z",
-  "runId": "53321602394",
+  "updated": "2027-01-02T20:17:12.265Z",
+  "runId": "53352388782",
   "status": {
     "lotto649": "非一般開獎日",
     "daily539": "非一般開獎日",
@@ -16337,7 +16413,128 @@
       ],
       "savedAt": "2027-01-01T21:50:16.338Z",
       "runId": "53204902456",
-      "sourceHash": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935"
+      "sourceHash": "f3a3b3fa4a83cdbf96654d2503f17dee14b486bb9b91988c0f5cf12b838c1935",
+      "result": {
+        "actual": {
+          "date": "2027-01-02",
+          "period": "116000002",
+          "n": [
+            3,
+            10,
+            17,
+            20,
+            38
+          ],
+          "second": null,
+          "first": 10
+        },
+        "checkedAt": "2027-01-02T20:17:12.265Z",
+        "verification": "matched",
+        "hits": [
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 2,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            }
+          ],
+          [
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 3,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 0,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            },
+            {
+              "main": 1,
+              "extra": false
+            }
+          ]
+        ]
+      }
     }
   ],
   "verificationLog": [
@@ -16798,6 +16995,46 @@
             "https://lotto.ctbcbank.com/result_all.htm"
           ],
           "checkedAt": "2027-01-01T21:23:19.436Z"
+        }
+      }
+    },
+    {
+      "id": "e496e60450d106968be1d7b98f36db39494f09e280934711cea78c3ddd88fd24",
+      "recordId": "super638-2026-12-31",
+      "period": "115000105",
+      "date": "2026-12-31",
+      "observedAt": "2027-01-02T20:17:12.265Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-02T19:30:28.896Z"
+        }
+      }
+    },
+    {
+      "id": "de79f601797444e7ef1e05edfe827a183670d66a6d405e05396a7593d9e3197f",
+      "recordId": "lotto649-2027-01-01",
+      "period": "116000001",
+      "date": "2027-01-01",
+      "observedAt": "2027-01-02T20:17:12.265Z",
+      "evidence": {
+        "verificationStatus": "matched",
+        "officialVerified": false,
+        "issuerVerified": true,
+        "crossVerification": {
+          "status": "matched",
+          "sources": [
+            "https://lotto.novice.tw/api/latest.php",
+            "https://lotto.ctbcbank.com/result_all.htm"
+          ],
+          "checkedAt": "2027-01-02T19:30:28.896Z"
         }
       }
     }
@@ -39587,7 +39824,22 @@
             "second": null
           }
         ]
-      }
+      },
+      "actual": {
+        "date": "2027-01-02",
+        "period": "116000002",
+        "n": [
+          3,
+          10,
+          17,
+          20,
+          38
+        ],
+        "second": null,
+        "first": 10
+      },
+      "checkedAt": "2027-01-02T20:17:12.265Z",
+      "source": "中信"
     }
   ],
   "arenaStatus": {},
