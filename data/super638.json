@@ -1,7 +1,7 @@
 {
   "game": "super638",
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result",
-  "updated_at": "2027-01-02T05:23:19.436337+08:00",
+  "updated_at": "2027-01-03T03:30:28.896774+08:00",
   "count": 322,
   "completed_months": [
     "2023-12",
@@ -28078,6 +28078,13 @@
           "sha256": "db2207085abcf1fa03230f4777bfa8182ffca7e22845baf4830189f4fe81d714",
           "observed_at": "2027-01-02T05:23:51.032151+08:00",
           "first_public_at": null
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "f43a0923759c17da2e40681e03545b65e47b1819b32b3c672a29d247dea14f08",
+          "observed_at": "2027-01-03T03:31:01.068963+08:00",
+          "first_public_at": null
         }
       ],
       "draw_order_verification": [
@@ -28112,6 +28119,22 @@
             33,
             8
           ]
+        },
+        {
+          "source": "CTBC issuer results",
+          "url": "https://lotto.ctbcbank.com/result_all.htm",
+          "sha256": "f43a0923759c17da2e40681e03545b65e47b1819b32b3c672a29d247dea14f08",
+          "observed_at": "2027-01-03T03:31:01.068963+08:00",
+          "first_public_at": null,
+          "values": [
+            30,
+            32,
+            2,
+            34,
+            21,
+            33,
+            8
+          ]
         }
       ],
       "cross_verification": {
@@ -28120,7 +28143,7 @@
           "https://lotto.novice.tw/api/latest.php",
           "https://lotto.ctbcbank.com/result_all.htm"
         ],
-        "checked_at": "2027-01-02T05:23:19.436337+08:00"
+        "checked_at": "2027-01-03T03:30:28.896774+08:00"
       }
     }
   ],
